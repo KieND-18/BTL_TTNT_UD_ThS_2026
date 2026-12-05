@@ -1,0 +1,2102 @@
+{
+  "timestamp_utc": "2026-11-25T11:50:12+00:00",
+  "mode": "retrieval",
+  "gemini_model": null,
+  "embedding_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "embedding_revision": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+  "versions": {
+    "PyMuPDF": "1.28.2",
+    "sentence-transformers": "5.7.0",
+    "chromadb": "1.5.9",
+    "google-genai": "2.34.0",
+    "torch": "2.15.0",
+    "transformers": "5.24.1"
+  },
+  "host": "Darwin arm64 · Python 3.12.14",
+  "baseline_k": 4,
+  "followup_k": 3,
+  "case_count": 20,
+  "answerable_cases": 16,
+  "metrics": {
+    "baseline": {
+      "completed": 20,
+      "errors": 0,
+      "evidence_hit": 0.625,
+      "evidence_recall": 0.4895833333333333,
+      "complete_evidence_rate": 0.375,
+      "mrr": 0.5833333333333334,
+      "median_ms": 16.87189550284529,
+      "followup_count": 0
+    },
+    "wider": {
+      "completed": 20,
+      "errors": 0,
+      "evidence_hit": 0.75,
+      "evidence_recall": 0.6458333333333334,
+      "complete_evidence_rate": 0.5625,
+      "mrr": 0.60625,
+      "median_ms": 16.4663119976467,
+      "followup_count": 0
+    },
+    "targeted": {
+      "completed": 20,
+      "errors": 0,
+      "evidence_hit": 0.6875,
+      "evidence_recall": 0.6041666666666666,
+      "complete_evidence_rate": 0.5,
+      "mrr": 0.5922619047619048,
+      "median_ms": 21.62170800147578,
+      "followup_count": 9
+    }
+  },
+  "cases": [
+    {
+      "id": "C01",
+      "paper": "cohan",
+      "question": "What research problem do the authors address?",
+      "expected": "Tóm tắt trừu tượng cho tài liệu đơn dài có cấu trúc, ví dụ bài báo khoa học.",
+      "requirements": [
+        {
+          "label": "Tóm tắt trừu tượng văn bản dài",
+          "anchors": [
+            {
+              "page": 1,
+              "terms": [
+                "abstractive summarization of single, longer-form documents"
+              ]
+            },
+            {
+              "page": 1,
+              "terms": [
+                "abstractive summarization of longer documents"
+              ]
+            }
+          ]
+        }
+      ],
+      "gold_pages": [
+        1
+      ],
+      "baseline": {
+        "chunk_ids": [
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p1-c5",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p5-c78",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p3-c46",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p4-c51"
+        ],
+        "pages": [
+          1,
+          5,
+          3,
+          4
+        ],
+        "evidence_ranks": {
+          "Tóm tắt trừu tượng văn bản dài": null
+        },
+        "hit": 0,
+        "recall": 0.0,
+        "reciprocal_rank": 0,
+        "complete": 0,
+        "latency_ms": 17.06424999429146
+      },
+      "wider": {
+        "chunk_ids": [
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p1-c5",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p5-c78",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p3-c46",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p4-c51",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p4-c49",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p4-c52",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p5-c77"
+        ],
+        "pages": [
+          1,
+          5,
+          3,
+          4,
+          4,
+          4,
+          5
+        ],
+        "evidence_ranks": {
+          "Tóm tắt trừu tượng văn bản dài": null
+        },
+        "hit": 0,
+        "recall": 0.0,
+        "reciprocal_rank": 0,
+        "complete": 0,
+        "latency_ms": 16.0857080045389
+      },
+      "targeted": {
+        "chunk_ids": [
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p1-c5",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p5-c78",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p3-c46",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p4-c51"
+        ],
+        "pages": [
+          1,
+          5,
+          3,
+          4
+        ],
+        "evidence_ranks": {
+          "Tóm tắt trừu tượng văn bản dài": null
+        },
+        "hit": 0,
+        "recall": 0.0,
+        "reciprocal_rank": 0,
+        "complete": 0,
+        "latency_ms": 17.06424999429146,
+        "followup": ""
+      }
+    },
+    {
+      "id": "C02",
+      "paper": "cohan",
+      "question": "Mô hình tóm tắt của Cohan gồm các thành phần mã hóa và giải mã nào?",
+      "expected": "Bộ mã hóa phân cấp nắm cấu trúc diễn ngôn, bộ giải mã dùng cơ chế chú ý theo diễn ngôn.",
+      "requirements": [
+        {
+          "label": "Bộ mã hóa phân cấp",
+          "anchors": [
+            {
+              "page": 1,
+              "terms": [
+                "hierarchical encoder"
+              ]
+            },
+            {
+              "page": 2,
+              "terms": [
+                "hierarchical rnn"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Bộ giải mã chú ý theo diễn ngôn",
+          "anchors": [
+            {
+              "page": 1,
+              "terms": [
+                "discourse-aware decoder"
+              ]
+            },
+            {
+              "page": 2,
+              "terms": [
+                "discourse-aware attention"
+              ]
+            }
+          ]
+        }
+      ],
+      "gold_pages": [
+        1,
+        2
+      ],
+      "baseline": {
+        "chunk_ids": [
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p3-c45",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p1-c12",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p2-c24",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p2-c14"
+        ],
+        "pages": [
+          3,
+          1,
+          2,
+          2
+        ],
+        "evidence_ranks": {
+          "Bộ mã hóa phân cấp": null,
+          "Bộ giải mã chú ý theo diễn ngôn": null
+        },
+        "hit": 0,
+        "recall": 0.0,
+        "reciprocal_rank": 0,
+        "complete": 0,
+        "latency_ms": 17.759541995474137
+      },
+      "wider": {
+        "chunk_ids": [
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p3-c45",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p1-c12",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p2-c24",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p2-c14",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p2-c23",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p2-c18",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p2-c17"
+        ],
+        "pages": [
+          3,
+          1,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "evidence_ranks": {
+          "Bộ mã hóa phân cấp": 5,
+          "Bộ giải mã chú ý theo diễn ngôn": null
+        },
+        "hit": 1,
+        "recall": 0.5,
+        "reciprocal_rank": 0.2,
+        "complete": 0,
+        "latency_ms": 17.996582995692734
+      },
+      "targeted": {
+        "chunk_ids": [
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p3-c45",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p1-c12",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p2-c24",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p2-c14"
+        ],
+        "pages": [
+          3,
+          1,
+          2,
+          2
+        ],
+        "evidence_ranks": {
+          "Bộ mã hóa phân cấp": null,
+          "Bộ giải mã chú ý theo diễn ngôn": null
+        },
+        "hit": 0,
+        "recall": 0.0,
+        "reciprocal_rank": 0,
+        "complete": 0,
+        "latency_ms": 17.759541995474137,
+        "followup": ""
+      }
+    },
+    {
+      "id": "C03",
+      "paper": "cohan",
+      "question": "Which repositories contributed the two scientific-paper datasets and what F1 metric did the authors use?",
+      "followup": "Which automatic evaluation metric and scoring protocol were used in the setup of the experiments?",
+      "expected": "arXiv và PubMed. Nhóm tác giả dùng điểm F1 ROUGE trên toàn văn bản tóm tắt.",
+      "requirements": [
+        {
+          "label": "Cả hai nguồn dữ liệu",
+          "anchors": [
+            {
+              "page": 1,
+              "terms": [
+                "arxiv",
+                "pubmed"
+              ]
+            },
+            {
+              "page": 4,
+              "terms": [
+                "arxiv.org and pubmed.com"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "F1 ROUGE",
+          "anchors": [
+            {
+              "page": 4,
+              "terms": [
+                "full-length f-1 rouge scores"
+              ]
+            }
+          ]
+        }
+      ],
+      "gold_pages": [
+        1,
+        4
+      ],
+      "baseline": {
+        "chunk_ids": [
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p4-c52",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p4-c48",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p5-c69",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p1-c5"
+        ],
+        "pages": [
+          4,
+          4,
+          5,
+          1
+        ],
+        "evidence_ranks": {
+          "Cả hai nguồn dữ liệu": 1,
+          "F1 ROUGE": null
+        },
+        "hit": 1,
+        "recall": 0.5,
+        "reciprocal_rank": 1.0,
+        "complete": 0,
+        "latency_ms": 15.659083001082763
+      },
+      "wider": {
+        "chunk_ids": [
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p4-c52",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p4-c48",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p5-c69",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p1-c5",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p5-c78",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p4-c57",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p1-c7"
+        ],
+        "pages": [
+          4,
+          4,
+          5,
+          1,
+          5,
+          4,
+          1
+        ],
+        "evidence_ranks": {
+          "Cả hai nguồn dữ liệu": 1,
+          "F1 ROUGE": 6
+        },
+        "hit": 1,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "complete": 1,
+        "latency_ms": 15.422582997416612
+      },
+      "targeted": {
+        "chunk_ids": [
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p4-c52",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p4-c48",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p5-c69",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p1-c5",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p4-c57",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p5-c79"
+        ],
+        "pages": [
+          4,
+          4,
+          5,
+          1,
+          4,
+          5
+        ],
+        "evidence_ranks": {
+          "Cả hai nguồn dữ liệu": 1,
+          "F1 ROUGE": 5
+        },
+        "hit": 1,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "complete": 1,
+        "latency_ms": 32.99320800579153,
+        "followup": "Which automatic evaluation metric and scoring protocol were used in the setup of the experiments?"
+      }
+    },
+    {
+      "id": "C04",
+      "paper": "cohan",
+      "question": "Các tác giả nói ROUGE bỏ sót những đặc tính nào của bản tóm tắt?",
+      "expected": "ROUGE không phản ánh đầy đủ sự mạch lạc hoặc độ bao phủ của bản tóm tắt dài.",
+      "requirements": [
+        {
+          "label": "Mạch lạc và bao phủ",
+          "anchors": [
+            {
+              "page": 5,
+              "terms": [
+                "coherence or coverage of the summaries"
+              ]
+            }
+          ]
+        }
+      ],
+      "gold_pages": [
+        5
+      ],
+      "baseline": {
+        "chunk_ids": [
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p5-c80",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p4-c57",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p4-c55",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p1-c3"
+        ],
+        "pages": [
+          5,
+          4,
+          4,
+          1
+        ],
+        "evidence_ranks": {
+          "Mạch lạc và bao phủ": 1
+        },
+        "hit": 1,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "complete": 1,
+        "latency_ms": 23.392208000586834
+      },
+      "wider": {
+        "chunk_ids": [
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p5-c80",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p4-c57",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p4-c55",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p1-c3",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p3-c43",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p1-c2",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p5-c78"
+        ],
+        "pages": [
+          5,
+          4,
+          4,
+          1,
+          3,
+          1,
+          5
+        ],
+        "evidence_ranks": {
+          "Mạch lạc và bao phủ": 1
+        },
+        "hit": 1,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "complete": 1,
+        "latency_ms": 21.13883400306804
+      },
+      "targeted": {
+        "chunk_ids": [
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p5-c80",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p4-c57",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p4-c55",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p1-c3"
+        ],
+        "pages": [
+          5,
+          4,
+          4,
+          1
+        ],
+        "evidence_ranks": {
+          "Mạch lạc và bao phủ": 1
+        },
+        "hit": 1,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "complete": 1,
+        "latency_ms": 23.392208000586834,
+        "followup": ""
+      }
+    },
+    {
+      "id": "C05",
+      "paper": "cohan",
+      "question": "Compared with the pointer-generator baseline, roughly how many ROUGE-1 points did the method gain on arXiv and PubMed, respectively?",
+      "expected": "Khoảng 4 điểm trên arXiv và 3 điểm trên PubMed.",
+      "requirements": [
+        {
+          "label": "Mức tăng trên hai tập",
+          "anchors": [
+            {
+              "page": 5,
+              "terms": [
+                "about 4 and 3 points higher",
+                "arxiv and pubmed"
+              ]
+            }
+          ]
+        }
+      ],
+      "gold_pages": [
+        5
+      ],
+      "baseline": {
+        "chunk_ids": [
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p5-c69",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p5-c65",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p5-c63",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p1-c11"
+        ],
+        "pages": [
+          5,
+          5,
+          5,
+          1
+        ],
+        "evidence_ranks": {
+          "Mức tăng trên hai tập": 1
+        },
+        "hit": 1,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "complete": 1,
+        "latency_ms": 16.83370800310513
+      },
+      "wider": {
+        "chunk_ids": [
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p5-c69",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p5-c65",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p5-c63",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p1-c11",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p4-c56",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p5-c66",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p5-c70"
+        ],
+        "pages": [
+          5,
+          5,
+          5,
+          1,
+          4,
+          5,
+          5
+        ],
+        "evidence_ranks": {
+          "Mức tăng trên hai tập": 1
+        },
+        "hit": 1,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "complete": 1,
+        "latency_ms": 16.892624997126404
+      },
+      "targeted": {
+        "chunk_ids": [
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p5-c69",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p5-c65",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p5-c63",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p1-c11"
+        ],
+        "pages": [
+          5,
+          5,
+          5,
+          1
+        ],
+        "evidence_ranks": {
+          "Mức tăng trên hai tập": 1
+        },
+        "hit": 1,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "complete": 1,
+        "latency_ms": 16.83370800310513,
+        "followup": ""
+      }
+    },
+    {
+      "id": "C06",
+      "paper": "cohan",
+      "question": "Bài báo lấy tiêu đề mục cấp nào để biểu diễn cấu trúc diễn ngôn, rồi dùng công cụ gì để chuyển LaTeX thành văn bản?",
+      "followup": "Section headings discourse information and conversion from LaTeX to plain text in dataset preparation.",
+      "expected": "Tiêu đề cấp 1. Dùng Pandoc để chuyển LaTeX thành văn bản thuần.",
+      "requirements": [
+        {
+          "label": "Tiêu đề cấp 1",
+          "anchors": [
+            {
+              "page": 4,
+              "terms": [
+                "level-1 section headings"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Pandoc",
+          "anchors": [
+            {
+              "page": 4,
+              "terms": [
+                "using pandoc"
+              ]
+            }
+          ]
+        }
+      ],
+      "gold_pages": [
+        4
+      ],
+      "baseline": {
+        "chunk_ids": [
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p4-c53",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p1-c5",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p1-c3",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p1-c2"
+        ],
+        "pages": [
+          4,
+          1,
+          1,
+          1
+        ],
+        "evidence_ranks": {
+          "Tiêu đề cấp 1": 1,
+          "Pandoc": null
+        },
+        "hit": 1,
+        "recall": 0.5,
+        "reciprocal_rank": 1.0,
+        "complete": 0,
+        "latency_ms": 16.087417003291193
+      },
+      "wider": {
+        "chunk_ids": [
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p4-c53",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p1-c5",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p1-c3",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p1-c2",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p4-c54",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p1-c10",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p1-c8"
+        ],
+        "pages": [
+          4,
+          1,
+          1,
+          1,
+          4,
+          1,
+          1
+        ],
+        "evidence_ranks": {
+          "Tiêu đề cấp 1": 1,
+          "Pandoc": 5
+        },
+        "hit": 1,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "complete": 1,
+        "latency_ms": 14.679458996397443
+      },
+      "targeted": {
+        "chunk_ids": [
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p4-c53",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p1-c5",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p1-c3",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p1-c2",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p4-c54",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p1-c10"
+        ],
+        "pages": [
+          4,
+          1,
+          1,
+          1,
+          4,
+          1
+        ],
+        "evidence_ranks": {
+          "Tiêu đề cấp 1": 1,
+          "Pandoc": 5
+        },
+        "hit": 1,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "complete": 1,
+        "latency_ms": 31.166917004156858,
+        "followup": "Section headings discourse information and conversion from LaTeX to plain text in dataset preparation."
+      }
+    },
+    {
+      "id": "C07",
+      "paper": "cohan",
+      "question": "How does the decoder mitigate repetitive phrases and how does it handle unknown tokens?",
+      "followup": "Copying from source decoder binary choice unknown token prediction in long document summarization.",
+      "expected": "Dùng vector coverage cộng dồn trọng số chú ý để giảm lặp. Cơ chế sao chép cho phép chọn từ từ văn bản nguồn.",
+      "requirements": [
+        {
+          "label": "Bộ giải mã theo dõi coverage",
+          "anchors": [
+            {
+              "page": 3,
+              "terms": [
+                "track attention coverage to avoid repeatedly"
+              ]
+            },
+            {
+              "page": 3,
+              "terms": [
+                "sum of attention weight vectors at previous timesteps"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Sao chép từ văn bản nguồn",
+          "anchors": [
+            {
+              "page": 3,
+              "terms": [
+                "copy words directly from source"
+              ]
+            },
+            {
+              "page": 3,
+              "terms": [
+                "copying a word from the source"
+              ]
+            }
+          ]
+        }
+      ],
+      "gold_pages": [
+        3
+      ],
+      "baseline": {
+        "chunk_ids": [
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p2-c15",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p1-c10",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p3-c39",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p1-c8"
+        ],
+        "pages": [
+          2,
+          1,
+          3,
+          1
+        ],
+        "evidence_ranks": {
+          "Bộ giải mã theo dõi coverage": 3,
+          "Sao chép từ văn bản nguồn": null
+        },
+        "hit": 1,
+        "recall": 0.5,
+        "reciprocal_rank": 0.3333333333333333,
+        "complete": 0,
+        "latency_ms": 15.570208001008723
+      },
+      "wider": {
+        "chunk_ids": [
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p2-c15",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p1-c10",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p3-c39",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p1-c8",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p1-c12",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p2-c28",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p2-c18"
+        ],
+        "pages": [
+          2,
+          1,
+          3,
+          1,
+          1,
+          2,
+          2
+        ],
+        "evidence_ranks": {
+          "Bộ giải mã theo dõi coverage": 3,
+          "Sao chép từ văn bản nguồn": null
+        },
+        "hit": 1,
+        "recall": 0.5,
+        "reciprocal_rank": 0.3333333333333333,
+        "complete": 0,
+        "latency_ms": 14.710374998685438
+      },
+      "targeted": {
+        "chunk_ids": [
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p2-c15",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p1-c10",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p3-c39",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p1-c8",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p1-c12",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p2-c16"
+        ],
+        "pages": [
+          2,
+          1,
+          3,
+          1,
+          1,
+          2
+        ],
+        "evidence_ranks": {
+          "Bộ giải mã theo dõi coverage": 3,
+          "Sao chép từ văn bản nguồn": null
+        },
+        "hit": 1,
+        "recall": 0.5,
+        "reciprocal_rank": 0.3333333333333333,
+        "complete": 0,
+        "latency_ms": 30.704624005011283,
+        "followup": "Copying from source decoder binary choice unknown token prediction in long document summarization."
+      }
+    },
+    {
+      "id": "C08",
+      "paper": "cohan",
+      "question": "What framework version and batch size were used to train the model?",
+      "followup": "Implementation details framework version and mini-batch size for the experiments.",
+      "expected": "TensorFlow 1.4 và mini-batch 16.",
+      "requirements": [
+        {
+          "label": "TensorFlow 1.4",
+          "anchors": [
+            {
+              "page": 4,
+              "terms": [
+                "tensorflow 1.4"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Mini-batch 16",
+          "anchors": [
+            {
+              "page": 4,
+              "terms": [
+                "mini-batches of size 16"
+              ]
+            }
+          ]
+        }
+      ],
+      "gold_pages": [
+        4
+      ],
+      "baseline": {
+        "chunk_ids": [
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p4-c60",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p4-c61",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p5-c66",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p5-c67"
+        ],
+        "pages": [
+          4,
+          4,
+          5,
+          5
+        ],
+        "evidence_ranks": {
+          "TensorFlow 1.4": null,
+          "Mini-batch 16": null
+        },
+        "hit": 0,
+        "recall": 0.0,
+        "reciprocal_rank": 0,
+        "complete": 0,
+        "latency_ms": 16.910083002585452
+      },
+      "wider": {
+        "chunk_ids": [
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p4-c60",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p4-c61",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p5-c66",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p5-c67",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p4-c56",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p4-c59",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p4-c58"
+        ],
+        "pages": [
+          4,
+          4,
+          5,
+          5,
+          4,
+          4,
+          4
+        ],
+        "evidence_ranks": {
+          "TensorFlow 1.4": 7,
+          "Mini-batch 16": 6
+        },
+        "hit": 1,
+        "recall": 1.0,
+        "reciprocal_rank": 0.16666666666666666,
+        "complete": 1,
+        "latency_ms": 17.671916997642256
+      },
+      "targeted": {
+        "chunk_ids": [
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p4-c60",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p4-c61",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p5-c66",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p5-c67",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p4-c57",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p5-c77",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p4-c58"
+        ],
+        "pages": [
+          4,
+          4,
+          5,
+          5,
+          4,
+          5,
+          4
+        ],
+        "evidence_ranks": {
+          "TensorFlow 1.4": 7,
+          "Mini-batch 16": null
+        },
+        "hit": 1,
+        "recall": 0.5,
+        "reciprocal_rank": 0.14285714285714285,
+        "complete": 0,
+        "latency_ms": 33.50558300007833,
+        "followup": "Implementation details framework version and mini-batch size for the experiments."
+      }
+    },
+    {
+      "id": "C09",
+      "paper": "cohan",
+      "question": "Bài báo công bố bao nhiêu điểm BLEU-4 trên bộ dữ liệu WMT 2018?",
+      "expected": "Không có bằng chứng về phép đo BLEU-4 trên WMT 2018 trong bài.",
+      "requirements": [],
+      "gold_pages": [],
+      "baseline": {
+        "chunk_ids": [
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p3-c41",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p3-c32",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p4-c47",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p5-c65"
+        ],
+        "pages": [
+          3,
+          3,
+          4,
+          5
+        ],
+        "evidence_ranks": {},
+        "hit": null,
+        "recall": null,
+        "reciprocal_rank": null,
+        "complete": null,
+        "latency_ms": 18.97970900608925
+      },
+      "wider": {
+        "chunk_ids": [
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p3-c41",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p3-c32",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p4-c47",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p5-c65",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p4-c50",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p4-c48",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p2-c26"
+        ],
+        "pages": [
+          3,
+          3,
+          4,
+          5,
+          4,
+          4,
+          2
+        ],
+        "evidence_ranks": {},
+        "hit": null,
+        "recall": null,
+        "reciprocal_rank": null,
+        "complete": null,
+        "latency_ms": 18.47270900179865
+      },
+      "targeted": {
+        "chunk_ids": [
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p3-c41",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p3-c32",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p4-c47",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p5-c65"
+        ],
+        "pages": [
+          3,
+          3,
+          4,
+          5
+        ],
+        "evidence_ranks": {},
+        "hit": null,
+        "recall": null,
+        "reciprocal_rank": null,
+        "complete": null,
+        "latency_ms": 18.97970900608925,
+        "followup": ""
+      }
+    },
+    {
+      "id": "C10",
+      "paper": "cohan",
+      "question": "What differential privacy epsilon did the authors guarantee?",
+      "expected": "Bài báo không nêu một mức bảo đảm epsilon cho quyền riêng tư vi sai.",
+      "requirements": [],
+      "gold_pages": [],
+      "baseline": {
+        "chunk_ids": [
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p4-c49",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p4-c48",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p3-c46",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p1-c7"
+        ],
+        "pages": [
+          4,
+          4,
+          3,
+          1
+        ],
+        "evidence_ranks": {},
+        "hit": null,
+        "recall": null,
+        "reciprocal_rank": null,
+        "complete": null,
+        "latency_ms": 17.515500003355555
+      },
+      "wider": {
+        "chunk_ids": [
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p4-c49",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p4-c48",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p3-c46",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p1-c7",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p5-c66",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p4-c57",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p5-c78"
+        ],
+        "pages": [
+          4,
+          4,
+          3,
+          1,
+          5,
+          4,
+          5
+        ],
+        "evidence_ranks": {},
+        "hit": null,
+        "recall": null,
+        "reciprocal_rank": null,
+        "complete": null,
+        "latency_ms": 15.716542002337519
+      },
+      "targeted": {
+        "chunk_ids": [
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p4-c49",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p4-c48",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p3-c46",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p1-c7"
+        ],
+        "pages": [
+          4,
+          4,
+          3,
+          1
+        ],
+        "evidence_ranks": {},
+        "hit": null,
+        "recall": null,
+        "reciprocal_rank": null,
+        "complete": null,
+        "latency_ms": 17.515500003355555,
+        "followup": ""
+      }
+    },
+    {
+      "id": "L01",
+      "paper": "lu",
+      "question": "Bài báo lấy dữ liệu gốc cho Multi-XScience từ hai nguồn nào?",
+      "expected": "arXiv.org và Microsoft Academic Graph (MAG).",
+      "requirements": [
+        {
+          "label": "arXiv và MAG",
+          "anchors": [
+            {
+              "page": 2,
+              "terms": [
+                "arxiv.org and the microsoft academic graph"
+              ]
+            }
+          ]
+        }
+      ],
+      "gold_pages": [
+        2
+      ],
+      "baseline": {
+        "chunk_ids": [
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p2-c17",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p2-c14",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p2-c26",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p1-c13"
+        ],
+        "pages": [
+          2,
+          2,
+          2,
+          1
+        ],
+        "evidence_ranks": {
+          "arXiv và MAG": null
+        },
+        "hit": 0,
+        "recall": 0.0,
+        "reciprocal_rank": 0,
+        "complete": 0,
+        "latency_ms": 17.059666002751328
+      },
+      "wider": {
+        "chunk_ids": [
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p2-c17",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p2-c14",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p2-c26",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p1-c13",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p1-c2",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p5-c71",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p2-c25"
+        ],
+        "pages": [
+          2,
+          2,
+          2,
+          1,
+          1,
+          5,
+          2
+        ],
+        "evidence_ranks": {
+          "arXiv và MAG": null
+        },
+        "hit": 0,
+        "recall": 0.0,
+        "reciprocal_rank": 0,
+        "complete": 0,
+        "latency_ms": 17.720541996823158
+      },
+      "targeted": {
+        "chunk_ids": [
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p2-c17",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p2-c14",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p2-c26",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p1-c13"
+        ],
+        "pages": [
+          2,
+          2,
+          2,
+          1
+        ],
+        "evidence_ranks": {
+          "arXiv và MAG": null
+        },
+        "hit": 0,
+        "recall": 0.0,
+        "reciprocal_rank": 0,
+        "complete": 0,
+        "latency_ms": 17.059666002751328,
+        "followup": ""
+      }
+    },
+    {
+      "id": "L02",
+      "paper": "lu",
+      "question": "What are the train, validation and test set sizes reported for Multi-XScience?",
+      "expected": "30.369 mẫu huấn luyện, 5.066 xác thực và 5.093 kiểm thử.",
+      "requirements": [
+        {
+          "label": "Cả ba số lượng",
+          "anchors": [
+            {
+              "page": 2,
+              "terms": [
+                "30,369/5,066/5,093"
+              ]
+            }
+          ]
+        }
+      ],
+      "gold_pages": [
+        2
+      ],
+      "baseline": {
+        "chunk_ids": [
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p2-c25",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p4-c58",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p3-c39",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p2-c26"
+        ],
+        "pages": [
+          2,
+          4,
+          3,
+          2
+        ],
+        "evidence_ranks": {
+          "Cả ba số lượng": 1
+        },
+        "hit": 1,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "complete": 1,
+        "latency_ms": 19.85120800236473
+      },
+      "wider": {
+        "chunk_ids": [
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p2-c25",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p4-c58",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p3-c39",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p2-c26",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p4-c55",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p2-c17",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p4-c57"
+        ],
+        "pages": [
+          2,
+          4,
+          3,
+          2,
+          4,
+          2,
+          4
+        ],
+        "evidence_ranks": {
+          "Cả ba số lượng": 1
+        },
+        "hit": 1,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "complete": 1,
+        "latency_ms": 17.379749995598104
+      },
+      "targeted": {
+        "chunk_ids": [
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p2-c25",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p4-c58",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p3-c39",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p2-c26"
+        ],
+        "pages": [
+          2,
+          4,
+          3,
+          2
+        ],
+        "evidence_ranks": {
+          "Cả ba số lượng": 1
+        },
+        "hit": 1,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "complete": 1,
+        "latency_ms": 19.85120800236473,
+        "followup": ""
+      }
+    },
+    {
+      "id": "L03",
+      "paper": "lu",
+      "question": "What texts are used as model inputs, and what does one target summary represent?",
+      "followup": "What is a target summary in the dataset creation, and why did the authors segment longer related work sections?",
+      "expected": "Đầu vào gồm abstract của bài truy vấn và abstract các bài được trích dẫn. Mỗi đích là một đoạn trong phần nghiên cứu liên quan của bài truy vấn.",
+      "requirements": [
+        {
+          "label": "Abstract bài truy vấn và bài tham chiếu",
+          "anchors": [
+            {
+              "page": 2,
+              "terms": [
+                "query document’s abstract",
+                "abstracts of articles it references"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Một đoạn nghiên cứu liên quan",
+          "anchors": [
+            {
+              "page": 2,
+              "terms": [
+                "a paragraph in the related-work section"
+              ]
+            }
+          ]
+        }
+      ],
+      "gold_pages": [
+        2
+      ],
+      "baseline": {
+        "chunk_ids": [
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p5-c72",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p3-c36",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p4-c44",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p3-c41"
+        ],
+        "pages": [
+          5,
+          3,
+          4,
+          3
+        ],
+        "evidence_ranks": {
+          "Abstract bài truy vấn và bài tham chiếu": null,
+          "Một đoạn nghiên cứu liên quan": null
+        },
+        "hit": 0,
+        "recall": 0.0,
+        "reciprocal_rank": 0,
+        "complete": 0,
+        "latency_ms": 16.510125002241693
+      },
+      "wider": {
+        "chunk_ids": [
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p5-c72",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p3-c36",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p4-c44",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p3-c41",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p4-c45",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p5-c69",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p3-c30"
+        ],
+        "pages": [
+          5,
+          3,
+          4,
+          3,
+          4,
+          5,
+          3
+        ],
+        "evidence_ranks": {
+          "Abstract bài truy vấn và bài tham chiếu": null,
+          "Một đoạn nghiên cứu liên quan": null
+        },
+        "hit": 0,
+        "recall": 0.0,
+        "reciprocal_rank": 0,
+        "complete": 0,
+        "latency_ms": 16.78458300011698
+      },
+      "targeted": {
+        "chunk_ids": [
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p5-c72",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p3-c36",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p4-c44",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p3-c41",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p3-c32",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p5-c66",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p3-c30"
+        ],
+        "pages": [
+          5,
+          3,
+          4,
+          3,
+          3,
+          5,
+          3
+        ],
+        "evidence_ranks": {
+          "Abstract bài truy vấn và bài tham chiếu": null,
+          "Một đoạn nghiên cứu liên quan": null
+        },
+        "hit": 0,
+        "recall": 0.0,
+        "reciprocal_rank": 0,
+        "complete": 0,
+        "latency_ms": 31.79433300101664,
+        "followup": "What is a target summary in the dataset creation, and why did the authors segment longer related work sections?"
+      }
+    },
+    {
+      "id": "L04",
+      "paper": "lu",
+      "question": "Tại sao nhóm tác giả dùng abstract thay cho toàn văn của các bài tham chiếu, và vì sao họ chia phần related work thành các đoạn?",
+      "followup": "Dataset construction motivation for segmenting the whole related work and approximating reference documents by their abstracts.",
+      "expected": "Toàn văn có thể không sẵn vì bản quyền. Chia đoạn để tránh đích quá dài và tách các hướng nghiên cứu riêng.",
+      "requirements": [
+        {
+          "label": "Toàn văn và hạn chế bản quyền",
+          "anchors": [
+            {
+              "page": 2,
+              "terms": [
+                "full text of reference papers",
+                "copyright restrictions"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Đích quá dài",
+          "anchors": [
+            {
+              "page": 2,
+              "terms": [
+                "struggle with extremely long input and generation targets"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tách hướng nghiên cứu",
+          "anchors": [
+            {
+              "page": 2,
+              "terms": [
+                "different research threads",
+                "independent topics"
+              ]
+            }
+          ]
+        }
+      ],
+      "gold_pages": [
+        2
+      ],
+      "baseline": {
+        "chunk_ids": [
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p2-c24",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p3-c30",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p5-c64",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p5-c65"
+        ],
+        "pages": [
+          2,
+          3,
+          5,
+          5
+        ],
+        "evidence_ranks": {
+          "Toàn văn và hạn chế bản quyền": 1,
+          "Đích quá dài": null,
+          "Tách hướng nghiên cứu": null
+        },
+        "hit": 1,
+        "recall": 0.3333333333333333,
+        "reciprocal_rank": 1.0,
+        "complete": 0,
+        "latency_ms": 15.78479100135155
+      },
+      "wider": {
+        "chunk_ids": [
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p2-c24",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p3-c30",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p5-c64",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p5-c65",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p1-c2",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p2-c14",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p2-c28"
+        ],
+        "pages": [
+          2,
+          3,
+          5,
+          5,
+          1,
+          2,
+          2
+        ],
+        "evidence_ranks": {
+          "Toàn văn và hạn chế bản quyền": 1,
+          "Đích quá dài": null,
+          "Tách hướng nghiên cứu": null
+        },
+        "hit": 1,
+        "recall": 0.3333333333333333,
+        "reciprocal_rank": 1.0,
+        "complete": 0,
+        "latency_ms": 14.540292002493516
+      },
+      "targeted": {
+        "chunk_ids": [
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p2-c24",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p3-c30",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p5-c64",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p5-c65",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p5-c69",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p1-c6",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p2-c23"
+        ],
+        "pages": [
+          2,
+          3,
+          5,
+          5,
+          5,
+          1,
+          2
+        ],
+        "evidence_ranks": {
+          "Toàn văn và hạn chế bản quyền": 1,
+          "Đích quá dài": null,
+          "Tách hướng nghiên cứu": 7
+        },
+        "hit": 1,
+        "recall": 0.6666666666666666,
+        "reciprocal_rank": 1.0,
+        "complete": 0,
+        "latency_ms": 31.138499005464837,
+        "followup": "Dataset construction motivation for segmenting the whole related work and approximating reference documents by their abstracts."
+      }
+    },
+    {
+      "id": "L05",
+      "paper": "lu",
+      "question": "Which evaluated system had the highest ROUGE-L score in Table 6, and what was its value?",
+      "expected": "Pointer-Generator đạt ROUGE-L cao nhất trong bảng 6 với 30,63.",
+      "requirements": [
+        {
+          "label": "Pointer-Generator, ROUGE-L 30,63",
+          "anchors": [
+            {
+              "page": 4,
+              "terms": [
+                "pointer-generator 34.11 6.76 30.63"
+              ]
+            }
+          ]
+        }
+      ],
+      "gold_pages": [
+        4
+      ],
+      "baseline": {
+        "chunk_ids": [
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p5-c63",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p3-c38",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p3-c34",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p4-c43"
+        ],
+        "pages": [
+          5,
+          3,
+          3,
+          4
+        ],
+        "evidence_ranks": {
+          "Pointer-Generator, ROUGE-L 30,63": null
+        },
+        "hit": 0,
+        "recall": 0.0,
+        "reciprocal_rank": 0,
+        "complete": 0,
+        "latency_ms": 15.325291999033652
+      },
+      "wider": {
+        "chunk_ids": [
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p5-c63",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p3-c38",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p3-c34",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p4-c43",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p4-c49",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p4-c57",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p3-c36"
+        ],
+        "pages": [
+          5,
+          3,
+          3,
+          4,
+          4,
+          4,
+          3
+        ],
+        "evidence_ranks": {
+          "Pointer-Generator, ROUGE-L 30,63": null
+        },
+        "hit": 0,
+        "recall": 0.0,
+        "reciprocal_rank": 0,
+        "complete": 0,
+        "latency_ms": 16.148040995176416
+      },
+      "targeted": {
+        "chunk_ids": [
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p5-c63",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p3-c38",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p3-c34",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p4-c43"
+        ],
+        "pages": [
+          5,
+          3,
+          3,
+          4
+        ],
+        "evidence_ranks": {
+          "Pointer-Generator, ROUGE-L 30,63": null
+        },
+        "hit": 0,
+        "recall": 0.0,
+        "reciprocal_rank": 0,
+        "complete": 0,
+        "latency_ms": 15.325291999033652,
+        "followup": ""
+      }
+    },
+    {
+      "id": "L06",
+      "paper": "lu",
+      "question": "How many pairs were used to assess dataset quality manually, and what average score did the dataset receive?",
+      "followup": "Human evaluation on dataset quality: random pairs in test set and inter-judge average quality score.",
+      "expected": "25 cặp. Điểm chất lượng trung bình là 2,82 với khoảng tin cậy 95% ±0,4.",
+      "requirements": [
+        {
+          "label": "25 cặp",
+          "anchors": [
+            {
+              "page": 3,
+              "terms": [
+                "25 pairs randomly selected"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Điểm chất lượng 2,82",
+          "anchors": [
+            {
+              "page": 3,
+              "terms": [
+                "quality score of multi-xscience is 2.82"
+              ]
+            }
+          ]
+        }
+      ],
+      "gold_pages": [
+        3
+      ],
+      "baseline": {
+        "chunk_ids": [
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p3-c38",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p5-c63",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p4-c49",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p3-c37"
+        ],
+        "pages": [
+          3,
+          5,
+          4,
+          3
+        ],
+        "evidence_ranks": {
+          "25 cặp": 4,
+          "Điểm chất lượng 2,82": 1
+        },
+        "hit": 1,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "complete": 1,
+        "latency_ms": 15.680374999647029
+      },
+      "wider": {
+        "chunk_ids": [
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p3-c38",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p5-c63",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p4-c49",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p3-c37",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p3-c34",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p2-c25",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p3-c39"
+        ],
+        "pages": [
+          3,
+          5,
+          4,
+          3,
+          3,
+          2,
+          3
+        ],
+        "evidence_ranks": {
+          "25 cặp": 4,
+          "Điểm chất lượng 2,82": 1
+        },
+        "hit": 1,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "complete": 1,
+        "latency_ms": 14.866416000586469
+      },
+      "targeted": {
+        "chunk_ids": [
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p3-c38",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p5-c63",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p4-c49",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p3-c37"
+        ],
+        "pages": [
+          3,
+          5,
+          4,
+          3
+        ],
+        "evidence_ranks": {
+          "25 cặp": 4,
+          "Điểm chất lượng 2,82": 1
+        },
+        "hit": 1,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "complete": 1,
+        "latency_ms": 30.021874998055864,
+        "followup": "Human evaluation on dataset quality: random pairs in test set and inter-judge average quality score."
+      }
+    },
+    {
+      "id": "L07",
+      "paper": "lu",
+      "question": "Khi giải mã, tác giả dùng beam size và độ dài sinh tối thiểu là bao nhiêu?",
+      "followup": "Decoding settings: beam search and minimal generation length in tokens.",
+      "expected": "Beam size 4 và độ dài sinh tối thiểu 110 token.",
+      "requirements": [
+        {
+          "label": "Beam size 4",
+          "anchors": [
+            {
+              "page": 4,
+              "terms": [
+                "beam size=4"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Độ dài tối thiểu 110 token",
+          "anchors": [
+            {
+              "page": 4,
+              "terms": [
+                "minimal generation length to 110"
+              ]
+            }
+          ]
+        }
+      ],
+      "gold_pages": [
+        4
+      ],
+      "baseline": {
+        "chunk_ids": [
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p4-c47",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p2-c26",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p4-c48",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p3-c29"
+        ],
+        "pages": [
+          4,
+          2,
+          4,
+          3
+        ],
+        "evidence_ranks": {
+          "Beam size 4": 1,
+          "Độ dài tối thiểu 110 token": 1
+        },
+        "hit": 1,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "complete": 1,
+        "latency_ms": 16.781083002570085
+      },
+      "wider": {
+        "chunk_ids": [
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p4-c47",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p2-c26",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p4-c48",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p3-c29",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p4-c55",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p3-c31",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p3-c32"
+        ],
+        "pages": [
+          4,
+          2,
+          4,
+          3,
+          4,
+          3,
+          3
+        ],
+        "evidence_ranks": {
+          "Beam size 4": 1,
+          "Độ dài tối thiểu 110 token": 1
+        },
+        "hit": 1,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "complete": 1,
+        "latency_ms": 14.340791996801272
+      },
+      "targeted": {
+        "chunk_ids": [
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p4-c47",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p2-c26",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p4-c48",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p3-c29",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p4-c45"
+        ],
+        "pages": [
+          4,
+          2,
+          4,
+          3,
+          4
+        ],
+        "evidence_ranks": {
+          "Beam size 4": 1,
+          "Độ dài tối thiểu 110 token": 1
+        },
+        "hit": 1,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "complete": 1,
+        "latency_ms": 34.485208001569845,
+        "followup": "Decoding settings: beam search and minimal generation length in tokens."
+      }
+    },
+    {
+      "id": "L08",
+      "paper": "lu",
+      "question": "Which potential graph-based extension do the authors suggest and what resource already contains the graph information?",
+      "followup": "Extensions of the dataset: graph-based summarization and existing citation graph alignment.",
+      "expected": "Dùng thông tin đồ thị trích dẫn làm đầu vào cho mô hình tóm tắt theo đồ thị. Tập dữ liệu đã được căn chỉnh với MAG.",
+      "requirements": [
+        {
+          "label": "Tóm tắt theo đồ thị và MAG",
+          "anchors": [
+            {
+              "page": 5,
+              "terms": [
+                "graph-based summarization",
+                "aligned with mag",
+                "citation graph"
+              ]
+            }
+          ]
+        }
+      ],
+      "gold_pages": [
+        5
+      ],
+      "baseline": {
+        "chunk_ids": [
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p5-c69",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p5-c72",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p1-c6",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p1-c3"
+        ],
+        "pages": [
+          5,
+          5,
+          1,
+          1
+        ],
+        "evidence_ranks": {
+          "Tóm tắt theo đồ thị và MAG": 1
+        },
+        "hit": 1,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "complete": 1,
+        "latency_ms": 14.618542001699097
+      },
+      "wider": {
+        "chunk_ids": [
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p5-c69",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p5-c72",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p1-c6",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p1-c3",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p1-c13",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p5-c66",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p3-c41"
+        ],
+        "pages": [
+          5,
+          5,
+          1,
+          1,
+          1,
+          5,
+          3
+        ],
+        "evidence_ranks": {
+          "Tóm tắt theo đồ thị và MAG": 1
+        },
+        "hit": 1,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "complete": 1,
+        "latency_ms": 15.19733399618417
+      },
+      "targeted": {
+        "chunk_ids": [
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p5-c69",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p5-c72",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p1-c6",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p1-c3",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p4-c44"
+        ],
+        "pages": [
+          5,
+          5,
+          1,
+          1,
+          4
+        ],
+        "evidence_ranks": {
+          "Tóm tắt theo đồ thị và MAG": 1
+        },
+        "hit": 1,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "complete": 1,
+        "latency_ms": 29.72895900165895,
+        "followup": "Extensions of the dataset: graph-based summarization and existing citation graph alignment."
+      }
+    },
+    {
+      "id": "L09",
+      "paper": "lu",
+      "question": "Tên ấn phẩm khoa học tiếng Việt nào được sử dụng làm tập kiểm thử riêng?",
+      "expected": "Bài báo không nêu tập kiểm thử riêng cho ấn phẩm khoa học tiếng Việt.",
+      "requirements": [],
+      "gold_pages": [],
+      "baseline": {
+        "chunk_ids": [
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p5-c66",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p3-c41",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p1-c0",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p5-c67"
+        ],
+        "pages": [
+          5,
+          3,
+          1,
+          5
+        ],
+        "evidence_ranks": {},
+        "hit": null,
+        "recall": null,
+        "reciprocal_rank": null,
+        "complete": null,
+        "latency_ms": 18.656791995454114
+      },
+      "wider": {
+        "chunk_ids": [
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p5-c66",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p3-c41",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p1-c0",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p5-c67",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p4-c44",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p1-c5",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p4-c46"
+        ],
+        "pages": [
+          5,
+          3,
+          1,
+          5,
+          4,
+          1,
+          4
+        ],
+        "evidence_ranks": {},
+        "hit": null,
+        "recall": null,
+        "reciprocal_rank": null,
+        "complete": null,
+        "latency_ms": 16.9358330022078
+      },
+      "targeted": {
+        "chunk_ids": [
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p5-c66",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p3-c41",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p1-c0",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p5-c67"
+        ],
+        "pages": [
+          5,
+          3,
+          1,
+          5
+        ],
+        "evidence_ranks": {},
+        "hit": null,
+        "recall": null,
+        "reciprocal_rank": null,
+        "complete": null,
+        "latency_ms": 18.656791995454114,
+        "followup": ""
+      }
+    },
+    {
+      "id": "L10",
+      "paper": "lu",
+      "question": "Which GPU model and peak GPU memory consumption did the experiments report?",
+      "expected": "Bài báo không công bố loại GPU và bộ nhớ GPU đỉnh.",
+      "requirements": [],
+      "gold_pages": [],
+      "baseline": {
+        "chunk_ids": [
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p4-c57",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p4-c43",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p3-c32",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p1-c5"
+        ],
+        "pages": [
+          4,
+          4,
+          3,
+          1
+        ],
+        "evidence_ranks": {},
+        "hit": null,
+        "recall": null,
+        "reciprocal_rank": null,
+        "complete": null,
+        "latency_ms": 17.39333300065482
+      },
+      "wider": {
+        "chunk_ids": [
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p4-c57",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p4-c43",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p3-c32",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p1-c5",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p4-c56",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p3-c29",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p3-c41"
+        ],
+        "pages": [
+          4,
+          4,
+          3,
+          1,
+          4,
+          3,
+          3
+        ],
+        "evidence_ranks": {},
+        "hit": null,
+        "recall": null,
+        "reciprocal_rank": null,
+        "complete": null,
+        "latency_ms": 17.012333002639934
+      },
+      "targeted": {
+        "chunk_ids": [
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p4-c57",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p4-c43",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p3-c32",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p1-c5"
+        ],
+        "pages": [
+          4,
+          4,
+          3,
+          1
+        ],
+        "evidence_ranks": {},
+        "hit": null,
+        "recall": null,
+        "reciprocal_rank": null,
+        "complete": null,
+        "latency_ms": 17.39333300065482,
+        "followup": ""
+      }
+    }
+  ]
+}

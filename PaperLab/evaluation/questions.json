@@ -1,0 +1,142 @@
+[
+  {
+    "id": "C01", "paper": "cohan", "question": "What research problem do the authors address?",
+    "expected": "Tóm tắt trừu tượng cho tài liệu đơn dài có cấu trúc, ví dụ bài báo khoa học.",
+    "requirements": [{"label": "Tóm tắt trừu tượng văn bản dài", "anchors": [
+      {"page": 1, "terms": ["abstractive summarization of single, longer-form documents"]},
+      {"page": 1, "terms": ["abstractive summarization of longer documents"]}
+    ]}]
+  },
+  {
+    "id": "C02", "paper": "cohan", "question": "Mô hình tóm tắt của Cohan gồm các thành phần mã hóa và giải mã nào?",
+    "expected": "Bộ mã hóa phân cấp nắm cấu trúc diễn ngôn, bộ giải mã dùng cơ chế chú ý theo diễn ngôn.",
+    "requirements": [
+      {"label": "Bộ mã hóa phân cấp", "anchors": [{"page": 1, "terms": ["hierarchical encoder"]}, {"page": 2, "terms": ["hierarchical rnn"]}]},
+      {"label": "Bộ giải mã chú ý theo diễn ngôn", "anchors": [{"page": 1, "terms": ["discourse-aware decoder"]}, {"page": 2, "terms": ["discourse-aware attention"]}]}
+    ]
+  },
+  {
+    "id": "C03", "paper": "cohan", "question": "Which repositories contributed the two scientific-paper datasets and what F1 metric did the authors use?",
+    "followup": "Which automatic evaluation metric and scoring protocol were used in the setup of the experiments?",
+    "expected": "arXiv và PubMed. Nhóm tác giả dùng điểm F1 ROUGE trên toàn văn bản tóm tắt.",
+    "requirements": [
+      {"label": "Cả hai nguồn dữ liệu", "anchors": [{"page": 1, "terms": ["arxiv", "pubmed"]}, {"page": 4, "terms": ["arxiv.org and pubmed.com"]}]},
+      {"label": "F1 ROUGE", "anchors": [{"page": 4, "terms": ["full-length f-1 rouge scores"]}]}
+    ]
+  },
+  {
+    "id": "C04", "paper": "cohan", "question": "Các tác giả nói ROUGE bỏ sót những đặc tính nào của bản tóm tắt?",
+    "expected": "ROUGE không phản ánh đầy đủ sự mạch lạc hoặc độ bao phủ của bản tóm tắt dài.",
+    "requirements": [{"label": "Mạch lạc và bao phủ", "anchors": [{"page": 5, "terms": ["coherence or coverage of the summaries"]}]}]
+  },
+  {
+    "id": "C05", "paper": "cohan", "question": "Compared with the pointer-generator baseline, roughly how many ROUGE-1 points did the method gain on arXiv and PubMed, respectively?",
+    "expected": "Khoảng 4 điểm trên arXiv và 3 điểm trên PubMed.",
+    "requirements": [{"label": "Mức tăng trên hai tập", "anchors": [{"page": 5, "terms": ["about 4 and 3 points higher", "arxiv and pubmed"]}]}]
+  },
+  {
+    "id": "C06", "paper": "cohan", "question": "Bài báo lấy tiêu đề mục cấp nào để biểu diễn cấu trúc diễn ngôn, rồi dùng công cụ gì để chuyển LaTeX thành văn bản?",
+    "followup": "Section headings discourse information and conversion from LaTeX to plain text in dataset preparation.",
+    "expected": "Tiêu đề cấp 1. Dùng Pandoc để chuyển LaTeX thành văn bản thuần.",
+    "requirements": [
+      {"label": "Tiêu đề cấp 1", "anchors": [{"page": 4, "terms": ["level-1 section headings"]}]},
+      {"label": "Pandoc", "anchors": [{"page": 4, "terms": ["using pandoc"]}]}
+    ]
+  },
+  {
+    "id": "C07", "paper": "cohan", "question": "How does the decoder mitigate repetitive phrases and how does it handle unknown tokens?",
+    "followup": "Copying from source decoder binary choice unknown token prediction in long document summarization.",
+    "expected": "Dùng vector coverage cộng dồn trọng số chú ý để giảm lặp. Cơ chế sao chép cho phép chọn từ từ văn bản nguồn.",
+    "requirements": [
+      {"label": "Bộ giải mã theo dõi coverage", "anchors": [{"page": 3, "terms": ["track attention coverage to avoid repeatedly"]}, {"page": 3, "terms": ["sum of attention weight vectors at previous timesteps"]}]},
+      {"label": "Sao chép từ văn bản nguồn", "anchors": [{"page": 3, "terms": ["copy words directly from source"]}, {"page": 3, "terms": ["copying a word from the source"]}]}
+    ]
+  },
+  {
+    "id": "C08", "paper": "cohan", "question": "What framework version and batch size were used to train the model?",
+    "followup": "Implementation details framework version and mini-batch size for the experiments.",
+    "expected": "TensorFlow 1.4 và mini-batch 16.",
+    "requirements": [
+      {"label": "TensorFlow 1.4", "anchors": [{"page": 4, "terms": ["tensorflow 1.4"]}]},
+      {"label": "Mini-batch 16", "anchors": [{"page": 4, "terms": ["mini-batches of size 16"]}]}
+    ]
+  },
+  {
+    "id": "C09", "paper": "cohan", "question": "Bài báo công bố bao nhiêu điểm BLEU-4 trên bộ dữ liệu WMT 2018?",
+    "expected": "Không có bằng chứng về phép đo BLEU-4 trên WMT 2018 trong bài.",
+    "requirements": []
+  },
+  {
+    "id": "C10", "paper": "cohan", "question": "What differential privacy epsilon did the authors guarantee?",
+    "expected": "Bài báo không nêu một mức bảo đảm epsilon cho quyền riêng tư vi sai.",
+    "requirements": []
+  },
+  {
+    "id": "L01", "paper": "lu", "question": "Bài báo lấy dữ liệu gốc cho Multi-XScience từ hai nguồn nào?",
+    "expected": "arXiv.org và Microsoft Academic Graph (MAG).",
+    "requirements": [{"label": "arXiv và MAG", "anchors": [{"page": 2, "terms": ["arxiv.org and the microsoft academic graph"]}]}]
+  },
+  {
+    "id": "L02", "paper": "lu", "question": "What are the train, validation and test set sizes reported for Multi-XScience?",
+    "expected": "30.369 mẫu huấn luyện, 5.066 xác thực và 5.093 kiểm thử.",
+    "requirements": [{"label": "Cả ba số lượng", "anchors": [{"page": 2, "terms": ["30,369/5,066/5,093"]}]}]
+  },
+  {
+    "id": "L03", "paper": "lu", "question": "What texts are used as model inputs, and what does one target summary represent?",
+    "followup": "What is a target summary in the dataset creation, and why did the authors segment longer related work sections?",
+    "expected": "Đầu vào gồm abstract của bài truy vấn và abstract các bài được trích dẫn. Mỗi đích là một đoạn trong phần nghiên cứu liên quan của bài truy vấn.",
+    "requirements": [
+      {"label": "Abstract bài truy vấn và bài tham chiếu", "anchors": [{"page": 2, "terms": ["query document’s abstract", "abstracts of articles it references"]}]},
+      {"label": "Một đoạn nghiên cứu liên quan", "anchors": [{"page": 2, "terms": ["a paragraph in the related-work section"]}]}
+    ]
+  },
+  {
+    "id": "L04", "paper": "lu", "question": "Tại sao nhóm tác giả dùng abstract thay cho toàn văn của các bài tham chiếu, và vì sao họ chia phần related work thành các đoạn?",
+    "followup": "Dataset construction motivation for segmenting the whole related work and approximating reference documents by their abstracts.",
+    "expected": "Toàn văn có thể không sẵn vì bản quyền. Chia đoạn để tránh đích quá dài và tách các hướng nghiên cứu riêng.",
+    "requirements": [
+      {"label": "Toàn văn và hạn chế bản quyền", "anchors": [{"page": 2, "terms": ["full text of reference papers", "copyright restrictions"]}]},
+      {"label": "Đích quá dài", "anchors": [{"page": 2, "terms": ["struggle with extremely long input and generation targets"]}]},
+      {"label": "Tách hướng nghiên cứu", "anchors": [{"page": 2, "terms": ["different research threads", "independent topics"]}]}
+    ]
+  },
+  {
+    "id": "L05", "paper": "lu", "question": "Which evaluated system had the highest ROUGE-L score in Table 6, and what was its value?",
+    "expected": "Pointer-Generator đạt ROUGE-L cao nhất trong bảng 6 với 30,63.",
+    "requirements": [{"label": "Pointer-Generator, ROUGE-L 30,63", "anchors": [{"page": 4, "terms": ["pointer-generator 34.11 6.76 30.63"]}]}]
+  },
+  {
+    "id": "L06", "paper": "lu", "question": "How many pairs were used to assess dataset quality manually, and what average score did the dataset receive?",
+    "followup": "Human evaluation on dataset quality: random pairs in test set and inter-judge average quality score.",
+    "expected": "25 cặp. Điểm chất lượng trung bình là 2,82 với khoảng tin cậy 95% ±0,4.",
+    "requirements": [
+      {"label": "25 cặp", "anchors": [{"page": 3, "terms": ["25 pairs randomly selected"]}]},
+      {"label": "Điểm chất lượng 2,82", "anchors": [{"page": 3, "terms": ["quality score of multi-xscience is 2.82"]}]}
+    ]
+  },
+  {
+    "id": "L07", "paper": "lu", "question": "Khi giải mã, tác giả dùng beam size và độ dài sinh tối thiểu là bao nhiêu?",
+    "followup": "Decoding settings: beam search and minimal generation length in tokens.",
+    "expected": "Beam size 4 và độ dài sinh tối thiểu 110 token.",
+    "requirements": [
+      {"label": "Beam size 4", "anchors": [{"page": 4, "terms": ["beam size=4"]}]},
+      {"label": "Độ dài tối thiểu 110 token", "anchors": [{"page": 4, "terms": ["minimal generation length to 110"]}]}
+    ]
+  },
+  {
+    "id": "L08", "paper": "lu", "question": "Which potential graph-based extension do the authors suggest and what resource already contains the graph information?",
+    "followup": "Extensions of the dataset: graph-based summarization and existing citation graph alignment.",
+    "expected": "Dùng thông tin đồ thị trích dẫn làm đầu vào cho mô hình tóm tắt theo đồ thị. Tập dữ liệu đã được căn chỉnh với MAG.",
+    "requirements": [{"label": "Tóm tắt theo đồ thị và MAG", "anchors": [{"page": 5, "terms": ["graph-based summarization", "aligned with mag", "citation graph"]}]}]
+  },
+  {
+    "id": "L09", "paper": "lu", "question": "Tên ấn phẩm khoa học tiếng Việt nào được sử dụng làm tập kiểm thử riêng?",
+    "expected": "Bài báo không nêu tập kiểm thử riêng cho ấn phẩm khoa học tiếng Việt.",
+    "requirements": []
+  },
+  {
+    "id": "L10", "paper": "lu", "question": "Which GPU model and peak GPU memory consumption did the experiments report?",
+    "expected": "Bài báo không công bố loại GPU và bộ nhớ GPU đỉnh.",
+    "requirements": []
+  }
+]

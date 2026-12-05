@@ -1,0 +1,1870 @@
+{
+  "timestamp_utc": "2026-11-25T12:20:03+00:00",
+  "mode": "local",
+  "gemini_model": null,
+  "embedding_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "embedding_revision": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+  "versions": {
+    "PyMuPDF": "1.28.2",
+    "sentence-transformers": "5.7.0",
+    "chromadb": "1.5.9",
+    "google-genai": "2.34.0",
+    "torch": "2.15.0",
+    "transformers": "5.24.1"
+  },
+  "host": "Darwin arm64 · Python 3.12.14",
+  "baseline_k": 4,
+  "followup_k": 3,
+  "case_count": 20,
+  "local_k": 7,
+  "answerable_cases": 16,
+  "metrics": {
+    "extractive": {
+      "completed": 20,
+      "errors": 0,
+      "evidence_hit": 1,
+      "evidence_recall": 0.9375,
+      "complete_evidence_rate": 0.875,
+      "mrr": 0.7589285714285714,
+      "median_ms": 33.601666498725535,
+      "followup_count": 0,
+      "no_answer_abstention": 1,
+      "answerable_response_rate": 1,
+      "citation_anchor_recall": 0.75
+    }
+  },
+  "cases": [
+    {
+      "id": "C01",
+      "paper": "cohan",
+      "question": "What research problem do the authors address?",
+      "expected": "Tóm tắt trừu tượng cho tài liệu đơn dài có cấu trúc, ví dụ bài báo khoa học.",
+      "requirements": [
+        {
+          "label": "Tóm tắt trừu tượng văn bản dài",
+          "anchors": [
+            {
+              "page": 1,
+              "terms": [
+                "abstractive summarization of single, longer-form documents"
+              ]
+            },
+            {
+              "page": 1,
+              "terms": [
+                "abstractive summarization of longer documents"
+              ]
+            }
+          ]
+        }
+      ],
+      "gold_pages": [
+        1
+      ],
+      "extractive": {
+        "chunk_ids": [
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p5-c78",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p1-c5",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p5-c79",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p2-c29",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p3-c46",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p4-c52",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p1-c2"
+        ],
+        "pages": [
+          5,
+          1,
+          5,
+          2,
+          3,
+          4,
+          1
+        ],
+        "evidence_ranks": {
+          "Tóm tắt trừu tượng văn bản dài": 7
+        },
+        "hit": 1,
+        "recall": 1.0,
+        "reciprocal_rank": 0.14285714285714285,
+        "complete": 1,
+        "latency_ms": 39.33666700322647,
+        "followup": "",
+        "missing_facet": "",
+        "claims": [
+          {
+            "text": "We propose the first model for abstractive summarization of single, longer-form documents (e.g., research papers).",
+            "references": [
+              {
+                "source_id": "S7",
+                "quote": "We propose the first model for abstractive summarization of single, longer-form documents (e.g., research papers)."
+              }
+            ]
+          },
+          {
+            "text": "They also follow a standard discourse structure describing the problem, methodology, experiments/results, and finally conclusions (Suppe, 1998).",
+            "references": [
+              {
+                "source_id": "S2",
+                "quote": "They also follow a standard discourse structure describing the problem, methodology, experiments/results, and finally conclusions (Suppe, 1998)."
+              }
+            ]
+          },
+          {
+            "text": "While our results are encouraging, there is still much room for improvement for this challenging task; our new datasets can help the community to further explore this problem.",
+            "references": [
+              {
+                "source_id": "S1",
+                "quote": "While our results are encouraging, there is still much room for improvement for this challenging task; our new datasets can help the community to further explore this problem."
+              }
+            ]
+          }
+        ],
+        "missing": [],
+        "cited_pages": {
+          "S7": 1,
+          "S2": 1,
+          "S1": 5
+        },
+        "requirements_in_citations": [
+          "Tóm tắt trừu tượng văn bản dài"
+        ],
+        "citation_anchor_recall": 1.0,
+        "abstained": false,
+        "cited_source_count": 3
+      }
+    },
+    {
+      "id": "C02",
+      "paper": "cohan",
+      "question": "Mô hình tóm tắt của Cohan gồm các thành phần mã hóa và giải mã nào?",
+      "expected": "Bộ mã hóa phân cấp nắm cấu trúc diễn ngôn, bộ giải mã dùng cơ chế chú ý theo diễn ngôn.",
+      "requirements": [
+        {
+          "label": "Bộ mã hóa phân cấp",
+          "anchors": [
+            {
+              "page": 1,
+              "terms": [
+                "hierarchical encoder"
+              ]
+            },
+            {
+              "page": 2,
+              "terms": [
+                "hierarchical rnn"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Bộ giải mã chú ý theo diễn ngôn",
+          "anchors": [
+            {
+              "page": 1,
+              "terms": [
+                "discourse-aware decoder"
+              ]
+            },
+            {
+              "page": 2,
+              "terms": [
+                "discourse-aware attention"
+              ]
+            }
+          ]
+        }
+      ],
+      "gold_pages": [
+        1,
+        2
+      ],
+      "extractive": {
+        "chunk_ids": [
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p3-c45",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p3-c43",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p2-c18",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p2-c23",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p1-c2",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p1-c8",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p1-c12"
+        ],
+        "pages": [
+          3,
+          3,
+          2,
+          2,
+          1,
+          1,
+          1
+        ],
+        "evidence_ranks": {
+          "Bộ mã hóa phân cấp": 4,
+          "Bộ giải mã chú ý theo diễn ngôn": 5
+        },
+        "hit": 1,
+        "recall": 1.0,
+        "reciprocal_rank": 0.25,
+        "complete": 1,
+        "latency_ms": 45.42399999627378,
+        "followup": "",
+        "missing_facet": "",
+        "claims": [
+          {
+            "text": "Our approach consists of a new hierarchical encoder that models the discourse structure of a document, and an attentive discourse-aware decoder to generate the summary.",
+            "references": [
+              {
+                "source_id": "S5",
+                "quote": "Our approach consists of a new hierarchical encoder that models the discourse structure of a document, and an attentive discourse-aware decoder to generate the summary."
+              }
+            ]
+          },
+          {
+            "text": "We propose the first model for abstractive summarization of single, longer-form documents (e.g., research papers).",
+            "references": [
+              {
+                "source_id": "S5",
+                "quote": "We propose the first model for abstractive summarization of single, longer-form documents (e.g., research papers)."
+              }
+            ]
+          },
+          {
+            "text": "However, our model extends theirs by (i) a hierarchical encoder for modeling long documents and (ii) a discourse-aware decoder that captures the information flow from all discourse sections of the document.",
+            "references": [
+              {
+                "source_id": "S1",
+                "quote": "However, our model extends theirs by (i) a hierarchical encoder for modeling long documents and (ii) a discourse-aware decoder that captures the information flow from all discourse sections of the document."
+              }
+            ]
+          }
+        ],
+        "missing": [],
+        "cited_pages": {
+          "S5": 1,
+          "S1": 3
+        },
+        "requirements_in_citations": [
+          "Bộ mã hóa phân cấp",
+          "Bộ giải mã chú ý theo diễn ngôn"
+        ],
+        "citation_anchor_recall": 1.0,
+        "abstained": false,
+        "cited_source_count": 2
+      }
+    },
+    {
+      "id": "C03",
+      "paper": "cohan",
+      "question": "Which repositories contributed the two scientific-paper datasets and what F1 metric did the authors use?",
+      "followup": "Which automatic evaluation metric and scoring protocol were used in the setup of the experiments?",
+      "expected": "arXiv và PubMed. Nhóm tác giả dùng điểm F1 ROUGE trên toàn văn bản tóm tắt.",
+      "requirements": [
+        {
+          "label": "Cả hai nguồn dữ liệu",
+          "anchors": [
+            {
+              "page": 1,
+              "terms": [
+                "arxiv",
+                "pubmed"
+              ]
+            },
+            {
+              "page": 4,
+              "terms": [
+                "arxiv.org and pubmed.com"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "F1 ROUGE",
+          "anchors": [
+            {
+              "page": 4,
+              "terms": [
+                "full-length f-1 rouge scores"
+              ]
+            }
+          ]
+        }
+      ],
+      "gold_pages": [
+        1,
+        4
+      ],
+      "extractive": {
+        "chunk_ids": [
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p4-c52",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p4-c57",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p5-c79",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p5-c69",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p4-c48",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p4-c56",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p5-c78"
+        ],
+        "pages": [
+          4,
+          4,
+          5,
+          5,
+          4,
+          4,
+          5
+        ],
+        "evidence_ranks": {
+          "Cả hai nguồn dữ liệu": 1,
+          "F1 ROUGE": 2
+        },
+        "hit": 1,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "complete": 1,
+        "latency_ms": 33.136792000732385,
+        "followup": "",
+        "missing_facet": "",
+        "claims": [
+          {
+            "text": "introduce two datasets collected from scientific repositories, arXiv.org and PubMed.com.",
+            "references": [
+              {
+                "source_id": "S1",
+                "quote": "introduce two datasets collected from scientific repositories, arXiv.org and PubMed.com."
+              }
+            ]
+          },
+          {
+            "text": "Setup Similar to the majority of published re-search in the summarization literature (Chopra et al., 2016; Nallapati et al., 2016; See et al., 2017), evaluation was done using the ROUGE automatic summarization evaluation metric (Lin, 2004) with full-length F-1 ROUGE scores.",
+            "references": [
+              {
+                "source_id": "S2",
+                "quote": "Setup Similar to the majority of published re-search in the summarization literature (Chopra et al., 2016; Nallapati et al., 2016; See et al., 2017), evaluation was done using the ROUGE automatic summarization evaluation metric (Lin, 2004) with full-length F-1 ROUGE scores."
+              }
+            ]
+          },
+          {
+            "text": "The choice of scientific papers for our dataset is motivated by the fact that scientific papers are examples of long documents that follow a standard discourse structure and they already come with ground truth summaries, making it possible to train supervised neural models.",
+            "references": [
+              {
+                "source_id": "S1",
+                "quote": "The choice of scientific papers for our dataset is motivated by the fact that scientific papers are examples of long documents that follow a standard discourse structure and they already come with ground truth summaries, making it possible to train supervised neural models."
+              }
+            ]
+          }
+        ],
+        "missing": [],
+        "cited_pages": {
+          "S1": 4,
+          "S2": 4
+        },
+        "requirements_in_citations": [
+          "Cả hai nguồn dữ liệu",
+          "F1 ROUGE"
+        ],
+        "citation_anchor_recall": 1.0,
+        "abstained": false,
+        "cited_source_count": 2
+      }
+    },
+    {
+      "id": "C04",
+      "paper": "cohan",
+      "question": "Các tác giả nói ROUGE bỏ sót những đặc tính nào của bản tóm tắt?",
+      "expected": "ROUGE không phản ánh đầy đủ sự mạch lạc hoặc độ bao phủ của bản tóm tắt dài.",
+      "requirements": [
+        {
+          "label": "Mạch lạc và bao phủ",
+          "anchors": [
+            {
+              "page": 5,
+              "terms": [
+                "coherence or coverage of the summaries"
+              ]
+            }
+          ]
+        }
+      ],
+      "gold_pages": [
+        5
+      ],
+      "extractive": {
+        "chunk_ids": [
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p5-c80",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p4-c57",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p1-c2",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p4-c55",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p5-c76",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p4-c49",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p5-c78"
+        ],
+        "pages": [
+          5,
+          4,
+          1,
+          4,
+          5,
+          4,
+          5
+        ],
+        "evidence_ranks": {
+          "Mạch lạc và bao phủ": 1
+        },
+        "hit": 1,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "complete": 1,
+        "latency_ms": 31.403166998643428,
+        "followup": "",
+        "missing_facet": "",
+        "claims": [
+          {
+            "text": "It is non-trivial to evaluate such qualities especially for long document summarization; future work can design expert human evaluations to explore these nuances.",
+            "references": [
+              {
+                "source_id": "S1",
+                "quote": "It is non-trivial to evaluate such qualities especially for long document summarization; future work can design expert human evaluations to explore these nuances."
+              }
+            ]
+          },
+          {
+            "text": "Setup Similar to the majority of published re-search in the summarization literature (Chopra et al., 2016; Nallapati et al., 2016; See et al., 2017), evaluation was done using the ROUGE automatic summarization evaluation metric (Lin, 2004) with full-length F-1 ROUGE scores.",
+            "references": [
+              {
+                "source_id": "S2",
+                "quote": "Setup Similar to the majority of published re-search in the summarization literature (Chopra et al., 2016; Nallapati et al., 2016; See et al., 2017), evaluation was done using the ROUGE automatic summarization evaluation metric (Lin, 2004) with full-length F-1 ROUGE scores."
+              }
+            ]
+          },
+          {
+            "text": "effective evaluation framework, nuances in the coherence or coverage of the summaries are not captured with it.",
+            "references": [
+              {
+                "source_id": "S1",
+                "quote": "effective evaluation framework, nuances in the coherence or coverage of the summaries are not captured with it."
+              }
+            ]
+          }
+        ],
+        "missing": [],
+        "cited_pages": {
+          "S1": 5,
+          "S2": 4
+        },
+        "requirements_in_citations": [
+          "Mạch lạc và bao phủ"
+        ],
+        "citation_anchor_recall": 1.0,
+        "abstained": false,
+        "cited_source_count": 2
+      }
+    },
+    {
+      "id": "C05",
+      "paper": "cohan",
+      "question": "Compared with the pointer-generator baseline, roughly how many ROUGE-1 points did the method gain on arXiv and PubMed, respectively?",
+      "expected": "Khoảng 4 điểm trên arXiv và 3 điểm trên PubMed.",
+      "requirements": [
+        {
+          "label": "Mức tăng trên hai tập",
+          "anchors": [
+            {
+              "page": 5,
+              "terms": [
+                "about 4 and 3 points higher",
+                "arxiv and pubmed"
+              ]
+            }
+          ]
+        }
+      ],
+      "gold_pages": [
+        5
+      ],
+      "extractive": {
+        "chunk_ids": [
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p5-c69",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p5-c65",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p5-c63",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p4-c56",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p5-c66",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p5-c70",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p4-c57"
+        ],
+        "pages": [
+          5,
+          5,
+          5,
+          4,
+          5,
+          5,
+          4
+        ],
+        "evidence_ranks": {
+          "Mức tăng trên hai tập": 1
+        },
+        "hit": 1,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "complete": 1,
+        "latency_ms": 37.91095800261246,
+        "followup": "",
+        "missing_facet": "",
+        "claims": [
+          {
+            "text": "We observe that in our ROUGE-1 score is respectively about 4 and 3 points higher than the abstractive model Pntr-Gen-Seq2Seq for the arXiv and PubMed datasets, providing a significant",
+            "references": [
+              {
+                "source_id": "S1",
+                "quote": "We observe that in our ROUGE-1 score is respectively about 4 and 3 points higher than the abstractive model Pntr-Gen-Seq2Seq for the arXiv and PubMed datasets, providing a significant"
+              }
+            ]
+          },
+          {
+            "text": "Our method also outperforms most of the extractive methods except for LexRank in one of the ROUGE scores.",
+            "references": [
+              {
+                "source_id": "S6",
+                "quote": "Our method also outperforms most of the extractive methods except for LexRank in one of the ROUGE scores."
+              }
+            ]
+          },
+          {
+            "text": "We retain about 3% (5%) of PubMed (ArXiv) as validation data and about another 3% (5%) for test; the rest is used for training.",
+            "references": [
+              {
+                "source_id": "S4",
+                "quote": "We retain about 3% (5%) of PubMed (ArXiv) as validation data and about another 3% (5%) for test; the rest is used for training."
+              }
+            ]
+          }
+        ],
+        "missing": [],
+        "cited_pages": {
+          "S1": 5,
+          "S6": 5,
+          "S4": 4
+        },
+        "requirements_in_citations": [
+          "Mức tăng trên hai tập"
+        ],
+        "citation_anchor_recall": 1.0,
+        "abstained": false,
+        "cited_source_count": 3
+      }
+    },
+    {
+      "id": "C06",
+      "paper": "cohan",
+      "question": "Bài báo lấy tiêu đề mục cấp nào để biểu diễn cấu trúc diễn ngôn, rồi dùng công cụ gì để chuyển LaTeX thành văn bản?",
+      "followup": "Section headings discourse information and conversion from LaTeX to plain text in dataset preparation.",
+      "expected": "Tiêu đề cấp 1. Dùng Pandoc để chuyển LaTeX thành văn bản thuần.",
+      "requirements": [
+        {
+          "label": "Tiêu đề cấp 1",
+          "anchors": [
+            {
+              "page": 4,
+              "terms": [
+                "level-1 section headings"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Pandoc",
+          "anchors": [
+            {
+              "page": 4,
+              "terms": [
+                "using pandoc"
+              ]
+            }
+          ]
+        }
+      ],
+      "gold_pages": [
+        4
+      ],
+      "extractive": {
+        "chunk_ids": [
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p4-c53",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p4-c54",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p1-c10",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p1-c3",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p2-c23",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p1-c9",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p1-c2"
+        ],
+        "pages": [
+          4,
+          4,
+          1,
+          1,
+          2,
+          1,
+          1
+        ],
+        "evidence_ranks": {
+          "Tiêu đề cấp 1": 1,
+          "Pandoc": 2
+        },
+        "hit": 1,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "complete": 1,
+        "latency_ms": 35.36000000167405,
+        "followup": "",
+        "missing_facet": "",
+        "claims": [
+          {
+            "text": "We use the level-1 section headings as the discourse information.",
+            "references": [
+              {
+                "source_id": "S1",
+                "quote": "We use the level-1 section headings as the discourse information."
+              }
+            ]
+          },
+          {
+            "text": "headings as the discourse information.",
+            "references": [
+              {
+                "source_id": "S2",
+                "quote": "headings as the discourse information."
+              }
+            ]
+          },
+          {
+            "text": "For arXiv, we use the LATEX files and convert them to plain text",
+            "references": [
+              {
+                "source_id": "S1",
+                "quote": "For arXiv, we use the LATEX files and convert them to plain text"
+              }
+            ]
+          }
+        ],
+        "missing": [],
+        "cited_pages": {
+          "S1": 4,
+          "S2": 4
+        },
+        "requirements_in_citations": [
+          "Tiêu đề cấp 1"
+        ],
+        "citation_anchor_recall": 0.5,
+        "abstained": false,
+        "cited_source_count": 2
+      }
+    },
+    {
+      "id": "C07",
+      "paper": "cohan",
+      "question": "How does the decoder mitigate repetitive phrases and how does it handle unknown tokens?",
+      "followup": "Copying from source decoder binary choice unknown token prediction in long document summarization.",
+      "expected": "Dùng vector coverage cộng dồn trọng số chú ý để giảm lặp. Cơ chế sao chép cho phép chọn từ từ văn bản nguồn.",
+      "requirements": [
+        {
+          "label": "Bộ giải mã theo dõi coverage",
+          "anchors": [
+            {
+              "page": 3,
+              "terms": [
+                "track attention coverage to avoid repeatedly"
+              ]
+            },
+            {
+              "page": 3,
+              "terms": [
+                "sum of attention weight vectors at previous timesteps"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Sao chép từ văn bản nguồn",
+          "anchors": [
+            {
+              "page": 3,
+              "terms": [
+                "copy words directly from source"
+              ]
+            },
+            {
+              "page": 3,
+              "terms": [
+                "copying a word from the source"
+              ]
+            }
+          ]
+        }
+      ],
+      "gold_pages": [
+        3
+      ],
+      "extractive": {
+        "chunk_ids": [
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p3-c39",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p2-c15",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p2-c18",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p1-c12",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p3-c41",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p1-c8",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p1-c9"
+        ],
+        "pages": [
+          3,
+          2,
+          2,
+          1,
+          3,
+          1,
+          1
+        ],
+        "evidence_ranks": {
+          "Bộ giải mã theo dõi coverage": 1,
+          "Sao chép từ văn bản nguồn": null
+        },
+        "hit": 1,
+        "recall": 0.5,
+        "reciprocal_rank": 1.0,
+        "complete": 0,
+        "latency_ms": 33.79716599738458,
+        "followup": "",
+        "missing_facet": "",
+        "claims": [
+          {
+            "text": "Attentive decoding The attention mechanism maps the decoder state and the encoder states to an output vector, which is a weighted sum of the encoder states and is called context vector (Bah-danau et al., 2014).",
+            "references": [
+              {
+                "source_id": "S3",
+                "quote": "Attentive decoding The attention mechanism maps the decoder state and the encoder states to an output vector, which is a weighted sum of the encoder states and is called context vector (Bah-danau et al., 2014)."
+              }
+            ]
+          },
+          {
+            "text": "Our model includes a hierarchical encoder, capturing the discourse structure of the document and a discourse-aware decoder that generates the summary.",
+            "references": [
+              {
+                "source_id": "S7",
+                "quote": "Our model includes a hierarchical encoder, capturing the discourse structure of the document and a discourse-aware decoder that generates the summary."
+              }
+            ]
+          },
+          {
+            "text": "Decoder coverage In long sequences, the neural generation models tend to repeat phrases where the softmax layer predicts the same phrase multi-ple times over multiple timesteps.",
+            "references": [
+              {
+                "source_id": "S1",
+                "quote": "Decoder coverage In long sequences, the neural generation models tend to repeat phrases where the softmax layer predicts the same phrase multi-ple times over multiple timesteps."
+              }
+            ]
+          }
+        ],
+        "missing": [],
+        "cited_pages": {
+          "S3": 2,
+          "S7": 1,
+          "S1": 3
+        },
+        "requirements_in_citations": [],
+        "citation_anchor_recall": 0.0,
+        "abstained": false,
+        "cited_source_count": 3
+      }
+    },
+    {
+      "id": "C08",
+      "paper": "cohan",
+      "question": "What framework version and batch size were used to train the model?",
+      "followup": "Implementation details framework version and mini-batch size for the experiments.",
+      "expected": "TensorFlow 1.4 và mini-batch 16.",
+      "requirements": [
+        {
+          "label": "TensorFlow 1.4",
+          "anchors": [
+            {
+              "page": 4,
+              "terms": [
+                "tensorflow 1.4"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Mini-batch 16",
+          "anchors": [
+            {
+              "page": 4,
+              "terms": [
+                "mini-batches of size 16"
+              ]
+            }
+          ]
+        }
+      ],
+      "gold_pages": [
+        4
+      ],
+      "extractive": {
+        "chunk_ids": [
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p4-c60",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p4-c61",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p4-c59",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p5-c65",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p5-c66",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p4-c58",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p4-c50"
+        ],
+        "pages": [
+          4,
+          4,
+          4,
+          5,
+          5,
+          4,
+          4
+        ],
+        "evidence_ranks": {
+          "TensorFlow 1.4": 6,
+          "Mini-batch 16": 3
+        },
+        "hit": 1,
+        "recall": 1.0,
+        "reciprocal_rank": 0.3333333333333333,
+        "complete": 1,
+        "latency_ms": 38.65679199952865,
+        "followup": "",
+        "missing_facet": "",
+        "claims": [
+          {
+            "text": "We use mini-batches of size 16 and we limit the document length to 2000 and section length to 500 tokens, and number of sections to 4.",
+            "references": [
+              {
+                "source_id": "S3",
+                "quote": "We use mini-batches of size 16 and we limit the document length to 2000 and section length to 500 tokens, and number of sections to 4."
+              }
+            ]
+          },
+          {
+            "text": "The maximum decoder size was 210 tokens which is in line with average abstract length in our datasets.",
+            "references": [
+              {
+                "source_id": "S1",
+                "quote": "The maximum decoder size was 210 tokens which is in line with average abstract length in our datasets."
+              }
+            ]
+          },
+          {
+            "text": "The vocabulary size is constrained to 50,000; using larger vocabulary size did not result in any improvement.",
+            "references": [
+              {
+                "source_id": "S3",
+                "quote": "The vocabulary size is constrained to 50,000; using larger vocabulary size did not result in any improvement."
+              }
+            ]
+          }
+        ],
+        "missing": [],
+        "cited_pages": {
+          "S3": 4,
+          "S1": 4
+        },
+        "requirements_in_citations": [
+          "Mini-batch 16"
+        ],
+        "citation_anchor_recall": 0.5,
+        "abstained": false,
+        "cited_source_count": 2
+      }
+    },
+    {
+      "id": "C09",
+      "paper": "cohan",
+      "question": "Bài báo công bố bao nhiêu điểm BLEU-4 trên bộ dữ liệu WMT 2018?",
+      "expected": "Không có bằng chứng về phép đo BLEU-4 trên WMT 2018 trong bài.",
+      "requirements": [],
+      "gold_pages": [],
+      "extractive": {
+        "chunk_ids": [
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p4-c47",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p5-c65",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p5-c69",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p4-c50",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p4-c55",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p4-c56",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p5-c79"
+        ],
+        "pages": [
+          4,
+          5,
+          5,
+          4,
+          4,
+          4,
+          5
+        ],
+        "evidence_ranks": {},
+        "hit": null,
+        "recall": null,
+        "reciprocal_rank": null,
+        "complete": null,
+        "latency_ms": 34.36475000489736,
+        "followup": "",
+        "missing_facet": "",
+        "claims": [],
+        "missing": [
+          "Chưa tìm thấy đủ bằng chứng trong tài liệu đã chọn."
+        ],
+        "cited_pages": {},
+        "requirements_in_citations": [],
+        "citation_anchor_recall": null,
+        "abstained": true,
+        "cited_source_count": 0
+      }
+    },
+    {
+      "id": "C10",
+      "paper": "cohan",
+      "question": "What differential privacy epsilon did the authors guarantee?",
+      "expected": "Bài báo không nêu một mức bảo đảm epsilon cho quyền riêng tư vi sai.",
+      "requirements": [],
+      "gold_pages": [],
+      "extractive": {
+        "chunk_ids": [
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p4-c49",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p4-c48",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p3-c46",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p1-c7",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p5-c66",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p4-c57",
+          "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748-p5-c78"
+        ],
+        "pages": [
+          4,
+          4,
+          3,
+          1,
+          5,
+          4,
+          5
+        ],
+        "evidence_ranks": {},
+        "hit": null,
+        "recall": null,
+        "reciprocal_rank": null,
+        "complete": null,
+        "latency_ms": 30.404292003368028,
+        "followup": "",
+        "missing_facet": "",
+        "claims": [],
+        "missing": [
+          "Chưa tìm thấy đủ bằng chứng trong tài liệu đã chọn."
+        ],
+        "cited_pages": {},
+        "requirements_in_citations": [],
+        "citation_anchor_recall": null,
+        "abstained": true,
+        "cited_source_count": 0
+      }
+    },
+    {
+      "id": "L01",
+      "paper": "lu",
+      "question": "Bài báo lấy dữ liệu gốc cho Multi-XScience từ hai nguồn nào?",
+      "expected": "arXiv.org và Microsoft Academic Graph (MAG).",
+      "requirements": [
+        {
+          "label": "arXiv và MAG",
+          "anchors": [
+            {
+              "page": 2,
+              "terms": [
+                "arxiv.org and the microsoft academic graph"
+              ]
+            }
+          ]
+        }
+      ],
+      "gold_pages": [
+        2
+      ],
+      "extractive": {
+        "chunk_ids": [
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p2-c17",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p2-c26",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p2-c14",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p2-c18",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p5-c71",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p2-c25",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p2-c27"
+        ],
+        "pages": [
+          2,
+          2,
+          2,
+          2,
+          5,
+          2,
+          2
+        ],
+        "evidence_ranks": {
+          "arXiv và MAG": 4
+        },
+        "hit": 1,
+        "recall": 1.0,
+        "reciprocal_rank": 0.25,
+        "complete": 1,
+        "latency_ms": 32.15795899450313,
+        "followup": "",
+        "missing_facet": "",
+        "claims": [
+          {
+            "text": "Our dataset is created by combining information from two sources: arXiv.org and the Microsoft Academic Graph (MAG) (Sinha et al., 2015).",
+            "references": [
+              {
+                "source_id": "S4",
+                "quote": "Our dataset is created by combining information from two sources: arXiv.org and the Microsoft Academic Graph (MAG) (Sinha et al., 2015)."
+              }
+            ]
+          },
+          {
+            "text": "2 Multi-XScience Dataset",
+            "references": [
+              {
+                "source_id": "S1",
+                "quote": "2 Multi-XScience Dataset"
+              }
+            ]
+          },
+          {
+            "text": "We now describe the Multi-XScience dataset, in-",
+            "references": [
+              {
+                "source_id": "S1",
+                "quote": "We now describe the Multi-XScience dataset, in-"
+              }
+            ]
+          }
+        ],
+        "missing": [],
+        "cited_pages": {
+          "S4": 2,
+          "S1": 2
+        },
+        "requirements_in_citations": [
+          "arXiv và MAG"
+        ],
+        "citation_anchor_recall": 1.0,
+        "abstained": false,
+        "cited_source_count": 2
+      }
+    },
+    {
+      "id": "L02",
+      "paper": "lu",
+      "question": "What are the train, validation and test set sizes reported for Multi-XScience?",
+      "expected": "30.369 mẫu huấn luyện, 5.066 xác thực và 5.093 kiểm thử.",
+      "requirements": [
+        {
+          "label": "Cả ba số lượng",
+          "anchors": [
+            {
+              "page": 2,
+              "terms": [
+                "30,369/5,066/5,093"
+              ]
+            }
+          ]
+        }
+      ],
+      "gold_pages": [
+        2
+      ],
+      "extractive": {
+        "chunk_ids": [
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p2-c25",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p3-c38",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p2-c26",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p4-c55",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p2-c17",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p3-c39",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p4-c58"
+        ],
+        "pages": [
+          2,
+          3,
+          2,
+          4,
+          2,
+          3,
+          4
+        ],
+        "evidence_ranks": {
+          "Cả ba số lượng": 1
+        },
+        "hit": 1,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "complete": 1,
+        "latency_ms": 33.40616700006649,
+        "followup": "",
+        "missing_facet": "",
+        "claims": [
+          {
+            "text": "Table 6: ROUGE results on Multi-XScience test set.",
+            "references": [
+              {
+                "source_id": "S4",
+                "quote": "Table 6: ROUGE results on Multi-XScience test set."
+              }
+            ]
+          },
+          {
+            "text": "Multi-XScience 30,369/5,066/5,093 778.08 116.44 4.42 Multi-News 44,972/5,622/5,622 2,103.49 263.66 2.79 WikiSum 1, 5m/38k/38k 36,802.5 139.4 525",
+            "references": [
+              {
+                "source_id": "S1",
+                "quote": "Multi-XScience 30,369/5,066/5,093 778.08 116.44 4.42 Multi-News 44,972/5,622/5,622 2,103.49 263.66 2.79 WikiSum 1, 5m/38k/38k 36,802.5 139.4 525"
+              }
+            ]
+          },
+          {
+            "text": "randomly selected from the test set.7 They scored each pair using the scale shown in Table 5.",
+            "references": [
+              {
+                "source_id": "S2",
+                "quote": "randomly selected from the test set.7 They scored each pair using the scale shown in Table 5."
+              }
+            ]
+          }
+        ],
+        "missing": [],
+        "cited_pages": {
+          "S4": 4,
+          "S1": 2,
+          "S2": 3
+        },
+        "requirements_in_citations": [
+          "Cả ba số lượng"
+        ],
+        "citation_anchor_recall": 1.0,
+        "abstained": false,
+        "cited_source_count": 3
+      }
+    },
+    {
+      "id": "L03",
+      "paper": "lu",
+      "question": "What texts are used as model inputs, and what does one target summary represent?",
+      "followup": "What is a target summary in the dataset creation, and why did the authors segment longer related work sections?",
+      "expected": "Đầu vào gồm abstract của bài truy vấn và abstract các bài được trích dẫn. Mỗi đích là một đoạn trong phần nghiên cứu liên quan của bài truy vấn.",
+      "requirements": [
+        {
+          "label": "Abstract bài truy vấn và bài tham chiếu",
+          "anchors": [
+            {
+              "page": 2,
+              "terms": [
+                "query document’s abstract",
+                "abstracts of articles it references"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Một đoạn nghiên cứu liên quan",
+          "anchors": [
+            {
+              "page": 2,
+              "terms": [
+                "a paragraph in the related-work section"
+              ]
+            }
+          ]
+        }
+      ],
+      "gold_pages": [
+        2
+      ],
+      "extractive": {
+        "chunk_ids": [
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p3-c36",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p4-c44",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p3-c30",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p5-c69",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p4-c45",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p2-c20",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p2-c24"
+        ],
+        "pages": [
+          3,
+          4,
+          3,
+          5,
+          4,
+          2,
+          2
+        ],
+        "evidence_ranks": {
+          "Abstract bài truy vấn và bài tham chiếu": 6,
+          "Một đoạn nghiên cứu liên quan": null
+        },
+        "hit": 1,
+        "recall": 0.5,
+        "reciprocal_rank": 0.16666666666666666,
+        "complete": 0,
+        "latency_ms": 33.1778750041849,
+        "followup": "",
+        "missing_facet": "",
+        "claims": [
+          {
+            "text": "Both results consolidate that Multi-XScience requires summarization models to “understand” source text (models cannot obtain a high score by learning positional cues) and is suitable for abstract",
+            "references": [
+              {
+                "source_id": "S1",
+                "quote": "Both results consolidate that Multi-XScience requires summarization models to “understand” source text (models cannot obtain a high score by learning positional cues) and is suitable for abstract"
+              }
+            ]
+          },
+          {
+            "text": "In addition, we apply existing state-of-the-art single-document summarization models, including Pointer-Generator (See et al., 2017), BART (Lewis et al., 2019) and BertABS (Liu and Lapata, 2019b), for the task of multi-document summarization by simply concatenating the input references.",
+            "references": [
+              {
+                "source_id": "S2",
+                "quote": "In addition, we apply existing state-of-the-art single-document summarization models, including Pointer-Generator (See et al., 2017), BART (Lewis et al., 2019) and BertABS (Liu and Lapata, 2019b), for the task of multi-document summarization by simply concatenating the input references."
+              }
+            ]
+          },
+          {
+            "text": "By only using the query abstract Qa the dataset forces models to focus on leveraging the references.",
+            "references": [
+              {
+                "source_id": "S7",
+                "quote": "By only using the query abstract Qa the dataset forces models to focus on leveraging the references."
+              }
+            ]
+          }
+        ],
+        "missing": [],
+        "cited_pages": {
+          "S1": 3,
+          "S2": 4,
+          "S7": 2
+        },
+        "requirements_in_citations": [],
+        "citation_anchor_recall": 0.0,
+        "abstained": false,
+        "cited_source_count": 3
+      }
+    },
+    {
+      "id": "L04",
+      "paper": "lu",
+      "question": "Tại sao nhóm tác giả dùng abstract thay cho toàn văn của các bài tham chiếu, và vì sao họ chia phần related work thành các đoạn?",
+      "followup": "Dataset construction motivation for segmenting the whole related work and approximating reference documents by their abstracts.",
+      "expected": "Toàn văn có thể không sẵn vì bản quyền. Chia đoạn để tránh đích quá dài và tách các hướng nghiên cứu riêng.",
+      "requirements": [
+        {
+          "label": "Toàn văn và hạn chế bản quyền",
+          "anchors": [
+            {
+              "page": 2,
+              "terms": [
+                "full text of reference papers",
+                "copyright restrictions"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Đích quá dài",
+          "anchors": [
+            {
+              "page": 2,
+              "terms": [
+                "struggle with extremely long input and generation targets"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tách hướng nghiên cứu",
+          "anchors": [
+            {
+              "page": 2,
+              "terms": [
+                "different research threads",
+                "independent topics"
+              ]
+            }
+          ]
+        }
+      ],
+      "gold_pages": [
+        2
+      ],
+      "extractive": {
+        "chunk_ids": [
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p2-c24",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p2-c20",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p1-c2",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p3-c30",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p2-c23",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p2-c22",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p5-c65"
+        ],
+        "pages": [
+          2,
+          2,
+          1,
+          3,
+          2,
+          2,
+          5
+        ],
+        "evidence_ranks": {
+          "Toàn văn và hạn chế bản quyền": 1,
+          "Đích quá dài": 6,
+          "Tách hướng nghiên cứu": 5
+        },
+        "hit": 1,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "complete": 1,
+        "latency_ms": 32.382874996983446,
+        "followup": "",
+        "missing_facet": "",
+        "claims": [
+          {
+            "text": "Multi-XScience introduces a challenging multi-document summarization task: writing the related-work section of a paper based on its abstract and the articles it references.",
+            "references": [
+              {
+                "source_id": "S3",
+                "quote": "Multi-XScience introduces a challenging multi-document summarization task: writing the related-work section of a paper based on its abstract and the articles it references."
+              }
+            ]
+          },
+          {
+            "text": "1, . . . , Ra n, where n is the number of reference articles cited by Q in its related-work section.",
+            "references": [
+              {
+                "source_id": "S2",
+                "quote": "1, . . . , Ra n, where n is the number of reference articles cited by Q in its related-work section."
+              }
+            ]
+          },
+          {
+            "text": "abstract of the query because the introduction section, for example, often overlaps with the related-work section.",
+            "references": [
+              {
+                "source_id": "S1",
+                "quote": "abstract of the query because the introduction section, for example, often overlaps with the related-work section."
+              }
+            ]
+          }
+        ],
+        "missing": [],
+        "cited_pages": {
+          "S3": 1,
+          "S2": 2,
+          "S1": 2
+        },
+        "requirements_in_citations": [],
+        "citation_anchor_recall": 0.0,
+        "abstained": false,
+        "cited_source_count": 3
+      }
+    },
+    {
+      "id": "L05",
+      "paper": "lu",
+      "question": "Which evaluated system had the highest ROUGE-L score in Table 6, and what was its value?",
+      "expected": "Pointer-Generator đạt ROUGE-L cao nhất trong bảng 6 với 30,63.",
+      "requirements": [
+        {
+          "label": "Pointer-Generator, ROUGE-L 30,63",
+          "anchors": [
+            {
+              "page": 4,
+              "terms": [
+                "pointer-generator 34.11 6.76 30.63"
+              ]
+            }
+          ]
+        }
+      ],
+      "gold_pages": [
+        4
+      ],
+      "extractive": {
+        "chunk_ids": [
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p4-c55",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p4-c53",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p4-c54",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p4-c49",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p3-c34",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p3-c38",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p5-c63"
+        ],
+        "pages": [
+          4,
+          4,
+          4,
+          4,
+          3,
+          3,
+          5
+        ],
+        "evidence_ranks": {
+          "Pointer-Generator, ROUGE-L 30,63": 1
+        },
+        "hit": 1,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "complete": 1,
+        "latency_ms": 38.6110830004327,
+        "followup": "",
+        "missing_facet": "",
+        "claims": [
+          {
+            "text": "BERTABS 31.56 5.02 28.05 BART 32.83 6.36 26.61 SCIBERTABS 32.12 5.59 29.01 POINTER-GENERATOR 34.11 6.76 30.63",
+            "references": [
+              {
+                "source_id": "S1",
+                "quote": "BERTABS 31.56 5.02 28.05 BART 32.83 6.36 26.61 SCIBERTABS 32.12 5.59 29.01 POINTER-GENERATOR 34.11 6.76 30.63"
+              }
+            ]
+          },
+          {
+            "text": "LEAD 27.46 4.57 18.82 LEXRANK 30.19 5.53 26.19 TEXTRANK 31.51 5.83 26.58",
+            "references": [
+              {
+                "source_id": "S2",
+                "quote": "LEAD 27.46 4.57 18.82 LEXRANK 30.19 5.53 26.19 TEXTRANK 31.51 5.83 26.58"
+              }
+            ]
+          },
+          {
+            "text": "4.57 18.82 LEXRANK 30.19 5.53 26.19 TEXTRANK 31.51 5.83 26.58 EXT-ORACLE 38.45 9.93 27.11",
+            "references": [
+              {
+                "source_id": "S3",
+                "quote": "4.57 18.82 LEXRANK 30.19 5.53 26.19 TEXTRANK 31.51 5.83 26.58 EXT-ORACLE 38.45 9.93 27.11"
+              }
+            ]
+          }
+        ],
+        "missing": [],
+        "cited_pages": {
+          "S1": 4,
+          "S2": 4,
+          "S3": 4
+        },
+        "requirements_in_citations": [
+          "Pointer-Generator, ROUGE-L 30,63"
+        ],
+        "citation_anchor_recall": 1.0,
+        "abstained": false,
+        "cited_source_count": 3
+      }
+    },
+    {
+      "id": "L06",
+      "paper": "lu",
+      "question": "How many pairs were used to assess dataset quality manually, and what average score did the dataset receive?",
+      "followup": "Human evaluation on dataset quality: random pairs in test set and inter-judge average quality score.",
+      "expected": "25 cặp. Điểm chất lượng trung bình là 2,82 với khoảng tin cậy 95% ±0,4.",
+      "requirements": [
+        {
+          "label": "25 cặp",
+          "anchors": [
+            {
+              "page": 3,
+              "terms": [
+                "25 pairs randomly selected"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Điểm chất lượng 2,82",
+          "anchors": [
+            {
+              "page": 3,
+              "terms": [
+                "quality score of multi-xscience is 2.82"
+              ]
+            }
+          ]
+        }
+      ],
+      "gold_pages": [
+        3
+      ],
+      "extractive": {
+        "chunk_ids": [
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p3-c38",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p5-c63",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p3-c37",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p3-c39",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p4-c58",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p3-c34",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p5-c67"
+        ],
+        "pages": [
+          3,
+          5,
+          3,
+          3,
+          4,
+          3,
+          5
+        ],
+        "evidence_ranks": {
+          "25 cặp": 3,
+          "Điểm chất lượng 2,82": 1
+        },
+        "hit": 1,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "complete": 1,
+        "latency_ms": 35.190583002986386,
+        "followup": "",
+        "missing_facet": "",
+        "claims": [
+          {
+            "text": "2.4 Human Evaluation on Dataset Quality",
+            "references": [
+              {
+                "source_id": "S3",
+                "quote": "2.4 Human Evaluation on Dataset Quality"
+              }
+            ]
+          },
+          {
+            "text": "Two human judges evaluated the overlap between the sources and the target on 25 pairs randomly selected from the test set.7 They scored each pair using the scale shown in Table 5.",
+            "references": [
+              {
+                "source_id": "S3",
+                "quote": "Two human judges evaluated the overlap between the sources and the target on 25 pairs randomly selected from the test set.7 They scored each pair using the scale shown in Table 5."
+              }
+            ]
+          },
+          {
+            "text": "The average human-evaluated quality score of Multi-XScience is 2.82±0.4 (95% C.I.).",
+            "references": [
+              {
+                "source_id": "S1",
+                "quote": "The average human-evaluated quality score of Multi-XScience is 2.82±0.4 (95% C.I.)."
+              }
+            ]
+          }
+        ],
+        "missing": [],
+        "cited_pages": {
+          "S3": 3,
+          "S1": 3
+        },
+        "requirements_in_citations": [
+          "25 cặp",
+          "Điểm chất lượng 2,82"
+        ],
+        "citation_anchor_recall": 1.0,
+        "abstained": false,
+        "cited_source_count": 2
+      }
+    },
+    {
+      "id": "L07",
+      "paper": "lu",
+      "question": "Khi giải mã, tác giả dùng beam size và độ dài sinh tối thiểu là bao nhiêu?",
+      "followup": "Decoding settings: beam search and minimal generation length in tokens.",
+      "expected": "Beam size 4 và độ dài sinh tối thiểu 110 token.",
+      "requirements": [
+        {
+          "label": "Beam size 4",
+          "anchors": [
+            {
+              "page": 4,
+              "terms": [
+                "beam size=4"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Độ dài tối thiểu 110 token",
+          "anchors": [
+            {
+              "page": 4,
+              "terms": [
+                "minimal generation length to 110"
+              ]
+            }
+          ]
+        }
+      ],
+      "gold_pages": [
+        4
+      ],
+      "extractive": {
+        "chunk_ids": [
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p4-c47",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p2-c26",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p4-c48",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p4-c53",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p4-c45",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p4-c46",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p4-c43"
+        ],
+        "pages": [
+          4,
+          2,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "evidence_ranks": {
+          "Beam size 4": 1,
+          "Độ dài tối thiểu 110 token": 1
+        },
+        "hit": 1,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "complete": 1,
+        "latency_ms": 32.96274999593152,
+        "followup": "",
+        "missing_facet": "",
+        "claims": [
+          {
+            "text": "During the decoding process, we use beam search (beam size=4) and tri-gram blocking as is standard for sequence-to-sequence models.",
+            "references": [
+              {
+                "source_id": "S1",
+                "quote": "During the decoding process, we use beam search (beam size=4) and tri-gram blocking as is standard for sequence-to-sequence models."
+              }
+            ]
+          },
+          {
+            "text": "In addition, the large number of parameters in the transformer-based decoders require massive supervised domain-specific training data.",
+            "references": [
+              {
+                "source_id": "S4",
+                "quote": "In addition, the large number of parameters in the transformer-based decoders require massive supervised domain-specific training data."
+              }
+            ]
+          },
+          {
+            "text": "We set the minimal generation length to 110 to-",
+            "references": [
+              {
+                "source_id": "S1",
+                "quote": "We set the minimal generation length to 110 to-"
+              }
+            ]
+          }
+        ],
+        "missing": [],
+        "cited_pages": {
+          "S1": 4,
+          "S4": 4
+        },
+        "requirements_in_citations": [
+          "Beam size 4",
+          "Độ dài tối thiểu 110 token"
+        ],
+        "citation_anchor_recall": 1.0,
+        "abstained": false,
+        "cited_source_count": 2
+      }
+    },
+    {
+      "id": "L08",
+      "paper": "lu",
+      "question": "Which potential graph-based extension do the authors suggest and what resource already contains the graph information?",
+      "followup": "Extensions of the dataset: graph-based summarization and existing citation graph alignment.",
+      "expected": "Dùng thông tin đồ thị trích dẫn làm đầu vào cho mô hình tóm tắt theo đồ thị. Tập dữ liệu đã được căn chỉnh với MAG.",
+      "requirements": [
+        {
+          "label": "Tóm tắt theo đồ thị và MAG",
+          "anchors": [
+            {
+              "page": 5,
+              "terms": [
+                "graph-based summarization",
+                "aligned with mag",
+                "citation graph"
+              ]
+            }
+          ]
+        }
+      ],
+      "gold_pages": [
+        5
+      ],
+      "extractive": {
+        "chunk_ids": [
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p5-c69",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p5-c72",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p5-c66",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p2-c18",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p4-c44",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p2-c28",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p5-c67"
+        ],
+        "pages": [
+          5,
+          5,
+          5,
+          2,
+          4,
+          2,
+          5
+        ],
+        "evidence_ranks": {
+          "Tóm tắt theo đồ thị và MAG": 1
+        },
+        "hit": 1,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "complete": 1,
+        "latency_ms": 31.275916000595316,
+        "followup": "",
+        "missing_facet": "",
+        "claims": [
+          {
+            "text": "• Graph-based summarization: Since our dataset is aligned with MAG, we could use its graph information (e.g., the citation graph) in addition to the plain text as input.",
+            "references": [
+              {
+                "source_id": "S1",
+                "quote": "• Graph-based summarization: Since our dataset is aligned with MAG, we could use its graph information (e.g., the citation graph) in addition to the plain text as input."
+              }
+            ]
+          },
+          {
+            "text": "Our dataset is created by combining information from two sources: arXiv.org and the Microsoft Academic Graph (MAG) (Sinha et al., 2015).",
+            "references": [
+              {
+                "source_id": "S4",
+                "quote": "Our dataset is created by combining information from two sources: arXiv.org and the Microsoft Academic Graph (MAG) (Sinha et al., 2015)."
+              }
+            ]
+          },
+          {
+            "text": "Our dataset contains all available paper information, including paper ids and corresponding MAG entry.",
+            "references": [
+              {
+                "source_id": "S6",
+                "quote": "Our dataset contains all available paper information, including paper ids and corresponding MAG entry."
+              }
+            ]
+          }
+        ],
+        "missing": [],
+        "cited_pages": {
+          "S1": 5,
+          "S4": 2,
+          "S6": 2
+        },
+        "requirements_in_citations": [
+          "Tóm tắt theo đồ thị và MAG"
+        ],
+        "citation_anchor_recall": 1.0,
+        "abstained": false,
+        "cited_source_count": 3
+      }
+    },
+    {
+      "id": "L09",
+      "paper": "lu",
+      "question": "Tên ấn phẩm khoa học tiếng Việt nào được sử dụng làm tập kiểm thử riêng?",
+      "expected": "Bài báo không nêu tập kiểm thử riêng cho ấn phẩm khoa học tiếng Việt.",
+      "requirements": [],
+      "gold_pages": [],
+      "extractive": {
+        "chunk_ids": [
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p3-c41",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p2-c25",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p4-c46",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p1-c5",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p5-c66",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p2-c20",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p5-c67"
+        ],
+        "pages": [
+          3,
+          2,
+          4,
+          1,
+          5,
+          2,
+          5
+        ],
+        "evidence_ranks": {},
+        "hit": null,
+        "recall": null,
+        "reciprocal_rank": null,
+        "complete": null,
+        "latency_ms": 33.294291999482084,
+        "followup": "",
+        "missing_facet": "",
+        "claims": [],
+        "missing": [
+          "Chưa tìm thấy đủ bằng chứng trong tài liệu đã chọn."
+        ],
+        "cited_pages": {},
+        "requirements_in_citations": [],
+        "citation_anchor_recall": null,
+        "abstained": true,
+        "cited_source_count": 0
+      }
+    },
+    {
+      "id": "L10",
+      "paper": "lu",
+      "question": "Which GPU model and peak GPU memory consumption did the experiments report?",
+      "expected": "Bài báo không công bố loại GPU và bộ nhớ GPU đỉnh.",
+      "requirements": [],
+      "gold_pages": [],
+      "extractive": {
+        "chunk_ids": [
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p3-c40",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p4-c43",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p4-c47",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p3-c41",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p4-c49",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p4-c57",
+          "3bdd64101b101b7f1c10615de2bb5907ff0df0ebd2d75a837c97e2372ff4202f-p4-c51"
+        ],
+        "pages": [
+          3,
+          4,
+          4,
+          3,
+          4,
+          4,
+          4
+        ],
+        "evidence_ranks": {},
+        "hit": null,
+        "recall": null,
+        "reciprocal_rank": null,
+        "complete": null,
+        "latency_ms": 36.161417003313545,
+        "followup": "",
+        "missing_facet": "",
+        "claims": [],
+        "missing": [
+          "Chưa tìm thấy đủ bằng chứng trong tài liệu đã chọn."
+        ],
+        "cited_pages": {},
+        "requirements_in_citations": [],
+        "citation_anchor_recall": null,
+        "abstained": true,
+        "cited_source_count": 0
+      }
+    }
+  ]
+}
