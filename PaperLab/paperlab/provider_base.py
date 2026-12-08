@@ -25,6 +25,10 @@ def system_prompt(instruction: str) -> str:
     return f"{SYSTEM}\n\n{instruction}"
 
 
+def valid_api_key(key: str) -> bool:
+    return bool(key) and key.isascii() and key.isprintable() and not any(char.isspace() for char in key)
+
+
 class StructuredModel(Protocol):
     def generate(self, instruction: str, payload: dict, schema: type[Output]) -> Output: ...
 
@@ -65,7 +69,7 @@ class JsonProvider:
 
     def __init__(self, api_key: str, model: str, *, transport: httpx.BaseTransport | None = None):
         api_key = api_key.strip()
-        if not api_key or not api_key.isascii() or not api_key.isprintable() or any(c.isspace() for c in api_key):
+        if not valid_api_key(api_key):
             raise ProviderError(f"Hãy nhập khóa API hợp lệ của {self.label}.", "auth")
         self.model = model
         self.client = httpx.Client(base_url=self.base_url, headers=self._headers(api_key),

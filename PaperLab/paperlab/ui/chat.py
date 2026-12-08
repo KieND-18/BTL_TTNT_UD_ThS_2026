@@ -10,33 +10,28 @@ from paperlab.domain import Article
 from paperlab.prompts import PROFILES
 from paperlab.providers import Connection
 from paperlab.rag import MAX_CORPUS_PAPERS
+from paperlab.reading import CORPUS_SUGGESTIONS_BY_MODE, READING_MODES, SUGGESTIONS_BY_MODE
 from paperlab.store import PaperStore
 from paperlab.ui.chrome import section
-from paperlab.ui.render import claim_html, cited_passages
+from paperlab.ui.render import choose_corpus, cited_passages, claim_html
 from paperlab.ui.sources import add_sources
-from paperlab.reading import CORPUS_SUGGESTIONS_BY_MODE, SUGGESTIONS_BY_MODE
-from paperlab.ui.state import (
-    PROMPT_TITLES,
-    QUESTION_SCOPES,
-    READING_MODE_OPTIONS,
-    Operation,
-    clear_citation,
-    open_citation,
-    run_operation,
-)
+from paperlab.ui.state import PROMPT_TITLES, QUESTION_SCOPES, Operation, clear_citation, open_citation, run_operation
+
+__all__ = ["chat_panel", "choose_corpus", "render_answer"]
 
 
 def render_answer(operation: Operation, index: int, article_ids: tuple[str, ...]):
     result = operation.result
     if operation.notice:
-        st.warning(operation.notice)
+        st.warning(operation.notice, icon=":material/info:")
     if result.claims or operation.engine:
-        label = "Trả lời theo tài liệu" if operation.generated else "Trích đoạn liên quan"
+        parts = ["Trả lời theo tài liệu" if operation.generated else "Trích đoạn liên quan"]
         if operation.engine:
-            label += f" · {operation.engine}"
+            parts.append(operation.engine)
         if operation.prompt_profile:
-            label += f" · {PROMPT_TITLES[operation.prompt_profile]}"
-        st.caption(label)
+            parts.append(PROMPT_TITLES[operation.prompt_profile])
+        variant = "ai" if operation.generated else "local"
+        st.html(f'<span class="answer-badge" data-mode="{variant}">{escape(" · ".join(parts))}</span>')
         for position, claim in enumerate(result.claims):
             passages = cited_passages([claim], result.sources)
             st.html(claim_html(claim, badges=False))
@@ -63,25 +58,11 @@ def render_answer(operation: Operation, index: int, article_ids: tuple[str, ...]
                 st.text(f"{source} · Trang PDF {chunk.page}{article_label}")
 
 
-def choose_corpus(articles: dict[str, Article], selected: str | None, limit: int, label: str, key: str):
-    if key not in st.session_state:
-        order = [selected] + [article_id for article_id in articles if article_id != selected]
-        st.session_state[key] = [article_id for article_id in order if article_id in articles][:2]
-    else:
-        valid = [article_id for article_id in st.session_state[key] if article_id in articles][:limit]
-        if valid != st.session_state[key]:
-            st.session_state[key] = valid
-    return tuple(st.multiselect(
-        label, list(articles), key=key, max_selections=limit,
-        format_func=lambda article_id: articles[article_id].title,
-        on_change=clear_citation if key == "qa_corpus" else None,
-    ))
-
-
 def chat_panel(store: PaperStore, articles: dict[str, Article], selected: str | None, backend: Connection | None):
     section("Hỏi đáp", "Đọc theo 3 lượt: định hướng → kỹ thuật → điều kiện áp dụng")
     if not selected:
-        st.html('<div class="chat-intro"><h3>Thêm bài báo để bắt đầu</h3>'
+        st.html('<div class="chat-intro"><span class="chat-intro-icon" aria-hidden="true">📚</span>'
+                '<h3>Thêm bài báo để bắt đầu</h3>'
                 '<p>Chọn một PDF trong bảng Tài liệu để hỏi theo khung đọc chuyên môn.</p></div>')
         if st.button("Thêm tài liệu", icon=":material/add:", key="empty_chat_add"):
             add_sources(store)
@@ -94,14 +75,8 @@ def chat_panel(store: PaperStore, articles: dict[str, Article], selected: str | 
     else:
         mode = "single"
     st.session_state.setdefault("reading_mode", "pass1")
-    reading_mode = st.segmented_control(
-        "Lượt đọc",
-        READING_MODE_OPTIONS,
-        format_func=READING_MODE_OPTIONS.get,
-        required=True,
-        key="reading_mode",
-        label_visibility="collapsed",
-    )
+    reading_mode = st.segmented_control("Lượt đọc", READING_MODES, format_func=READING_MODES.get,
+                                        required=True, key="reading_mode", label_visibility="collapsed")
     if mode == "corpus":
         chosen = choose_corpus(articles, selected, MAX_CORPUS_PAPERS, "Bài báo dùng để trả lời", "qa_corpus")
         if len(chosen) < 2:
@@ -130,7 +105,8 @@ def chat_panel(store: PaperStore, articles: dict[str, Article], selected: str | 
     with st.container(height=380, border=False, key="conversation", autoscroll=scroll_latest):
         if not history:
             st.html(
-                '<div class="chat-intro"><h3>Đọc chuyên môn, có dẫn chứng</h3>'
+                '<div class="chat-intro"><span class="chat-intro-icon" aria-hidden="true">💬</span>'
+                '<h3>Đọc chuyên môn, có dẫn chứng</h3>'
                 '<p>Chọn lượt đọc phía trên, rồi dùng câu gợi ý. Mỗi trả lời kèm trang PDF gốc.</p></div>'
             )
             with st.container(key="starter_questions"):

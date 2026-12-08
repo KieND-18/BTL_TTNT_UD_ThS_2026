@@ -89,12 +89,18 @@ class PaperStore:
             """).fetchall()
         return [Article(**dict(row)) for row in records]
 
+    def _article(self, article_id: str) -> Article | None:
+        with self._catalog() as db:
+            row = db.execute("""
+                SELECT id, title, filename, pages, text_pages, chunks, added_at FROM articles WHERE id = ?
+            """, (article_id,)).fetchone()
+        return Article(**dict(row)) if row else None
+
     def ingest(self, filename: str, pdf: bytes, title: str | None = None) -> tuple[Article, bool]:
         filename = Path(filename.replace("\\", "/")).name[:255] or "article.pdf"
         article_id = hashlib.sha256(pdf).hexdigest()
         with self.lock:
-            existing = next((article for article in self.list_articles() if article.id == article_id), None)
-            if existing:
+            if existing := self._article(article_id):
                 return existing, False
             name, pages, text_pages, chunks = read_pdf(pdf, filename, article_id, self.embedder.tokenizer, title)
             added_at = datetime.now(UTC).isoformat(timespec="microseconds")
@@ -146,8 +152,13 @@ class PaperStore:
             self.index.delete(where={"article_id": article_id})
 
     def _require_articles(self, article_ids: tuple[str, ...]) -> None:
-        known = {article.id for article in self.list_articles()}
-        if not article_ids or not set(article_ids) <= known:
+        if not article_ids:
+            raise PaperLabError("Hãy chọn bài báo hiện có trong thư viện.")
+        wanted = set(article_ids)
+        with self._catalog() as db:
+            placeholders = ", ".join("?" * len(wanted))
+            found = db.execute(f"SELECT COUNT(*) FROM articles WHERE id IN ({placeholders})", tuple(wanted)).fetchone()[0]
+        if found != len(wanted):
             raise PaperLabError("Hãy chọn bài báo hiện có trong thư viện.")
 
     @staticmethod

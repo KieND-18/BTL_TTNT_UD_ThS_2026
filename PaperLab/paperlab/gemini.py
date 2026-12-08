@@ -3,7 +3,7 @@ from collections.abc import Callable
 
 from pydantic import ValidationError
 
-from .provider_base import MAX_OUTPUT_TOKENS, SYSTEM, TEMPERATURE, Output, ProviderError, StructuredModel, system_prompt
+from .provider_base import MAX_OUTPUT_TOKENS, TEMPERATURE, Output, ProviderError, system_prompt
 
 GEMINI_FREE_MODEL = "gemini-3.5-flash-lite"
 

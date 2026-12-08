@@ -1,20 +1,63 @@
-"""HTML và hiển thị dẫn chứng dùng chung."""
+"""Thành phần hiển thị dùng chung: dẫn chứng, trang PDF, bảng và widget chọn bài."""
 
 from __future__ import annotations
 
 from html import escape
 
+import pymupdf
 import streamlit as st
 
-from paperlab.domain import Chunk
+from paperlab.domain import Article, Chunk
 from paperlab.matrix import MISSING_MATRIX_EVIDENCE, EvidenceMatrix
 from paperlab.rag import NO_EVIDENCE, Claim
-from paperlab.ui.state import CitedPassage
+from paperlab.ui.state import CitedPassage, Operation, clear_citation
+
+
+def display_pdf(payload: bytes, page: int):
+    with pymupdf.open(stream=payload, filetype="pdf") as document:
+        pdf_page = document[page - 1]
+        scale = min(1.75, 1400 / max(pdf_page.rect.width, pdf_page.rect.height))
+        pixmap = pdf_page.get_pixmap(matrix=pymupdf.Matrix(scale, scale), alpha=False)
+    st.image(pixmap.tobytes("png"), caption=f"Trang PDF {page}", width="stretch")
+
+
+def request_preview(article_id: str, page: int = 1):
+    st.session_state.pdf_preview = (article_id, page)
+
+
+def select_paper(articles: dict[str, Article], label: str, key: str, preferred: str | None = None) -> str:
+    options = list(articles)
+    if st.session_state.get(key) not in options:
+        st.session_state.pop(key, None)
+    return st.selectbox(label, options, index=options.index(preferred) if preferred in options else 0,
+                        key=key, format_func=lambda article_id: articles[article_id].title)
+
+
+def choose_corpus(articles: dict[str, Article], selected: str | None, limit: int, label: str, key: str):
+    if key not in st.session_state:
+        order = [selected] + [article_id for article_id in articles if article_id != selected]
+        st.session_state[key] = [article_id for article_id in order if article_id in articles][:2]
+    else:
+        valid = [article_id for article_id in st.session_state[key] if article_id in articles][:limit]
+        if valid != st.session_state[key]:
+            st.session_state[key] = valid
+    return tuple(st.multiselect(
+        label, list(articles), key=key, max_selections=limit,
+        format_func=lambda article_id: articles[article_id].title,
+        on_change=clear_citation if key == "qa_corpus" else None,
+    ))
+
+
+def outcome_header(operation: Operation):
+    if operation.notice:
+        st.warning(operation.notice, icon=":material/info:")
+    if operation.engine:
+        st.html(f'<span class="engine-badge">{escape(operation.engine)}</span>')
 
 
 def claim_html(claim: Claim | None, *, badges: bool = True) -> str:
     if not claim:
-        return f'<div class="claim-content">{NO_EVIDENCE}</div>'
+        return f'<div class="claim-content claim-empty">{NO_EVIDENCE}</div>'
     references = " ".join(f'<span class="claim-ref">{escape(label)}</span>'
                           for label in dict.fromkeys(ref.source_id for ref in claim.references)) if badges else ""
     return f'<div class="claim-content">{escape(claim.text)} {references}</div>'
@@ -35,8 +78,6 @@ def show_quotes(passage: CitedPassage):
 
 
 def show_tool_evidence(store, articles, claims, sources, key):
-    from paperlab.ui.sources import display_pdf
-
     passages = cited_passages(claims, sources)
     if not passages:
         return

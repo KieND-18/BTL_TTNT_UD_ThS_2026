@@ -1,7 +1,12 @@
 .venv/
 .env
+.env.*
+!.env.example
 .streamlit/secrets.toml
 data/
 __pycache__/
 *.py[cod]
 .DS_Store
+~$*
+*.backup.pptx
+*.before_reorder.pptx

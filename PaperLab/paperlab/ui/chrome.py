@@ -6,17 +6,11 @@ from html import escape
 
 import streamlit as st
 
-from paperlab.domain import PaperLabError
 from paperlab.provider_base import ProviderError
 from paperlab.providers import PROVIDERS, Connection, make_connection
-from paperlab.ui.state import LOGGER, activate_provider
+from paperlab.ui.state import activate_provider, error_message
 
-
-def error_message(error: Exception) -> str:
-    if isinstance(error, PaperLabError):
-        return str(error)
-    LOGGER.error("PaperLab operation failed: %s", type(error).__name__)
-    return "Thao tác chưa hoàn tất. Hãy thử lại."
+__all__ = ["error_message", "group_label", "header", "section", "settings"]
 
 
 def section(title: str, subtitle: str = ""):
@@ -101,16 +95,20 @@ def settings(backend: Connection | None):
 
 
 def header(backend: Connection | None):
-    brand, status, config = st.columns([6, 1.6, 1.25], gap="small", vertical_alignment="center")
+    brand, status, config = st.columns([5.4, 2, 1.5], gap="small", vertical_alignment="center")
     with brand:
         st.html(
             '<div class="brand"><div class="brand-mark" aria-hidden="true">PL</div><div>'
             '<h1>PaperLab</h1>'
-            '<p>Đọc bài báo theo hướng ứng dụng · ET6472</p></div></div>'
+            '<p>Đọc bài báo khoa học có dẫn chứng · Agentic RAG · ET6472</p></div></div>'
         )
     with status:
-        mode = backend.label if backend else "Chạy cục bộ"
-        st.html(f'<div class="mode-status"><span aria-hidden="true"></span>{escape(mode)}</div>')
+        if backend:
+            mode, detail, variant = backend.label, backend.model, "ai"
+        else:
+            mode, detail, variant = "Chạy cục bộ", "MiniLM + BM25", "local"
+        st.html(f'<div class="mode-status" data-mode="{variant}" title="{escape(detail)}">'
+                f'<span aria-hidden="true"></span><div><b>{escape(mode)}</b><small>{escape(detail)}</small></div></div>')
     with config:
         if st.button("Cài đặt", icon=":material/tune:", key="settings", width="stretch"):
             settings(backend)

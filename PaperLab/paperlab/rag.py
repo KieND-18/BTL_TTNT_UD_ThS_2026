@@ -17,6 +17,9 @@ MAX_CORPUS_PAPERS = 6
 CORPUS_BASE_K = 3
 CORPUS_FOLLOWUP_K = 2
 NO_EVIDENCE = "Chưa tìm thấy đủ bằng chứng trong tài liệu đã chọn."
+PLAN_FALLBACK_NOTE = "Bước lập truy vấn bổ sung không hợp lệ. Đã dùng kết quả lượt đầu."
+MAX_QUERY_CHARS = 250
+MAX_FACET_CHARS = 350
 FOLLOWUP_REFERENCE = re.compile(
     r"^còn\b|\b(?:điều đó|kết quả đó|phương pháp đó|mô hình đó|chỉ số đó|"
     r"this result|that method|that model|those results)\b", re.I,
@@ -256,10 +259,33 @@ def _question_and_prior(question: str, previous_question: str) -> tuple[str, str
     return question, prior
 
 
+def _followup_query(plan: Plan, *excluded: str) -> tuple[str, str]:
+    candidate = " ".join(plan.query.split())[:MAX_QUERY_CHARS]
+    if not plan.search_again or not candidate or canonical(candidate) in {canonical(text) for text in excluded}:
+        return "", ""
+    return candidate, plan.missing_facet.strip()[:MAX_FACET_CHARS]
+
+
+def _final_missing(gaps: list[str], limit: int, kept: int, proposed: int) -> list[str]:
+    missing = [gap.strip()[:500] for gap in gaps[:limit] if gap.strip()]
+    if not kept or kept < proposed:
+        missing.append(NO_EVIDENCE)
+    return list(dict.fromkeys(missing))
+
+
 class ResearchAssistant:
     def __init__(self, store: PaperStore, model: StructuredModel | None = None):
         self.store = store
         self.model = model
+
+    def _plan(self, task: str, payload: dict, schema: type[Plan], notes: list[str]) -> Plan | None:
+        try:
+            return self.model.generate(task, payload, schema)
+        except ProviderError as error:
+            if error.kind != "response":
+                raise
+            notes.append(PLAN_FALLBACK_NOTE)
+            return None
 
     def _local_matches(
         self, article_id: str, question: str, profile: LocalQuery, evidence: Evidence, limit: int,
@@ -306,18 +332,12 @@ class ResearchAssistant:
             request["previous_question"] = prior
             notes.append("Câu hỏi trước được dùng để hiểu tham chiếu.")
         if agentic and first:
-            try:
-                plan = self.model.generate(PLAN_TASK, {**request, "sources": evidence.prompt(first)}, Plan)
-            except ProviderError as error:
-                if error.kind != "response":
-                    raise
-                notes.append("Bước lập truy vấn bổ sung không hợp lệ. Đã dùng kết quả lượt đầu.")
-            else:
-                candidate = " ".join(plan.query.split())[:250]
-                if plan.search_again and candidate and canonical(candidate) != canonical(question):
-                    query, facet = candidate, plan.missing_facet.strip()[:350]
-                    retry = evidence.add(self.store.search(query, article_id, FOLLOWUP_K))
-                    extra = tuple(label for label in retry if label not in first)
+            plan = self._plan(PLAN_TASK, {**request, "sources": evidence.prompt(first)}, Plan, notes)
+            if plan:
+                query, facet = _followup_query(plan, question)
+            if query:
+                retry = evidence.add(self.store.search(query, article_id, FOLLOWUP_K))
+                extra = tuple(label for label in retry if label not in first)
         allowed = first + extra
         if not allowed:
             claims, missing = [], [NO_EVIDENCE]
@@ -325,17 +345,12 @@ class ResearchAssistant:
             output = self.model.generate(
                 instruction, {**request, "sources": evidence.prompt(allowed)}, AnswerOutput
             )
-            claims = [
-                verified for claim in output.claims[:4]
-                if (verified := evidence.verify(claim, allowed)) is not None
-            ]
-            if output.claims and not claims:
+            proposed = output.claims[:4]
+            claims = [verified for claim in proposed if (verified := evidence.verify(claim, allowed)) is not None]
+            if proposed and not claims:
                 raise ProviderError("Dẫn chứng do mô hình trả về chưa khớp với đoạn nguồn.", "response")
-            missing = [gap.strip()[:500] for gap in output.missing[:5] if gap.strip()]
-            if not claims or len(claims) < len(output.claims[:4]):
-                missing.append(NO_EVIDENCE)
-        return AnswerResult(claims, list(dict.fromkeys(missing)), evidence.sources, first, extra, query, facet,
-                            " ".join(notes))
+            missing = _final_missing(output.missing, 5, len(claims), len(proposed))
+        return AnswerResult(claims, missing, evidence.sources, first, extra, query, facet, " ".join(notes))
 
     def _ask_corpus_local(self, articles: list[Article], question: str) -> AnswerResult:
         evidence = Evidence()
@@ -395,23 +410,15 @@ class ResearchAssistant:
             request["previous_question"] = prior
         notes = []
         if agentic and first:
-            try:
-                plan = self.model.generate(
-                    CORPUS_PLAN_TASK, {**request, "sources": evidence.prompt(first, aliases)}, CorpusPlan,
-                )
-            except ProviderError as error:
-                if error.kind != "response":
-                    raise
-                notes.append("Bước lập truy vấn bổ sung không hợp lệ. Đã dùng kết quả lượt đầu.")
-            else:
-                candidate = " ".join(plan.query.split())[:250]
-                wanted = set(plan.article_ids)
-                if (plan.search_again and candidate and wanted and wanted <= ids_by_alias.keys()
-                        and canonical(candidate) not in {canonical(question), canonical(retrieval_query)}):
-                    query, facet = candidate, plan.missing_facet.strip()[:350]
-                    papers = [article_id for article_id in selected if aliases[article_id] in wanted]
-                    retry = evidence.add(self._balanced_search(query, papers, CORPUS_FOLLOWUP_K))
-                    extra = tuple(label for label in retry if label not in first)
+            plan = self._plan(CORPUS_PLAN_TASK, {**request, "sources": evidence.prompt(first, aliases)},
+                              CorpusPlan, notes)
+            wanted = set(plan.article_ids) if plan else set()
+            if plan and wanted and wanted <= ids_by_alias.keys():
+                query, facet = _followup_query(plan, question, retrieval_query)
+            if query:
+                papers = [article_id for article_id in selected if aliases[article_id] in wanted]
+                retry = evidence.add(self._balanced_search(query, papers, CORPUS_FOLLOWUP_K))
+                extra = tuple(label for label in retry if label not in first)
 
         labels = first + extra
         if not labels:
@@ -420,7 +427,8 @@ class ResearchAssistant:
                                      CorpusAnswerOutput)
         covered = set()
         claims = []
-        for claim in output.claims[:10]:
+        proposed = output.claims[:10]
+        for claim in proposed:
             declared = set(claim.article_ids)
             if not declared or not declared <= ids_by_alias.keys() or claim.cross_paper != (len(declared) > 1):
                 continue
@@ -429,14 +437,11 @@ class ResearchAssistant:
             if verified := evidence.verify(claim, allowed, required_articles=required):
                 claims.append(verified)
                 covered.update(required)
-        if output.claims and not claims:
+        if proposed and not claims:
             raise ProviderError("Dẫn chứng do mô hình trả về chưa khớp với đoạn nguồn.", "response")
-        missing = [gap.strip()[:500] for gap in output.missing[:6] if gap.strip()]
-        if not claims or len(claims) < len(output.claims[:10]):
-            missing.append(NO_EVIDENCE)
+        missing = _final_missing(output.missing, 6, len(claims), len(proposed))
         notes.append(f"Câu trả lời dẫn chứng từ {len(covered)}/{len(selected)} bài đã chọn.")
-        return AnswerResult(claims, list(dict.fromkeys(missing)), evidence.sources, first, extra, query, facet,
-                            " ".join(notes))
+        return AnswerResult(claims, missing, evidence.sources, first, extra, query, facet, " ".join(notes))
 
     def _coverage(self, article: str, evidence: Evidence) -> dict[str, tuple[str, ...]]:
         ranked = self.store.search_many([section.query for section in CRITERIA], (article,), limit=4)

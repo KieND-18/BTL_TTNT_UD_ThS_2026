@@ -9,26 +9,18 @@ from typing import Any
 
 import streamlit as st
 
-from paperlab.domain import Chunk
+from paperlab.domain import Chunk, PaperLabError
 from paperlab.provider_base import ProviderError
 from paperlab.providers import Connection
 from paperlab.rag import ResearchAssistant
 from paperlab.research import ResearchStore
 from paperlab.store import PaperStore
 
-from paperlab.reading import (
-    CORPUS_SUGGESTIONS_BY_MODE,
-    READING_MODES,
-    SUGGESTIONS_BY_MODE,
-)
-
 LOGGER = logging.getLogger("paperlab")
-SUGGESTIONS = SUGGESTIONS_BY_MODE["pass1"]
-CORPUS_SUGGESTIONS = CORPUS_SUGGESTIONS_BY_MODE["pass1"]
 MOBILE_PANES = {"sources": "Tài liệu", "chat": "Hỏi đáp", "tools": "Công cụ"}
 QUESTION_SCOPES = {"single": "Một bài", "corpus": "Nhiều bài"}
 PROMPT_TITLES = {"zero-shot": "Zero-shot", "few-shot": "Few-shot"}
-READING_MODE_OPTIONS = READING_MODES
+STOPPING_ERRORS = frozenset({"auth", "model", "quota", "billing"})
 
 
 @dataclass(frozen=True)
@@ -45,6 +37,13 @@ class CitedPassage:
     label: str
     chunk: Chunk
     quotes: tuple[str, ...]
+
+
+def error_message(error: Exception) -> str:
+    if isinstance(error, PaperLabError):
+        return str(error)
+    LOGGER.error("PaperLab operation failed: %s", type(error).__name__)
+    return "Thao tác chưa hoàn tất. Hãy thử lại."
 
 
 @st.cache_resource(show_spinner=False)
@@ -92,8 +91,6 @@ def activate_provider(provider: str | None, message: str):
 def run_operation(
     store: PaperStore, backend: Connection | None, function, label: str, *, prompt_profile: str = "",
 ) -> Operation | None:
-    from paperlab.ui.chrome import error_message
-
     with st.spinner(label, show_time=True):
         notice = ""
         try:
@@ -107,7 +104,7 @@ def run_operation(
                 except ProviderError as error:
                     notice = str(error) + " PaperLab đã dùng bộ truy xuất cục bộ cho yêu cầu này."
                     st.session_state.backend_problem = str(error)
-                    if error.kind in {"auth", "model", "quota", "billing"}:
+                    if error.kind in STOPPING_ERRORS:
                         st.session_state.active_provider = None
             elif reason := st.session_state.get("backend_problem"):
                 notice = reason + " PaperLab đang dùng bộ truy xuất cục bộ."

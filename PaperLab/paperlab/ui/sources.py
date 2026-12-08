@@ -2,27 +2,18 @@
 
 from __future__ import annotations
 
-import pymupdf
+from html import escape
+
 import streamlit as st
 
 from paperlab.domain import Article
 from paperlab.local import fold
 from paperlab.research import ResearchStore
 from paperlab.store import PaperStore
-from paperlab.ui.chrome import error_message, section
-from paperlab.ui.state import select_article
-
-
-def display_pdf(payload: bytes, page: int):
-    with pymupdf.open(stream=payload, filetype="pdf") as document:
-        pdf_page = document[page - 1]
-        scale = min(1.75, 1400 / max(pdf_page.rect.width, pdf_page.rect.height))
-        pixmap = pdf_page.get_pixmap(matrix=pymupdf.Matrix(scale, scale), alpha=False)
-    st.image(pixmap.tobytes("png"), caption=f"Trang PDF {page}", width="stretch")
-
-
-def request_preview(article_id: str, page: int = 1):
-    st.session_state.pdf_preview = (article_id, page)
+from paperlab.ui.chrome import section
+from paperlab.ui.render import display_pdf, request_preview
+from paperlab.ui.research_tools import bibliography_tool
+from paperlab.ui.state import error_message, select_article
 
 
 @st.dialog("Trang tài liệu", width="large")
@@ -79,13 +70,12 @@ def add_sources(store: PaperStore):
 
 
 def source_panel(store: PaperStore, research: ResearchStore, articles: dict[str, Article], selected: str | None):
-    from paperlab.ui.tools import bibliography_tool
-
     section("Tài liệu", f"{len(articles)} bài trong thư viện")
     if st.button("Thêm PDF", icon=":material/add:", key="add_pdf", width="stretch"):
         add_sources(store)
     if not articles:
-        st.caption("Thêm PDF của bạn hoặc chọn hai bài mẫu.")
+        st.html('<div class="empty-state"><span aria-hidden="true">📄</span>'
+                '<p>Thư viện đang trống. Thêm PDF của bạn hoặc chọn hai bài mẫu.</p></div>')
         return
     search = st.text_input("Tìm tài liệu", placeholder="Tìm tài liệu", label_visibility="collapsed",
                            key="source_search")
@@ -104,14 +94,13 @@ def source_panel(store: PaperStore, research: ResearchStore, articles: dict[str,
                           on_click=select_article, args=(paper.id,))
                 count = (f"{paper.text_pages}/{paper.pages} trang có chữ"
                          if paper.text_pages < paper.pages else f"{paper.pages} trang")
-                st.html(f'<p class="file-meta">{count} · {paper.chunks} đoạn</p>')
+                st.html(f'<p class="file-meta"><span>{escape(count)}</span><span>{paper.chunks} đoạn</span></p>')
     if selected:
-        actions = st.columns([1.35, 1], gap="small")
-        actions[0].button("Mở PDF", icon=":material/visibility:", key="view_active", width="stretch",
-                          on_click=request_preview, args=(selected,))
+        st.button("Mở PDF", icon=":material/visibility:", key="view_active", width="stretch",
+                  on_click=request_preview, args=(selected,))
         if st.button("Thông tin trích dẫn", icon=":material/format_quote:", key="edit_citation", width="stretch"):
             bibliography_tool(research, articles, selected)
-        with actions[1].popover("Quản lý", width="stretch"):
+        with st.popover("Gỡ bài khỏi thư viện", icon=":material/delete:", width="stretch"):
             st.caption("Gỡ PDF cũng xóa ghi chú và thông tin trích dẫn của bài này.")
             confirmed = st.checkbox("Xác nhận gỡ bài và dữ liệu liên quan", key=f"confirm_{selected}")
             if st.button("Gỡ bài", disabled=not confirmed, icon=":material/delete:", key=f"remove_{selected}"):

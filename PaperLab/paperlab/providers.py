@@ -5,7 +5,7 @@ from dataclasses import dataclass, field
 from .claude_api import Claude
 from .gemini import GEMINI_FREE_MODEL, Gemini
 from .openai_api import OpenAI
-from .provider_base import ProviderError
+from .provider_base import ProviderError, valid_api_key
 
 
 @dataclass(frozen=True)
@@ -73,6 +73,6 @@ def make_connection(provider: str, model: str, key: str) -> Connection:
     if re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._:-]{0,199}", model) is None:
         raise ProviderError("Nhập đúng mã mô hình được nhà cung cấp công bố.", "model")
     key = key.strip()
-    if not key or not key.isascii() or not key.isprintable() or any(char.isspace() for char in key):
+    if not valid_api_key(key):
         raise ProviderError(f"Hãy nhập khóa API hợp lệ của {PROVIDERS[provider].label}.", "auth")
     return Connection(provider, model, key)

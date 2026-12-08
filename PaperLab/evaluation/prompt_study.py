@@ -13,7 +13,8 @@ from tempfile import TemporaryDirectory
 from evaluation.run import score, score_answer, validate_anchors
 from paperlab.config import EMBEDDING_MODEL, EMBEDDING_REVISION, GEMINI_MODEL, ROOT
 from paperlab.domain import PaperLabError
-from paperlab.gemini import MAX_OUTPUT_TOKENS, SYSTEM, TEMPERATURE, Gemini, StructuredModel
+from paperlab.gemini import Gemini
+from paperlab.provider_base import MAX_OUTPUT_TOKENS, SYSTEM, TEMPERATURE, StructuredModel
 from paperlab.prompt_study import (
     PROFILES,
     STUDY_REVISION,
