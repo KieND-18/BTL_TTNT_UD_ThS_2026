@@ -43,8 +43,8 @@ Lệnh sau chuẩn bị kế hoạch trên bộ 20 câu mẫu và ghi vào [ke_h
 
 ## Làm việc với bài báo
 
-1. Trong vùng **Tài liệu**, bấm **Thêm PDF**. Tải bài báo của bạn rồi bấm **Lập chỉ mục**, hoặc chọn **Thêm hai bài mẫu**.
-2. Chọn bài Multi-XScience ở vùng **Tài liệu** và hỏi “Bài báo lấy dữ liệu gốc từ hai nguồn nào?” trong vùng **Hỏi đáp**. Câu hỏi gợi ý được điền vào ô soạn thảo để bạn sửa trước khi gửi. Lịch sử của mỗi bài được giữ riêng trong phiên.
+1. Trong vùng **Tài liệu**, bấm **Thêm PDF**. Tải bài báo của bạn rồi bấm **Lập chỉ mục**, hoặc chọn **Thêm 10 bài SemCom** (truyền thông ngữ nghĩa + y sinh / thiết bị đeo).
+2. Chọn một bài (ví dụ DeepSC hoặc HyWBAN) ở vùng **Tài liệu** và hỏi về khái niệm / ứng dụng trong vùng **Hỏi đáp**. Câu hỏi gợi ý được điền vào ô soạn thảo để bạn sửa trước khi gửi. Lịch sử của mỗi bài được giữ riêng trong phiên.
 3. Bấm mã trang dưới đoạn trả lời để mở vùng **Dẫn chứng**. Tại đây, bạn có thể đọc thêm ngữ cảnh hoặc mở đúng trang PDF gốc. Số trang đếm từ trang đầu của tệp.
 4. Trong **Hỏi đáp**, chọn lượt đọc (định hướng → kỹ thuật → áp dụng) rồi dùng câu gợi ý. Trong **Công cụ**, mở **Phiếu đọc** để lập phiếu 6 tiêu chí theo 3 lượt; **Dịch bài báo** dịch Anh → Việt theo mục (cần API); **So sánh** đối chiếu cùng khung. **Đánh giá** hiển thị số liệu thực nghiệm.
 

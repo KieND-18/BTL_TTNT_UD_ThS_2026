@@ -1,0 +1,181 @@
+[
+  {
+    "key": "deepsc",
+    "arxiv": "2006.10685",
+    "filename": "2006.10685_DeepSC.pdf",
+    "title": "Deep Learning Enabled Semantic Communication Systems",
+    "url": "https://arxiv.org/abs/2006.10685",
+    "authors": [
+      "Huiqiang Xie",
+      "Zhijin Qin",
+      "Geoffrey Ye Li",
+      "Biing-Hwang Juang"
+    ],
+    "year": 2021,
+    "venue": "IEEE Transactions on Signal Processing",
+    "group": "foundation",
+    "pages": 13,
+    "sha256": "55e9532aa8d375164ae6bed6a688a30695b5e9ff5a46de768eaadf9cc69303d6",
+    "bytes": 863113
+  },
+  {
+    "key": "ldeepsc",
+    "arxiv": "2007.11095",
+    "filename": "2007.11095_L-DeepSC.pdf",
+    "title": "A Lite Distributed Semantic Communication System for Internet of Things",
+    "url": "https://arxiv.org/abs/2007.11095",
+    "authors": [
+      "Huiqiang Xie",
+      "Zhijin Qin"
+    ],
+    "year": 2020,
+    "venue": "IEEE Journal on Selected Areas in Communications",
+    "group": "foundation",
+    "pages": 12,
+    "sha256": "521dcf071d27a4a087ce9b1382f2489d05635693d422ec6008da095fcd1aecda",
+    "bytes": 1138624
+  },
+  {
+    "key": "survey_2022",
+    "arxiv": "2202.03705",
+    "filename": "2202.03705_SemCom_Survey.pdf",
+    "title": "A Survey on Semantic Communications for Intelligent Wireless Networks",
+    "url": "https://arxiv.org/abs/2202.03705",
+    "authors": [
+      "Sridhar Iyer",
+      "Rajashri Khanai",
+      "et al."
+    ],
+    "year": 2022,
+    "venue": "arXiv preprint",
+    "group": "foundation",
+    "pages": 30,
+    "sha256": "0714f11ab0c8b0f035ecafe3db7e8abdfd9d13e1a413a9125225bb9b78f619cd",
+    "bytes": 1571565
+  },
+  {
+    "key": "survey_2025",
+    "arxiv": "2502.16468",
+    "filename": "2502.16468_SemCom_ToM_GenAI_DJSCC.pdf",
+    "title": "A Contemporary Survey on Semantic Communications: Theory of Mind, Generative AI, and Deep Joint Source-Channel Coding",
+    "url": "https://arxiv.org/abs/2502.16468",
+    "authors": [
+      "Loc X. Nguyen",
+      "Avi Deb Raha",
+      "Pyae Sone Aung",
+      "Dusit Niyato",
+      "Zhu Han",
+      "Choong Seon Hong"
+    ],
+    "year": 2025,
+    "venue": "IEEE Communications Surveys & Tutorials",
+    "group": "foundation",
+    "pages": 34,
+    "sha256": "7bb0d813cd9a319fec4784b981e157d2fe3ac8e8680c69c9282b71bb9138d668",
+    "bytes": 7590771
+  },
+  {
+    "key": "std_6g",
+    "arxiv": "2509.12758",
+    "filename": "2509.12758_SemCom_6G_Standardization.pdf",
+    "title": "Towards Native AI in 6G Standardization: The Roadmap of Semantic Communication",
+    "url": "https://arxiv.org/abs/2509.12758",
+    "authors": [],
+    "year": 2025,
+    "venue": "arXiv preprint",
+    "group": "foundation",
+    "pages": 11,
+    "sha256": "2378dca853abf862c459f41c3ed324eba83b7e5200fc339b484cae109c3d1f7b",
+    "bytes": 3159123
+  },
+  {
+    "key": "edge_sec",
+    "arxiv": "2411.18199",
+    "filename": "2411.18199_Semantic_Edge_SemCom.pdf",
+    "title": "Semantic Edge Computing and Semantic Communications in 6G Networks: A Unifying Survey and Research Challenges",
+    "url": "https://arxiv.org/abs/2411.18199",
+    "authors": [
+      "Milin Zhang",
+      "Mohammad Abdi",
+      "Venkat R. Dasari",
+      "et al."
+    ],
+    "year": 2024,
+    "venue": "arXiv preprint",
+    "group": "foundation",
+    "pages": 69,
+    "sha256": "e12fc3846b1f72c8574c18acb788ee58a7356be02f66e4377835be3994064f01",
+    "bytes": 1302780
+  },
+  {
+    "key": "hywban",
+    "arxiv": "2404.16120",
+    "filename": "2404.16120_HyWBAN_Semantic_Security.pdf",
+    "title": "Securing Hybrid Wireless Body Area Networks (HyWBAN): Advancements in Semantic Communications and Jamming Techniques",
+    "url": "https://arxiv.org/abs/2404.16120",
+    "authors": [
+      "Simone Soderi",
+      "Mariella Sarestoniemi",
+      "Syifaul Fuada",
+      "Matti Hamalainen",
+      "Marcos Katz",
+      "Jari Iinatti"
+    ],
+    "year": 2024,
+    "venue": "Digital Health and Wireless Solutions",
+    "group": "biomed",
+    "pages": 20,
+    "sha256": "423a522dbe783c042219b1135023a4237edd34e9033323ca88d4daa18bd203cc",
+    "bytes": 6259078
+  },
+  {
+    "key": "iscsc_ehealth",
+    "arxiv": "2510.11514",
+    "filename": "2510.11514_ISCSC_eHealth_Vital_Signs.pdf",
+    "title": "Toward Efficient and Privacy-Aware eHealth Systems: An Integrated Sensing, Computing, and Semantic Communication Approach",
+    "url": "https://arxiv.org/abs/2510.11514",
+    "authors": [
+      "Yinchao Yang",
+      "Yahao Ding",
+      "Zhaohui Yang",
+      "Chongwen Huang",
+      "Zhaoyang Zhang",
+      "Dusit Niyato",
+      "Mohammad Shikh-Bahaei"
+    ],
+    "year": 2025,
+    "venue": "arXiv preprint",
+    "group": "biomed",
+    "pages": 18,
+    "sha256": "144029e2773159ac939308559784d6d787de8e691b8844fc9f24c34e6bd88ef0",
+    "bytes": 717382
+  },
+  {
+    "key": "iscsc_secure",
+    "arxiv": "2409.20453",
+    "filename": "2409.20453_EHealthcare_ISCSC_Security.pdf",
+    "title": "E-Healthcare Systems: Integrated Sensing, Computing, and Semantic Communication with Physical Layer Security",
+    "url": "https://arxiv.org/abs/2409.20453",
+    "authors": [],
+    "year": 2024,
+    "venue": "arXiv preprint",
+    "group": "biomed",
+    "pages": 7,
+    "sha256": "57bf43402e355907fa31639c176f0bb2d1160e30b363b9c54151c4c297179c81",
+    "bytes": 546315
+  },
+  {
+    "key": "esi_ecg",
+    "arxiv": "2405.19366",
+    "filename": "2405.19366_ECG_Semantic_Integrator.pdf",
+    "title": "ECG Semantic Integrator (ESI): A Foundation ECG Model Pretrained with LLM-Enhanced Cardiological Text",
+    "url": "https://arxiv.org/abs/2405.19366",
+    "authors": [],
+    "year": 2024,
+    "venue": "arXiv preprint",
+    "group": "biomed",
+    "pages": 25,
+    "sha256": "ebe611453b438fe11d93daef416d73914e1131f4043cb612be9bd782cdd14c9c",
+    "bytes": 3607938
+  }
+]

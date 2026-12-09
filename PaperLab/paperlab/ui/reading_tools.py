@@ -34,8 +34,13 @@ def translate_tool(store, articles, selected, backend):
     st.html(f'<p class="criterion-title">{escape(paper.title)}</p>')
     st.caption("Chọn mục cần đọc. Có API thì dịch sang tiếng Việt; cục bộ chỉ hiện nguyên văn tiếng Anh.")
     section_keys = [key for key, _ in READING_SECTIONS]
-    available = {key for key in section_keys if store.sections(selected, (key,))}
-    options = [key for key in section_keys if key in available] or section_keys
+    options = [key for key in section_keys if store.sections(selected, (key,))]
+    if not options:
+        st.warning(
+            "Bài này chưa tách được mục đọc được để dịch. Hãy nạp lại PDF (Tài liệu → Nạp demo) sau khi cập nhật PaperLab.",
+            icon=":material/warning:",
+        )
+        return
     defaults = [key for key in DEFAULT_TRANSLATE_SECTIONS if key in options] or options[:1]
     chosen = st.multiselect("Mục cần dịch", options, default=defaults, format_func=dict(READING_SECTIONS).get,
                             key=f"translate_sections_{selected}", max_selections=6)

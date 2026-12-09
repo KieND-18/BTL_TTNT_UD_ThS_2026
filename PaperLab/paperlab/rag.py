@@ -64,12 +64,14 @@ Không thêm nhận xét, tiêu đề hay nội dung không có trong đoạn g�
 READING_SECTIONS = (
     ("abstract", "Abstract"),
     ("introduction", "Introduction"),
+    ("related", "Related Work"),
     ("method", "Method"),
     ("data", "Data"),
     ("evaluation", "Evaluation"),
     ("results", "Results"),
     ("limitations", "Limitations"),
     ("conclusion", "Conclusion"),
+    ("other", "Nội dung (chưa tách mục)"),
 )
 READING_SECTION_LABELS = dict(READING_SECTIONS)
 DEFAULT_TRANSLATE_SECTIONS = ("abstract", "introduction", "conclusion")
@@ -525,6 +527,16 @@ class ResearchAssistant:
                 label = evidence.add([chunk])[0]
                 pool.append((label, key, chunk))
                 remaining -= 1
+        if not pool:
+            # PDF chưa tách mục chuẩn (thường chỉ còn "other") → lấy đoạn đọc được đầu bài.
+            fallback = [
+                chunk for chunk in self.store.readable_chunks(article_id)
+                if chunk.section != "appendix"
+            ][:MAX_TRANSLATE_CHUNKS]
+            for chunk in fallback:
+                key = chunk.section if chunk.section in known else "other"
+                label = evidence.add([chunk])[0]
+                pool.append((label, key, chunk))
         if not pool:
             raise PaperLabError("Các mục đã chọn chưa có đoạn văn bản để dịch.")
         return evidence, pool

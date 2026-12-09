@@ -44,7 +44,7 @@ def _parse_year(value: str) -> int | None:
     return int(value)
 
 
-@st.dialog("Thông tin trích dẫn", width="large")
+@st.dialog("Thông tin trích dẫn / BibTeX", width="large")
 def bibliography_tool(research: ResearchStore, articles: dict[str, Article], selected: str):
     paper = select_paper(articles, "Bài báo", "metadata_paper", selected)
     metadata = research.get_metadata(paper)

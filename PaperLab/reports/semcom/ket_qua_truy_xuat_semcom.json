@@ -1,0 +1,2230 @@
+{
+  "mode": "retrieval",
+  "embedding_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "embedding_revision": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+  "baseline_k": 4,
+  "followup_k": 3,
+  "local_k": null,
+  "case_count": 22,
+  "answerable_cases": 18,
+  "metrics": {
+    "baseline": {
+      "completed": 22,
+      "errors": 0,
+      "evidence_hit": 0.3333333333333333,
+      "evidence_recall": 0.2777777777777778,
+      "complete_evidence_rate": 0.2222222222222222,
+      "mrr": 0.14814814814814814,
+      "median_ms": 35.130900010699406,
+      "followup_count": 0
+    },
+    "wider": {
+      "completed": 22,
+      "errors": 0,
+      "evidence_hit": 0.5,
+      "evidence_recall": 0.4166666666666667,
+      "complete_evidence_rate": 0.3333333333333333,
+      "mrr": 0.17962962962962964,
+      "median_ms": 34.91855000902433,
+      "followup_count": 0
+    },
+    "targeted": {
+      "completed": 22,
+      "errors": 0,
+      "evidence_hit": 0.3333333333333333,
+      "evidence_recall": 0.2777777777777778,
+      "complete_evidence_rate": 0.2222222222222222,
+      "mrr": 0.14814814814814814,
+      "median_ms": 35.86395000456832,
+      "followup_count": 3
+    }
+  },
+  "cases": [
+    {
+      "id": "D01",
+      "paper": "deepsc",
+      "group": "foundation",
+      "question": "Hệ thống DeepSC được đề xuất để truyền loại dữ liệu nào và dùng kiến trúc nào?",
+      "expected": "Truyền văn bản (text transmission), dựa trên Transformer.",
+      "requirements": [
+        {
+          "label": "DeepSC text transmission",
+          "anchors": [
+            {
+              "page": 1,
+              "terms": [
+                "named deepsc, for text transmission"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Transformer",
+          "anchors": [
+            {
+              "page": 1,
+              "terms": [
+                "based on the transformer, the deepsc"
+              ]
+            }
+          ]
+        }
+      ],
+      "gold_pages": [
+        1
+      ],
+      "baseline": {
+        "chunk_ids": [
+          "55e9532aa8d375164ae6bed6a688a30695b5e9ff5a46de768eaadf9cc69303d6-p12-c174",
+          "55e9532aa8d375164ae6bed6a688a30695b5e9ff5a46de768eaadf9cc69303d6-p1-c2",
+          "55e9532aa8d375164ae6bed6a688a30695b5e9ff5a46de768eaadf9cc69303d6-p12-c172",
+          "55e9532aa8d375164ae6bed6a688a30695b5e9ff5a46de768eaadf9cc69303d6-p5-c88"
+        ],
+        "pages": [
+          12,
+          1,
+          12,
+          5
+        ],
+        "evidence_ranks": {
+          "DeepSC text transmission": 2,
+          "Transformer": 2
+        },
+        "hit": 1,
+        "recall": 1.0,
+        "reciprocal_rank": 0.5,
+        "complete": 1,
+        "latency_ms": 32.97020000172779
+      },
+      "wider": {
+        "chunk_ids": [
+          "55e9532aa8d375164ae6bed6a688a30695b5e9ff5a46de768eaadf9cc69303d6-p12-c174",
+          "55e9532aa8d375164ae6bed6a688a30695b5e9ff5a46de768eaadf9cc69303d6-p1-c2",
+          "55e9532aa8d375164ae6bed6a688a30695b5e9ff5a46de768eaadf9cc69303d6-p12-c172",
+          "55e9532aa8d375164ae6bed6a688a30695b5e9ff5a46de768eaadf9cc69303d6-p5-c88",
+          "55e9532aa8d375164ae6bed6a688a30695b5e9ff5a46de768eaadf9cc69303d6-p2-c22",
+          "55e9532aa8d375164ae6bed6a688a30695b5e9ff5a46de768eaadf9cc69303d6-p2-c25",
+          "55e9532aa8d375164ae6bed6a688a30695b5e9ff5a46de768eaadf9cc69303d6-p5-c89"
+        ],
+        "pages": [
+          12,
+          1,
+          12,
+          5,
+          2,
+          2,
+          5
+        ],
+        "evidence_ranks": {
+          "DeepSC text transmission": 2,
+          "Transformer": 2
+        },
+        "hit": 1,
+        "recall": 1.0,
+        "reciprocal_rank": 0.5,
+        "complete": 1,
+        "latency_ms": 33.67540001636371
+      },
+      "targeted": {
+        "chunk_ids": [
+          "55e9532aa8d375164ae6bed6a688a30695b5e9ff5a46de768eaadf9cc69303d6-p12-c174",
+          "55e9532aa8d375164ae6bed6a688a30695b5e9ff5a46de768eaadf9cc69303d6-p1-c2",
+          "55e9532aa8d375164ae6bed6a688a30695b5e9ff5a46de768eaadf9cc69303d6-p12-c172",
+          "55e9532aa8d375164ae6bed6a688a30695b5e9ff5a46de768eaadf9cc69303d6-p5-c88"
+        ],
+        "pages": [
+          12,
+          1,
+          12,
+          5
+        ],
+        "evidence_ranks": {
+          "DeepSC text transmission": 2,
+          "Transformer": 2
+        },
+        "hit": 1,
+        "recall": 1.0,
+        "reciprocal_rank": 0.5,
+        "complete": 1,
+        "latency_ms": 32.97020000172779,
+        "followup": ""
+      }
+    },
+    {
+      "id": "D02",
+      "paper": "deepsc",
+      "group": "foundation",
+      "question": "Ngoài BER, DeepSC dùng chỉ số nào liên quan độ tương đồng câu để đánh giá?",
+      "followup": "sentence similarity metric for semantic communication evaluation",
+      "expected": "Sentence similarity (và đề cập BLEU trong phần metrics).",
+      "requirements": [
+        {
+          "label": "Sentence similarity",
+          "anchors": [
+            {
+              "page": 1,
+              "terms": [
+                "sentence similarity"
+              ]
+            }
+          ]
+        }
+      ],
+      "gold_pages": [
+        1
+      ],
+      "baseline": {
+        "chunk_ids": [
+          "55e9532aa8d375164ae6bed6a688a30695b5e9ff5a46de768eaadf9cc69303d6-p8-c137",
+          "55e9532aa8d375164ae6bed6a688a30695b5e9ff5a46de768eaadf9cc69303d6-p5-c88",
+          "55e9532aa8d375164ae6bed6a688a30695b5e9ff5a46de768eaadf9cc69303d6-p12-c173",
+          "55e9532aa8d375164ae6bed6a688a30695b5e9ff5a46de768eaadf9cc69303d6-p2-c22"
+        ],
+        "pages": [
+          8,
+          5,
+          12,
+          2
+        ],
+        "evidence_ranks": {
+          "Sentence similarity": null
+        },
+        "hit": 0,
+        "recall": 0.0,
+        "reciprocal_rank": 0,
+        "complete": 0,
+        "latency_ms": 33.31270001945086
+      },
+      "wider": {
+        "chunk_ids": [
+          "55e9532aa8d375164ae6bed6a688a30695b5e9ff5a46de768eaadf9cc69303d6-p8-c137",
+          "55e9532aa8d375164ae6bed6a688a30695b5e9ff5a46de768eaadf9cc69303d6-p5-c88",
+          "55e9532aa8d375164ae6bed6a688a30695b5e9ff5a46de768eaadf9cc69303d6-p12-c173",
+          "55e9532aa8d375164ae6bed6a688a30695b5e9ff5a46de768eaadf9cc69303d6-p2-c22",
+          "55e9532aa8d375164ae6bed6a688a30695b5e9ff5a46de768eaadf9cc69303d6-p12-c172",
+          "55e9532aa8d375164ae6bed6a688a30695b5e9ff5a46de768eaadf9cc69303d6-p8-c135",
+          "55e9532aa8d375164ae6bed6a688a30695b5e9ff5a46de768eaadf9cc69303d6-p10-c152"
+        ],
+        "pages": [
+          8,
+          5,
+          12,
+          2,
+          12,
+          8,
+          10
+        ],
+        "evidence_ranks": {
+          "Sentence similarity": null
+        },
+        "hit": 0,
+        "recall": 0.0,
+        "reciprocal_rank": 0,
+        "complete": 0,
+        "latency_ms": 34.08089998993091
+      },
+      "targeted": {
+        "chunk_ids": [
+          "55e9532aa8d375164ae6bed6a688a30695b5e9ff5a46de768eaadf9cc69303d6-p8-c137",
+          "55e9532aa8d375164ae6bed6a688a30695b5e9ff5a46de768eaadf9cc69303d6-p5-c88",
+          "55e9532aa8d375164ae6bed6a688a30695b5e9ff5a46de768eaadf9cc69303d6-p12-c173",
+          "55e9532aa8d375164ae6bed6a688a30695b5e9ff5a46de768eaadf9cc69303d6-p2-c22",
+          "55e9532aa8d375164ae6bed6a688a30695b5e9ff5a46de768eaadf9cc69303d6-p5-c83",
+          "55e9532aa8d375164ae6bed6a688a30695b5e9ff5a46de768eaadf9cc69303d6-p5-c87"
+        ],
+        "pages": [
+          8,
+          5,
+          12,
+          2,
+          5,
+          5
+        ],
+        "evidence_ranks": {
+          "Sentence similarity": null
+        },
+        "hit": 0,
+        "recall": 0.0,
+        "reciprocal_rank": 0,
+        "complete": 0,
+        "latency_ms": 63.01240000175312,
+        "followup": "sentence similarity metric for semantic communication evaluation"
+      }
+    },
+    {
+      "id": "LSC01",
+      "paper": "ldeepsc",
+      "group": "foundation",
+      "question": "L-DeepSC nhắm tới thiết bị nào và giảm độ phức tạp bằng cách nào?",
+      "expected": "IoT devices; pruning redundancy và hạ độ phân giải trọng số.",
+      "requirements": [
+        {
+          "label": "L-DeepSC for IoT",
+          "anchors": [
+            {
+              "page": 1,
+              "terms": [
+                "named l-deepsc, for text transmission"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Pruning and weight resolution",
+          "anchors": [
+            {
+              "page": 1,
+              "terms": [
+                "pruning the model redundancy",
+                "weight resolution"
+              ]
+            }
+          ]
+        }
+      ],
+      "gold_pages": [
+        1
+      ],
+      "baseline": {
+        "chunk_ids": [
+          "521dcf071d27a4a087ce9b1382f2489d05635693d422ec6008da095fcd1aecda-p7-c118",
+          "521dcf071d27a4a087ce9b1382f2489d05635693d422ec6008da095fcd1aecda-p6-c92",
+          "521dcf071d27a4a087ce9b1382f2489d05635693d422ec6008da095fcd1aecda-p1-c5",
+          "521dcf071d27a4a087ce9b1382f2489d05635693d422ec6008da095fcd1aecda-p11-c175"
+        ],
+        "pages": [
+          7,
+          6,
+          1,
+          11
+        ],
+        "evidence_ranks": {
+          "L-DeepSC for IoT": null,
+          "Pruning and weight resolution": null
+        },
+        "hit": 0,
+        "recall": 0.0,
+        "reciprocal_rank": 0,
+        "complete": 0,
+        "latency_ms": 35.560700023779646
+      },
+      "wider": {
+        "chunk_ids": [
+          "521dcf071d27a4a087ce9b1382f2489d05635693d422ec6008da095fcd1aecda-p7-c118",
+          "521dcf071d27a4a087ce9b1382f2489d05635693d422ec6008da095fcd1aecda-p6-c92",
+          "521dcf071d27a4a087ce9b1382f2489d05635693d422ec6008da095fcd1aecda-p1-c5",
+          "521dcf071d27a4a087ce9b1382f2489d05635693d422ec6008da095fcd1aecda-p11-c175",
+          "521dcf071d27a4a087ce9b1382f2489d05635693d422ec6008da095fcd1aecda-p6-c91",
+          "521dcf071d27a4a087ce9b1382f2489d05635693d422ec6008da095fcd1aecda-p2-c34",
+          "521dcf071d27a4a087ce9b1382f2489d05635693d422ec6008da095fcd1aecda-p11-c176"
+        ],
+        "pages": [
+          7,
+          6,
+          1,
+          11,
+          6,
+          2,
+          11
+        ],
+        "evidence_ranks": {
+          "L-DeepSC for IoT": null,
+          "Pruning and weight resolution": null
+        },
+        "hit": 0,
+        "recall": 0.0,
+        "reciprocal_rank": 0,
+        "complete": 0,
+        "latency_ms": 38.15300000132993
+      },
+      "targeted": {
+        "chunk_ids": [
+          "521dcf071d27a4a087ce9b1382f2489d05635693d422ec6008da095fcd1aecda-p7-c118",
+          "521dcf071d27a4a087ce9b1382f2489d05635693d422ec6008da095fcd1aecda-p6-c92",
+          "521dcf071d27a4a087ce9b1382f2489d05635693d422ec6008da095fcd1aecda-p1-c5",
+          "521dcf071d27a4a087ce9b1382f2489d05635693d422ec6008da095fcd1aecda-p11-c175"
+        ],
+        "pages": [
+          7,
+          6,
+          1,
+          11
+        ],
+        "evidence_ranks": {
+          "L-DeepSC for IoT": null,
+          "Pruning and weight resolution": null
+        },
+        "hit": 0,
+        "recall": 0.0,
+        "reciprocal_rank": 0,
+        "complete": 0,
+        "latency_ms": 35.560700023779646,
+        "followup": ""
+      }
+    },
+    {
+      "id": "LSC02",
+      "paper": "ldeepsc",
+      "group": "foundation",
+      "question": "L-DeepSC được báo cáo hoạt động tốt ở vùng SNR nào so với phương pháp truyền thống?",
+      "expected": "Vùng SNR thấp (low SNR region).",
+      "requirements": [
+        {
+          "label": "Low SNR region",
+          "anchors": [
+            {
+              "page": 1,
+              "terms": [
+                "especially in the low signal-to-noise"
+              ]
+            }
+          ]
+        }
+      ],
+      "gold_pages": [
+        1
+      ],
+      "baseline": {
+        "chunk_ids": [
+          "521dcf071d27a4a087ce9b1382f2489d05635693d422ec6008da095fcd1aecda-p11-c176",
+          "521dcf071d27a4a087ce9b1382f2489d05635693d422ec6008da095fcd1aecda-p6-c91",
+          "521dcf071d27a4a087ce9b1382f2489d05635693d422ec6008da095fcd1aecda-p11-c175",
+          "521dcf071d27a4a087ce9b1382f2489d05635693d422ec6008da095fcd1aecda-p9-c144"
+        ],
+        "pages": [
+          11,
+          6,
+          11,
+          9
+        ],
+        "evidence_ranks": {
+          "Low SNR region": null
+        },
+        "hit": 0,
+        "recall": 0.0,
+        "reciprocal_rank": 0,
+        "complete": 0,
+        "latency_ms": 57.67720000585541
+      },
+      "wider": {
+        "chunk_ids": [
+          "521dcf071d27a4a087ce9b1382f2489d05635693d422ec6008da095fcd1aecda-p11-c176",
+          "521dcf071d27a4a087ce9b1382f2489d05635693d422ec6008da095fcd1aecda-p6-c91",
+          "521dcf071d27a4a087ce9b1382f2489d05635693d422ec6008da095fcd1aecda-p11-c175",
+          "521dcf071d27a4a087ce9b1382f2489d05635693d422ec6008da095fcd1aecda-p9-c144",
+          "521dcf071d27a4a087ce9b1382f2489d05635693d422ec6008da095fcd1aecda-p6-c90",
+          "521dcf071d27a4a087ce9b1382f2489d05635693d422ec6008da095fcd1aecda-p10-c160",
+          "521dcf071d27a4a087ce9b1382f2489d05635693d422ec6008da095fcd1aecda-p2-c34"
+        ],
+        "pages": [
+          11,
+          6,
+          11,
+          9,
+          6,
+          10,
+          2
+        ],
+        "evidence_ranks": {
+          "Low SNR region": null
+        },
+        "hit": 0,
+        "recall": 0.0,
+        "reciprocal_rank": 0,
+        "complete": 0,
+        "latency_ms": 247.8207000240218
+      },
+      "targeted": {
+        "chunk_ids": [
+          "521dcf071d27a4a087ce9b1382f2489d05635693d422ec6008da095fcd1aecda-p11-c176",
+          "521dcf071d27a4a087ce9b1382f2489d05635693d422ec6008da095fcd1aecda-p6-c91",
+          "521dcf071d27a4a087ce9b1382f2489d05635693d422ec6008da095fcd1aecda-p11-c175",
+          "521dcf071d27a4a087ce9b1382f2489d05635693d422ec6008da095fcd1aecda-p9-c144"
+        ],
+        "pages": [
+          11,
+          6,
+          11,
+          9
+        ],
+        "evidence_ranks": {
+          "Low SNR region": null
+        },
+        "hit": 0,
+        "recall": 0.0,
+        "reciprocal_rank": 0,
+        "complete": 0,
+        "latency_ms": 57.67720000585541,
+        "followup": ""
+      }
+    },
+    {
+      "id": "S2201",
+      "paper": "survey_2022",
+      "group": "foundation",
+      "question": "Survey 2022 đặt semantic communications trong bối cảnh mạng không dây thế hệ nào?",
+      "expected": "6G / intelligent wireless networks.",
+      "requirements": [
+        {
+          "label": "Intelligent wireless networks",
+          "anchors": [
+            {
+              "page": 1,
+              "terms": [
+                "semantic communications for intelligent wireless networks"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "6G technology",
+          "anchors": [
+            {
+              "page": 1,
+              "terms": [
+                "6g technology"
+              ]
+            }
+          ]
+        }
+      ],
+      "gold_pages": [
+        1
+      ],
+      "baseline": {
+        "chunk_ids": [
+          "0714f11ab0c8b0f035ecafe3db7e8abdfd9d13e1a413a9125225bb9b78f619cd-p2-c8",
+          "0714f11ab0c8b0f035ecafe3db7e8abdfd9d13e1a413a9125225bb9b78f619cd-p2-c9",
+          "0714f11ab0c8b0f035ecafe3db7e8abdfd9d13e1a413a9125225bb9b78f619cd-p24-c281",
+          "0714f11ab0c8b0f035ecafe3db7e8abdfd9d13e1a413a9125225bb9b78f619cd-p6-c60"
+        ],
+        "pages": [
+          2,
+          2,
+          24,
+          6
+        ],
+        "evidence_ranks": {
+          "Intelligent wireless networks": null,
+          "6G technology": null
+        },
+        "hit": 0,
+        "recall": 0.0,
+        "reciprocal_rank": 0,
+        "complete": 0,
+        "latency_ms": 172.51340000075288
+      },
+      "wider": {
+        "chunk_ids": [
+          "0714f11ab0c8b0f035ecafe3db7e8abdfd9d13e1a413a9125225bb9b78f619cd-p2-c8",
+          "0714f11ab0c8b0f035ecafe3db7e8abdfd9d13e1a413a9125225bb9b78f619cd-p2-c9",
+          "0714f11ab0c8b0f035ecafe3db7e8abdfd9d13e1a413a9125225bb9b78f619cd-p24-c281",
+          "0714f11ab0c8b0f035ecafe3db7e8abdfd9d13e1a413a9125225bb9b78f619cd-p6-c60",
+          "0714f11ab0c8b0f035ecafe3db7e8abdfd9d13e1a413a9125225bb9b78f619cd-p4-c39",
+          "0714f11ab0c8b0f035ecafe3db7e8abdfd9d13e1a413a9125225bb9b78f619cd-p6-c66",
+          "0714f11ab0c8b0f035ecafe3db7e8abdfd9d13e1a413a9125225bb9b78f619cd-p2-c10"
+        ],
+        "pages": [
+          2,
+          2,
+          24,
+          6,
+          4,
+          6,
+          2
+        ],
+        "evidence_ranks": {
+          "Intelligent wireless networks": null,
+          "6G technology": null
+        },
+        "hit": 0,
+        "recall": 0.0,
+        "reciprocal_rank": 0,
+        "complete": 0,
+        "latency_ms": 38.752299995394424
+      },
+      "targeted": {
+        "chunk_ids": [
+          "0714f11ab0c8b0f035ecafe3db7e8abdfd9d13e1a413a9125225bb9b78f619cd-p2-c8",
+          "0714f11ab0c8b0f035ecafe3db7e8abdfd9d13e1a413a9125225bb9b78f619cd-p2-c9",
+          "0714f11ab0c8b0f035ecafe3db7e8abdfd9d13e1a413a9125225bb9b78f619cd-p24-c281",
+          "0714f11ab0c8b0f035ecafe3db7e8abdfd9d13e1a413a9125225bb9b78f619cd-p6-c60"
+        ],
+        "pages": [
+          2,
+          2,
+          24,
+          6
+        ],
+        "evidence_ranks": {
+          "Intelligent wireless networks": null,
+          "6G technology": null
+        },
+        "hit": 0,
+        "recall": 0.0,
+        "reciprocal_rank": 0,
+        "complete": 0,
+        "latency_ms": 172.51340000075288,
+        "followup": ""
+      }
+    },
+    {
+      "id": "S2501",
+      "paper": "survey_2025",
+      "group": "foundation",
+      "question": "Survey 2025 tổ chức SemCom theo ba hướng chính nào?",
+      "expected": "Theory of Mind, Generative AI, và Deep Joint Source-Channel Coding.",
+      "requirements": [
+        {
+          "label": "Three directions in title",
+          "anchors": [
+            {
+              "page": 1,
+              "terms": [
+                "theory of mind",
+                "generative ai",
+                "deep joint source-channel coding"
+              ]
+            }
+          ]
+        }
+      ],
+      "gold_pages": [
+        1
+      ],
+      "baseline": {
+        "chunk_ids": [
+          "7bb0d813cd9a319fec4784b981e157d2fe3ac8e8680c69c9282b71bb9138d668-p12-c184",
+          "7bb0d813cd9a319fec4784b981e157d2fe3ac8e8680c69c9282b71bb9138d668-p30-c480",
+          "7bb0d813cd9a319fec4784b981e157d2fe3ac8e8680c69c9282b71bb9138d668-p12-c183",
+          "7bb0d813cd9a319fec4784b981e157d2fe3ac8e8680c69c9282b71bb9138d668-p2-c29"
+        ],
+        "pages": [
+          12,
+          30,
+          12,
+          2
+        ],
+        "evidence_ranks": {
+          "Three directions in title": null
+        },
+        "hit": 0,
+        "recall": 0.0,
+        "reciprocal_rank": 0,
+        "complete": 0,
+        "latency_ms": 27.444400009699166
+      },
+      "wider": {
+        "chunk_ids": [
+          "7bb0d813cd9a319fec4784b981e157d2fe3ac8e8680c69c9282b71bb9138d668-p12-c184",
+          "7bb0d813cd9a319fec4784b981e157d2fe3ac8e8680c69c9282b71bb9138d668-p30-c480",
+          "7bb0d813cd9a319fec4784b981e157d2fe3ac8e8680c69c9282b71bb9138d668-p12-c183",
+          "7bb0d813cd9a319fec4784b981e157d2fe3ac8e8680c69c9282b71bb9138d668-p2-c29",
+          "7bb0d813cd9a319fec4784b981e157d2fe3ac8e8680c69c9282b71bb9138d668-p2-c28",
+          "7bb0d813cd9a319fec4784b981e157d2fe3ac8e8680c69c9282b71bb9138d668-p3-c42",
+          "7bb0d813cd9a319fec4784b981e157d2fe3ac8e8680c69c9282b71bb9138d668-p3-c43"
+        ],
+        "pages": [
+          12,
+          30,
+          12,
+          2,
+          2,
+          3,
+          3
+        ],
+        "evidence_ranks": {
+          "Three directions in title": null
+        },
+        "hit": 0,
+        "recall": 0.0,
+        "reciprocal_rank": 0,
+        "complete": 0,
+        "latency_ms": 31.703899992862716
+      },
+      "targeted": {
+        "chunk_ids": [
+          "7bb0d813cd9a319fec4784b981e157d2fe3ac8e8680c69c9282b71bb9138d668-p12-c184",
+          "7bb0d813cd9a319fec4784b981e157d2fe3ac8e8680c69c9282b71bb9138d668-p30-c480",
+          "7bb0d813cd9a319fec4784b981e157d2fe3ac8e8680c69c9282b71bb9138d668-p12-c183",
+          "7bb0d813cd9a319fec4784b981e157d2fe3ac8e8680c69c9282b71bb9138d668-p2-c29"
+        ],
+        "pages": [
+          12,
+          30,
+          12,
+          2
+        ],
+        "evidence_ranks": {
+          "Three directions in title": null
+        },
+        "hit": 0,
+        "recall": 0.0,
+        "reciprocal_rank": 0,
+        "complete": 0,
+        "latency_ms": 27.444400009699166,
+        "followup": ""
+      }
+    },
+    {
+      "id": "S2502",
+      "paper": "survey_2025",
+      "group": "foundation",
+      "question": "Theo survey 2025, trở ngại lớn nhất trước triển khai thực tế là gì?",
+      "expected": "Thiếu chuẩn hóa (lack of standardization) giữa các hướng nghiên cứu.",
+      "requirements": [
+        {
+          "label": "Lack of standardization",
+          "anchors": [
+            {
+              "page": 1,
+              "terms": [
+                "lack of standardization across various research"
+              ]
+            }
+          ]
+        }
+      ],
+      "gold_pages": [
+        1
+      ],
+      "baseline": {
+        "chunk_ids": [
+          "7bb0d813cd9a319fec4784b981e157d2fe3ac8e8680c69c9282b71bb9138d668-p30-c498",
+          "7bb0d813cd9a319fec4784b981e157d2fe3ac8e8680c69c9282b71bb9138d668-p1-c2",
+          "7bb0d813cd9a319fec4784b981e157d2fe3ac8e8680c69c9282b71bb9138d668-p2-c25",
+          "7bb0d813cd9a319fec4784b981e157d2fe3ac8e8680c69c9282b71bb9138d668-p30-c497"
+        ],
+        "pages": [
+          30,
+          1,
+          2,
+          30
+        ],
+        "evidence_ranks": {
+          "Lack of standardization": 2
+        },
+        "hit": 1,
+        "recall": 1.0,
+        "reciprocal_rank": 0.5,
+        "complete": 1,
+        "latency_ms": 30.327499989653006
+      },
+      "wider": {
+        "chunk_ids": [
+          "7bb0d813cd9a319fec4784b981e157d2fe3ac8e8680c69c9282b71bb9138d668-p30-c498",
+          "7bb0d813cd9a319fec4784b981e157d2fe3ac8e8680c69c9282b71bb9138d668-p1-c2",
+          "7bb0d813cd9a319fec4784b981e157d2fe3ac8e8680c69c9282b71bb9138d668-p2-c25",
+          "7bb0d813cd9a319fec4784b981e157d2fe3ac8e8680c69c9282b71bb9138d668-p30-c497",
+          "7bb0d813cd9a319fec4784b981e157d2fe3ac8e8680c69c9282b71bb9138d668-p30-c480",
+          "7bb0d813cd9a319fec4784b981e157d2fe3ac8e8680c69c9282b71bb9138d668-p2-c29",
+          "7bb0d813cd9a319fec4784b981e157d2fe3ac8e8680c69c9282b71bb9138d668-p3-c38"
+        ],
+        "pages": [
+          30,
+          1,
+          2,
+          30,
+          30,
+          2,
+          3
+        ],
+        "evidence_ranks": {
+          "Lack of standardization": 2
+        },
+        "hit": 1,
+        "recall": 1.0,
+        "reciprocal_rank": 0.5,
+        "complete": 1,
+        "latency_ms": 35.0664000143297
+      },
+      "targeted": {
+        "chunk_ids": [
+          "7bb0d813cd9a319fec4784b981e157d2fe3ac8e8680c69c9282b71bb9138d668-p30-c498",
+          "7bb0d813cd9a319fec4784b981e157d2fe3ac8e8680c69c9282b71bb9138d668-p1-c2",
+          "7bb0d813cd9a319fec4784b981e157d2fe3ac8e8680c69c9282b71bb9138d668-p2-c25",
+          "7bb0d813cd9a319fec4784b981e157d2fe3ac8e8680c69c9282b71bb9138d668-p30-c497"
+        ],
+        "pages": [
+          30,
+          1,
+          2,
+          30
+        ],
+        "evidence_ranks": {
+          "Lack of standardization": 2
+        },
+        "hit": 1,
+        "recall": 1.0,
+        "reciprocal_rank": 0.5,
+        "complete": 1,
+        "latency_ms": 30.327499989653006,
+        "followup": ""
+      }
+    },
+    {
+      "id": "G601",
+      "paper": "std_6g",
+      "group": "foundation",
+      "question": "Những tổ chức chuẩn hóa nào được bài báo nêu khi thảo luận SemCom cho 6G?",
+      "expected": "IEEE, ITU và 3GPP.",
+      "requirements": [
+        {
+          "label": "IEEE and ITU",
+          "anchors": [
+            {
+              "page": 1,
+              "terms": [
+                "institute of electrical and electronics engineers (ieee)"
+              ]
+            },
+            {
+              "page": 1,
+              "terms": [
+                "international telecommunication union (itu)"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "3GPP",
+          "anchors": [
+            {
+              "page": 1,
+              "terms": [
+                "3rd generation partnership project (3gpp)"
+              ]
+            }
+          ]
+        }
+      ],
+      "gold_pages": [
+        1
+      ],
+      "baseline": {
+        "chunk_ids": [
+          "2378dca853abf862c459f41c3ed324eba83b7e5200fc339b484cae109c3d1f7b-p2-c30",
+          "2378dca853abf862c459f41c3ed324eba83b7e5200fc339b484cae109c3d1f7b-p2-c31",
+          "2378dca853abf862c459f41c3ed324eba83b7e5200fc339b484cae109c3d1f7b-p10-c166",
+          "2378dca853abf862c459f41c3ed324eba83b7e5200fc339b484cae109c3d1f7b-p1-c14"
+        ],
+        "pages": [
+          2,
+          2,
+          10,
+          1
+        ],
+        "evidence_ranks": {
+          "IEEE and ITU": null,
+          "3GPP": null
+        },
+        "hit": 0,
+        "recall": 0.0,
+        "reciprocal_rank": 0,
+        "complete": 0,
+        "latency_ms": 33.116100006736815
+      },
+      "wider": {
+        "chunk_ids": [
+          "2378dca853abf862c459f41c3ed324eba83b7e5200fc339b484cae109c3d1f7b-p2-c30",
+          "2378dca853abf862c459f41c3ed324eba83b7e5200fc339b484cae109c3d1f7b-p2-c31",
+          "2378dca853abf862c459f41c3ed324eba83b7e5200fc339b484cae109c3d1f7b-p10-c166",
+          "2378dca853abf862c459f41c3ed324eba83b7e5200fc339b484cae109c3d1f7b-p1-c14",
+          "2378dca853abf862c459f41c3ed324eba83b7e5200fc339b484cae109c3d1f7b-p2-c32",
+          "2378dca853abf862c459f41c3ed324eba83b7e5200fc339b484cae109c3d1f7b-p10-c158",
+          "2378dca853abf862c459f41c3ed324eba83b7e5200fc339b484cae109c3d1f7b-p10-c168"
+        ],
+        "pages": [
+          2,
+          2,
+          10,
+          1,
+          2,
+          10,
+          10
+        ],
+        "evidence_ranks": {
+          "IEEE and ITU": null,
+          "3GPP": null
+        },
+        "hit": 0,
+        "recall": 0.0,
+        "reciprocal_rank": 0,
+        "complete": 0,
+        "latency_ms": 41.80300000007264
+      },
+      "targeted": {
+        "chunk_ids": [
+          "2378dca853abf862c459f41c3ed324eba83b7e5200fc339b484cae109c3d1f7b-p2-c30",
+          "2378dca853abf862c459f41c3ed324eba83b7e5200fc339b484cae109c3d1f7b-p2-c31",
+          "2378dca853abf862c459f41c3ed324eba83b7e5200fc339b484cae109c3d1f7b-p10-c166",
+          "2378dca853abf862c459f41c3ed324eba83b7e5200fc339b484cae109c3d1f7b-p1-c14"
+        ],
+        "pages": [
+          2,
+          2,
+          10,
+          1
+        ],
+        "evidence_ranks": {
+          "IEEE and ITU": null,
+          "3GPP": null
+        },
+        "hit": 0,
+        "recall": 0.0,
+        "reciprocal_rank": 0,
+        "complete": 0,
+        "latency_ms": 33.116100006736815,
+        "followup": ""
+      }
+    },
+    {
+      "id": "G602",
+      "paper": "std_6g",
+      "group": "foundation",
+      "question": "Bài roadmap 6G đề cập công nghệ đa truy cập SemCom nào viết tắt MDMA?",
+      "followup": "model division multiple access MDMA semantic communication",
+      "expected": "Model division multiple access (MDMA).",
+      "requirements": [
+        {
+          "label": "MDMA",
+          "anchors": [
+            {
+              "page": 1,
+              "terms": [
+                "model division ma (mdma)"
+              ]
+            }
+          ]
+        }
+      ],
+      "gold_pages": [
+        1
+      ],
+      "baseline": {
+        "chunk_ids": [
+          "2378dca853abf862c459f41c3ed324eba83b7e5200fc339b484cae109c3d1f7b-p7-c112",
+          "2378dca853abf862c459f41c3ed324eba83b7e5200fc339b484cae109c3d1f7b-p10-c166",
+          "2378dca853abf862c459f41c3ed324eba83b7e5200fc339b484cae109c3d1f7b-p1-c4",
+          "2378dca853abf862c459f41c3ed324eba83b7e5200fc339b484cae109c3d1f7b-p10-c168"
+        ],
+        "pages": [
+          7,
+          10,
+          1,
+          10
+        ],
+        "evidence_ranks": {
+          "MDMA": 3
+        },
+        "hit": 1,
+        "recall": 1.0,
+        "reciprocal_rank": 0.3333333333333333,
+        "complete": 1,
+        "latency_ms": 35.9660999965854
+      },
+      "wider": {
+        "chunk_ids": [
+          "2378dca853abf862c459f41c3ed324eba83b7e5200fc339b484cae109c3d1f7b-p7-c112",
+          "2378dca853abf862c459f41c3ed324eba83b7e5200fc339b484cae109c3d1f7b-p10-c166",
+          "2378dca853abf862c459f41c3ed324eba83b7e5200fc339b484cae109c3d1f7b-p1-c4",
+          "2378dca853abf862c459f41c3ed324eba83b7e5200fc339b484cae109c3d1f7b-p10-c168",
+          "2378dca853abf862c459f41c3ed324eba83b7e5200fc339b484cae109c3d1f7b-p10-c158",
+          "2378dca853abf862c459f41c3ed324eba83b7e5200fc339b484cae109c3d1f7b-p1-c14",
+          "2378dca853abf862c459f41c3ed324eba83b7e5200fc339b484cae109c3d1f7b-p2-c32"
+        ],
+        "pages": [
+          7,
+          10,
+          1,
+          10,
+          10,
+          1,
+          2
+        ],
+        "evidence_ranks": {
+          "MDMA": 3
+        },
+        "hit": 1,
+        "recall": 1.0,
+        "reciprocal_rank": 0.3333333333333333,
+        "complete": 1,
+        "latency_ms": 34.2848000000231
+      },
+      "targeted": {
+        "chunk_ids": [
+          "2378dca853abf862c459f41c3ed324eba83b7e5200fc339b484cae109c3d1f7b-p7-c112",
+          "2378dca853abf862c459f41c3ed324eba83b7e5200fc339b484cae109c3d1f7b-p10-c166",
+          "2378dca853abf862c459f41c3ed324eba83b7e5200fc339b484cae109c3d1f7b-p1-c4",
+          "2378dca853abf862c459f41c3ed324eba83b7e5200fc339b484cae109c3d1f7b-p10-c168",
+          "2378dca853abf862c459f41c3ed324eba83b7e5200fc339b484cae109c3d1f7b-p3-c44",
+          "2378dca853abf862c459f41c3ed324eba83b7e5200fc339b484cae109c3d1f7b-p7-c111"
+        ],
+        "pages": [
+          7,
+          10,
+          1,
+          10,
+          3,
+          7
+        ],
+        "evidence_ranks": {
+          "MDMA": 3
+        },
+        "hit": 1,
+        "recall": 1.0,
+        "reciprocal_rank": 0.3333333333333333,
+        "complete": 1,
+        "latency_ms": 64.07179997768253,
+        "followup": "model division multiple access MDMA semantic communication"
+      }
+    },
+    {
+      "id": "E01",
+      "paper": "edge_sec",
+      "group": "foundation",
+      "question": "Survey edge nêu hai hướng SEC và SemCom nhằm mục tiêu gì trong 6G?",
+      "expected": "Trí tuệ tại biên thời gian thực (real-time edge-enabled intelligence).",
+      "requirements": [
+        {
+          "label": "SEC and SemComs",
+          "anchors": [
+            {
+              "page": 1,
+              "terms": [
+                "semantic edge computing (sec)",
+                "semantic communications (semcoms)"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Real-time edge intelligence",
+          "anchors": [
+            {
+              "page": 1,
+              "terms": [
+                "real-time edge-enabled intelligence",
+                "sixth-generation"
+              ]
+            }
+          ]
+        }
+      ],
+      "gold_pages": [
+        1
+      ],
+      "baseline": {
+        "chunk_ids": [
+          "e12fc3846b1f72c8574c18acb788ee58a7356be02f66e4377835be3994064f01-p4-c26",
+          "e12fc3846b1f72c8574c18acb788ee58a7356be02f66e4377835be3994064f01-p4-c27",
+          "e12fc3846b1f72c8574c18acb788ee58a7356be02f66e4377835be3994064f01-p44-c326",
+          "e12fc3846b1f72c8574c18acb788ee58a7356be02f66e4377835be3994064f01-p12-c75"
+        ],
+        "pages": [
+          4,
+          4,
+          44,
+          12
+        ],
+        "evidence_ranks": {
+          "SEC and SemComs": null,
+          "Real-time edge intelligence": null
+        },
+        "hit": 0,
+        "recall": 0.0,
+        "reciprocal_rank": 0,
+        "complete": 0,
+        "latency_ms": 32.91690000332892
+      },
+      "wider": {
+        "chunk_ids": [
+          "e12fc3846b1f72c8574c18acb788ee58a7356be02f66e4377835be3994064f01-p4-c26",
+          "e12fc3846b1f72c8574c18acb788ee58a7356be02f66e4377835be3994064f01-p4-c27",
+          "e12fc3846b1f72c8574c18acb788ee58a7356be02f66e4377835be3994064f01-p44-c326",
+          "e12fc3846b1f72c8574c18acb788ee58a7356be02f66e4377835be3994064f01-p12-c75",
+          "e12fc3846b1f72c8574c18acb788ee58a7356be02f66e4377835be3994064f01-p45-c330",
+          "e12fc3846b1f72c8574c18acb788ee58a7356be02f66e4377835be3994064f01-p5-c28",
+          "e12fc3846b1f72c8574c18acb788ee58a7356be02f66e4377835be3994064f01-p41-c306"
+        ],
+        "pages": [
+          4,
+          4,
+          44,
+          12,
+          45,
+          5,
+          41
+        ],
+        "evidence_ranks": {
+          "SEC and SemComs": null,
+          "Real-time edge intelligence": null
+        },
+        "hit": 0,
+        "recall": 0.0,
+        "reciprocal_rank": 0,
+        "complete": 0,
+        "latency_ms": 33.20470001199283
+      },
+      "targeted": {
+        "chunk_ids": [
+          "e12fc3846b1f72c8574c18acb788ee58a7356be02f66e4377835be3994064f01-p4-c26",
+          "e12fc3846b1f72c8574c18acb788ee58a7356be02f66e4377835be3994064f01-p4-c27",
+          "e12fc3846b1f72c8574c18acb788ee58a7356be02f66e4377835be3994064f01-p44-c326",
+          "e12fc3846b1f72c8574c18acb788ee58a7356be02f66e4377835be3994064f01-p12-c75"
+        ],
+        "pages": [
+          4,
+          4,
+          44,
+          12
+        ],
+        "evidence_ranks": {
+          "SEC and SemComs": null,
+          "Real-time edge intelligence": null
+        },
+        "hit": 0,
+        "recall": 0.0,
+        "reciprocal_rank": 0,
+        "complete": 0,
+        "latency_ms": 32.91690000332892,
+        "followup": ""
+      }
+    },
+    {
+      "id": "H01",
+      "paper": "hywban",
+      "group": "biomed",
+      "question": "HyWBAN kết hợp semantic communications với kỹ thuật nào để tăng bảo mật?",
+      "expected": "Jamming techniques / jamming receiver.",
+      "requirements": [
+        {
+          "label": "HyWBAN",
+          "anchors": [
+            {
+              "page": 1,
+              "terms": [
+                "hybrid wireless body area networks (hywban)"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Jamming",
+          "anchors": [
+            {
+              "page": 1,
+              "terms": [
+                "semantic communications and jamming"
+              ]
+            }
+          ]
+        }
+      ],
+      "gold_pages": [
+        1
+      ],
+      "baseline": {
+        "chunk_ids": [
+          "423a522dbe783c042219b1135023a4237edd34e9033323ca88d4daa18bd203cc-p9-c60",
+          "423a522dbe783c042219b1135023a4237edd34e9033323ca88d4daa18bd203cc-p17-c121",
+          "423a522dbe783c042219b1135023a4237edd34e9033323ca88d4daa18bd203cc-p9-c62",
+          "423a522dbe783c042219b1135023a4237edd34e9033323ca88d4daa18bd203cc-p9-c61"
+        ],
+        "pages": [
+          9,
+          17,
+          9,
+          9
+        ],
+        "evidence_ranks": {
+          "HyWBAN": null,
+          "Jamming": null
+        },
+        "hit": 0,
+        "recall": 0.0,
+        "reciprocal_rank": 0,
+        "complete": 0,
+        "latency_ms": 38.02199999336153
+      },
+      "wider": {
+        "chunk_ids": [
+          "423a522dbe783c042219b1135023a4237edd34e9033323ca88d4daa18bd203cc-p9-c60",
+          "423a522dbe783c042219b1135023a4237edd34e9033323ca88d4daa18bd203cc-p17-c121",
+          "423a522dbe783c042219b1135023a4237edd34e9033323ca88d4daa18bd203cc-p9-c62",
+          "423a522dbe783c042219b1135023a4237edd34e9033323ca88d4daa18bd203cc-p9-c61",
+          "423a522dbe783c042219b1135023a4237edd34e9033323ca88d4daa18bd203cc-p17-c123",
+          "423a522dbe783c042219b1135023a4237edd34e9033323ca88d4daa18bd203cc-p1-c2",
+          "423a522dbe783c042219b1135023a4237edd34e9033323ca88d4daa18bd203cc-p8-c53"
+        ],
+        "pages": [
+          9,
+          17,
+          9,
+          9,
+          17,
+          1,
+          8
+        ],
+        "evidence_ranks": {
+          "HyWBAN": null,
+          "Jamming": 6
+        },
+        "hit": 1,
+        "recall": 0.5,
+        "reciprocal_rank": 0.16666666666666666,
+        "complete": 0,
+        "latency_ms": 37.50249999575317
+      },
+      "targeted": {
+        "chunk_ids": [
+          "423a522dbe783c042219b1135023a4237edd34e9033323ca88d4daa18bd203cc-p9-c60",
+          "423a522dbe783c042219b1135023a4237edd34e9033323ca88d4daa18bd203cc-p17-c121",
+          "423a522dbe783c042219b1135023a4237edd34e9033323ca88d4daa18bd203cc-p9-c62",
+          "423a522dbe783c042219b1135023a4237edd34e9033323ca88d4daa18bd203cc-p9-c61"
+        ],
+        "pages": [
+          9,
+          17,
+          9,
+          9
+        ],
+        "evidence_ranks": {
+          "HyWBAN": null,
+          "Jamming": null
+        },
+        "hit": 0,
+        "recall": 0.0,
+        "reciprocal_rank": 0,
+        "complete": 0,
+        "latency_ms": 38.02199999336153,
+        "followup": ""
+      }
+    },
+    {
+      "id": "H02",
+      "paper": "hywban",
+      "group": "biomed",
+      "question": "So với phương pháp mật mã truyền thống nào thì mô hình đề xuất giảm tiêu thụ năng lượng?",
+      "expected": "Elliptic Curve Diffie-Hellman (ECDH).",
+      "requirements": [
+        {
+          "label": "ECDH comparison",
+          "anchors": [
+            {
+              "page": 1,
+              "terms": [
+                "elliptic curve diffie-hellman"
+              ]
+            }
+          ]
+        }
+      ],
+      "gold_pages": [
+        1
+      ],
+      "baseline": {
+        "chunk_ids": [
+          "423a522dbe783c042219b1135023a4237edd34e9033323ca88d4daa18bd203cc-p16-c117",
+          "423a522dbe783c042219b1135023a4237edd34e9033323ca88d4daa18bd203cc-p17-c123",
+          "423a522dbe783c042219b1135023a4237edd34e9033323ca88d4daa18bd203cc-p17-c119",
+          "423a522dbe783c042219b1135023a4237edd34e9033323ca88d4daa18bd203cc-p4-c23"
+        ],
+        "pages": [
+          16,
+          17,
+          17,
+          4
+        ],
+        "evidence_ranks": {
+          "ECDH comparison": null
+        },
+        "hit": 0,
+        "recall": 0.0,
+        "reciprocal_rank": 0,
+        "complete": 0,
+        "latency_ms": 35.48300001421012
+      },
+      "wider": {
+        "chunk_ids": [
+          "423a522dbe783c042219b1135023a4237edd34e9033323ca88d4daa18bd203cc-p16-c117",
+          "423a522dbe783c042219b1135023a4237edd34e9033323ca88d4daa18bd203cc-p17-c123",
+          "423a522dbe783c042219b1135023a4237edd34e9033323ca88d4daa18bd203cc-p17-c119",
+          "423a522dbe783c042219b1135023a4237edd34e9033323ca88d4daa18bd203cc-p4-c23",
+          "423a522dbe783c042219b1135023a4237edd34e9033323ca88d4daa18bd203cc-p1-c4",
+          "423a522dbe783c042219b1135023a4237edd34e9033323ca88d4daa18bd203cc-p17-c118",
+          "423a522dbe783c042219b1135023a4237edd34e9033323ca88d4daa18bd203cc-p16-c116"
+        ],
+        "pages": [
+          16,
+          17,
+          17,
+          4,
+          1,
+          17,
+          16
+        ],
+        "evidence_ranks": {
+          "ECDH comparison": 5
+        },
+        "hit": 1,
+        "recall": 1.0,
+        "reciprocal_rank": 0.2,
+        "complete": 1,
+        "latency_ms": 34.86769998562522
+      },
+      "targeted": {
+        "chunk_ids": [
+          "423a522dbe783c042219b1135023a4237edd34e9033323ca88d4daa18bd203cc-p16-c117",
+          "423a522dbe783c042219b1135023a4237edd34e9033323ca88d4daa18bd203cc-p17-c123",
+          "423a522dbe783c042219b1135023a4237edd34e9033323ca88d4daa18bd203cc-p17-c119",
+          "423a522dbe783c042219b1135023a4237edd34e9033323ca88d4daa18bd203cc-p4-c23"
+        ],
+        "pages": [
+          16,
+          17,
+          17,
+          4
+        ],
+        "evidence_ranks": {
+          "ECDH comparison": null
+        },
+        "hit": 0,
+        "recall": 0.0,
+        "reciprocal_rank": 0,
+        "complete": 0,
+        "latency_ms": 35.48300001421012,
+        "followup": ""
+      }
+    },
+    {
+      "id": "IE01",
+      "paper": "iscsc_ehealth",
+      "group": "biomed",
+      "question": "Khung ISCSC theo dõi những dấu hiệu sinh tồn nào và dùng cảm biến gì trên robot?",
+      "expected": "Respiration và heartbeat; robot dùng radar.",
+      "requirements": [
+        {
+          "label": "Vital signs",
+          "anchors": [
+            {
+              "page": 1,
+              "terms": [
+                "respiration and heartbeat"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "ISCSC radar robot",
+          "anchors": [
+            {
+              "page": 1,
+              "terms": [
+                "iscsc",
+                "radar"
+              ]
+            }
+          ]
+        }
+      ],
+      "gold_pages": [
+        1
+      ],
+      "baseline": {
+        "chunk_ids": [
+          "144029e2773159ac939308559784d6d787de8e691b8844fc9f24c34e6bd88ef0-p4-c52",
+          "144029e2773159ac939308559784d6d787de8e691b8844fc9f24c34e6bd88ef0-p3-c48",
+          "144029e2773159ac939308559784d6d787de8e691b8844fc9f24c34e6bd88ef0-p1-c2",
+          "144029e2773159ac939308559784d6d787de8e691b8844fc9f24c34e6bd88ef0-p1-c3"
+        ],
+        "pages": [
+          4,
+          3,
+          1,
+          1
+        ],
+        "evidence_ranks": {
+          "Vital signs": null,
+          "ISCSC radar robot": 3
+        },
+        "hit": 1,
+        "recall": 0.5,
+        "reciprocal_rank": 0.3333333333333333,
+        "complete": 0,
+        "latency_ms": 36.167199985357
+      },
+      "wider": {
+        "chunk_ids": [
+          "144029e2773159ac939308559784d6d787de8e691b8844fc9f24c34e6bd88ef0-p4-c52",
+          "144029e2773159ac939308559784d6d787de8e691b8844fc9f24c34e6bd88ef0-p3-c48",
+          "144029e2773159ac939308559784d6d787de8e691b8844fc9f24c34e6bd88ef0-p1-c2",
+          "144029e2773159ac939308559784d6d787de8e691b8844fc9f24c34e6bd88ef0-p1-c3",
+          "144029e2773159ac939308559784d6d787de8e691b8844fc9f24c34e6bd88ef0-p3-c47",
+          "144029e2773159ac939308559784d6d787de8e691b8844fc9f24c34e6bd88ef0-p5-c70",
+          "144029e2773159ac939308559784d6d787de8e691b8844fc9f24c34e6bd88ef0-p3-c43"
+        ],
+        "pages": [
+          4,
+          3,
+          1,
+          1,
+          3,
+          5,
+          3
+        ],
+        "evidence_ranks": {
+          "Vital signs": null,
+          "ISCSC radar robot": 3
+        },
+        "hit": 1,
+        "recall": 0.5,
+        "reciprocal_rank": 0.3333333333333333,
+        "complete": 0,
+        "latency_ms": 39.54850000445731
+      },
+      "targeted": {
+        "chunk_ids": [
+          "144029e2773159ac939308559784d6d787de8e691b8844fc9f24c34e6bd88ef0-p4-c52",
+          "144029e2773159ac939308559784d6d787de8e691b8844fc9f24c34e6bd88ef0-p3-c48",
+          "144029e2773159ac939308559784d6d787de8e691b8844fc9f24c34e6bd88ef0-p1-c2",
+          "144029e2773159ac939308559784d6d787de8e691b8844fc9f24c34e6bd88ef0-p1-c3"
+        ],
+        "pages": [
+          4,
+          3,
+          1,
+          1
+        ],
+        "evidence_ranks": {
+          "Vital signs": null,
+          "ISCSC radar robot": 3
+        },
+        "hit": 1,
+        "recall": 0.5,
+        "reciprocal_rank": 0.3333333333333333,
+        "complete": 0,
+        "latency_ms": 36.167199985357,
+        "followup": ""
+      }
+    },
+    {
+      "id": "IE02",
+      "paper": "iscsc_ehealth",
+      "group": "biomed",
+      "question": "Robot theo dõi chuyển động bệnh nhân bằng bộ lọc nào để điều khiển beam?",
+      "followup": "IMM filter patient motion beam steering",
+      "expected": "Interacting multiple model (IMM) filter.",
+      "requirements": [
+        {
+          "label": "IMM filter",
+          "anchors": [
+            {
+              "page": 1,
+              "terms": [
+                "interacting multiple model (imm) filter"
+              ]
+            }
+          ]
+        }
+      ],
+      "gold_pages": [
+        1
+      ],
+      "baseline": {
+        "chunk_ids": [
+          "144029e2773159ac939308559784d6d787de8e691b8844fc9f24c34e6bd88ef0-p3-c50",
+          "144029e2773159ac939308559784d6d787de8e691b8844fc9f24c34e6bd88ef0-p1-c4",
+          "144029e2773159ac939308559784d6d787de8e691b8844fc9f24c34e6bd88ef0-p5-c70",
+          "144029e2773159ac939308559784d6d787de8e691b8844fc9f24c34e6bd88ef0-p1-c3"
+        ],
+        "pages": [
+          3,
+          1,
+          5,
+          1
+        ],
+        "evidence_ranks": {
+          "IMM filter": 2
+        },
+        "hit": 1,
+        "recall": 1.0,
+        "reciprocal_rank": 0.5,
+        "complete": 1,
+        "latency_ms": 34.77880000718869
+      },
+      "wider": {
+        "chunk_ids": [
+          "144029e2773159ac939308559784d6d787de8e691b8844fc9f24c34e6bd88ef0-p3-c50",
+          "144029e2773159ac939308559784d6d787de8e691b8844fc9f24c34e6bd88ef0-p1-c4",
+          "144029e2773159ac939308559784d6d787de8e691b8844fc9f24c34e6bd88ef0-p5-c70",
+          "144029e2773159ac939308559784d6d787de8e691b8844fc9f24c34e6bd88ef0-p1-c3",
+          "144029e2773159ac939308559784d6d787de8e691b8844fc9f24c34e6bd88ef0-p3-c47",
+          "144029e2773159ac939308559784d6d787de8e691b8844fc9f24c34e6bd88ef0-p14-c233",
+          "144029e2773159ac939308559784d6d787de8e691b8844fc9f24c34e6bd88ef0-p3-c34"
+        ],
+        "pages": [
+          3,
+          1,
+          5,
+          1,
+          3,
+          14,
+          3
+        ],
+        "evidence_ranks": {
+          "IMM filter": 2
+        },
+        "hit": 1,
+        "recall": 1.0,
+        "reciprocal_rank": 0.5,
+        "complete": 1,
+        "latency_ms": 37.71109998342581
+      },
+      "targeted": {
+        "chunk_ids": [
+          "144029e2773159ac939308559784d6d787de8e691b8844fc9f24c34e6bd88ef0-p3-c50",
+          "144029e2773159ac939308559784d6d787de8e691b8844fc9f24c34e6bd88ef0-p1-c4",
+          "144029e2773159ac939308559784d6d787de8e691b8844fc9f24c34e6bd88ef0-p5-c70",
+          "144029e2773159ac939308559784d6d787de8e691b8844fc9f24c34e6bd88ef0-p1-c3",
+          "144029e2773159ac939308559784d6d787de8e691b8844fc9f24c34e6bd88ef0-p7-c103",
+          "144029e2773159ac939308559784d6d787de8e691b8844fc9f24c34e6bd88ef0-p14-c233"
+        ],
+        "pages": [
+          3,
+          1,
+          5,
+          1,
+          7,
+          14
+        ],
+        "evidence_ranks": {
+          "IMM filter": 2
+        },
+        "hit": 1,
+        "recall": 1.0,
+        "reciprocal_rank": 0.5,
+        "complete": 1,
+        "latency_ms": 61.98579998454079,
+        "followup": "IMM filter patient motion beam steering"
+      }
+    },
+    {
+      "id": "IS01",
+      "paper": "iscsc_secure",
+      "group": "biomed",
+      "question": "Bài E-Healthcare ISCSC tối ưu theo các tiêu chí nào liên quan GDPR và sensing?",
+      "expected": "Data rates, sensing accuracy và GDPR compliance.",
+      "requirements": [
+        {
+          "label": "GDPR and sensing",
+          "anchors": [
+            {
+              "page": 1,
+              "terms": [
+                "general data protection regulation (gdpr)",
+                "sensing accuracy"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Semantic secrecy rate",
+          "anchors": [
+            {
+              "page": 1,
+              "terms": [
+                "semantic secrecy rate"
+              ]
+            }
+          ]
+        }
+      ],
+      "gold_pages": [
+        1
+      ],
+      "baseline": {
+        "chunk_ids": [
+          "57bf43402e355907fa31639c176f0bb2d1160e30b363b9c54151c4c297179c81-p2-c20",
+          "57bf43402e355907fa31639c176f0bb2d1160e30b363b9c54151c4c297179c81-p1-c4",
+          "57bf43402e355907fa31639c176f0bb2d1160e30b363b9c54151c4c297179c81-p6-c83",
+          "57bf43402e355907fa31639c176f0bb2d1160e30b363b9c54151c4c297179c81-p6-c84"
+        ],
+        "pages": [
+          2,
+          1,
+          6,
+          6
+        ],
+        "evidence_ranks": {
+          "GDPR and sensing": 2,
+          "Semantic secrecy rate": null
+        },
+        "hit": 1,
+        "recall": 0.5,
+        "reciprocal_rank": 0.5,
+        "complete": 0,
+        "latency_ms": 36.2211000174284
+      },
+      "wider": {
+        "chunk_ids": [
+          "57bf43402e355907fa31639c176f0bb2d1160e30b363b9c54151c4c297179c81-p2-c20",
+          "57bf43402e355907fa31639c176f0bb2d1160e30b363b9c54151c4c297179c81-p1-c4",
+          "57bf43402e355907fa31639c176f0bb2d1160e30b363b9c54151c4c297179c81-p6-c83",
+          "57bf43402e355907fa31639c176f0bb2d1160e30b363b9c54151c4c297179c81-p6-c84",
+          "57bf43402e355907fa31639c176f0bb2d1160e30b363b9c54151c4c297179c81-p2-c18",
+          "57bf43402e355907fa31639c176f0bb2d1160e30b363b9c54151c4c297179c81-p2-c21",
+          "57bf43402e355907fa31639c176f0bb2d1160e30b363b9c54151c4c297179c81-p1-c0"
+        ],
+        "pages": [
+          2,
+          1,
+          6,
+          6,
+          2,
+          2,
+          1
+        ],
+        "evidence_ranks": {
+          "GDPR and sensing": 2,
+          "Semantic secrecy rate": null
+        },
+        "hit": 1,
+        "recall": 0.5,
+        "reciprocal_rank": 0.5,
+        "complete": 0,
+        "latency_ms": 34.540099994046614
+      },
+      "targeted": {
+        "chunk_ids": [
+          "57bf43402e355907fa31639c176f0bb2d1160e30b363b9c54151c4c297179c81-p2-c20",
+          "57bf43402e355907fa31639c176f0bb2d1160e30b363b9c54151c4c297179c81-p1-c4",
+          "57bf43402e355907fa31639c176f0bb2d1160e30b363b9c54151c4c297179c81-p6-c83",
+          "57bf43402e355907fa31639c176f0bb2d1160e30b363b9c54151c4c297179c81-p6-c84"
+        ],
+        "pages": [
+          2,
+          1,
+          6,
+          6
+        ],
+        "evidence_ranks": {
+          "GDPR and sensing": 2,
+          "Semantic secrecy rate": null
+        },
+        "hit": 1,
+        "recall": 0.5,
+        "reciprocal_rank": 0.5,
+        "complete": 0,
+        "latency_ms": 36.2211000174284,
+        "followup": ""
+      }
+    },
+    {
+      "id": "ES01",
+      "paper": "esi_ecg",
+      "group": "biomed",
+      "question": "ESI học biểu diễn ECG bằng khung multimodal nào và pipeline LLM tên gì?",
+      "expected": "Contrastive pretraining; Cardio Query Assistant (CQA).",
+      "requirements": [
+        {
+          "label": "Contrastive pretraining",
+          "anchors": [
+            {
+              "page": 1,
+              "terms": [
+                "multimodal contrastive pretraining"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "CQA",
+          "anchors": [
+            {
+              "page": 1,
+              "terms": [
+                "cardio query assistant (cqa)"
+              ]
+            }
+          ]
+        }
+      ],
+      "gold_pages": [
+        1
+      ],
+      "baseline": {
+        "chunk_ids": [
+          "ebe611453b438fe11d93daef416d73914e1131f4043cb612be9bd782cdd14c9c-p6-c63",
+          "ebe611453b438fe11d93daef416d73914e1131f4043cb612be9bd782cdd14c9c-p8-c90",
+          "ebe611453b438fe11d93daef416d73914e1131f4043cb612be9bd782cdd14c9c-p3-c36",
+          "ebe611453b438fe11d93daef416d73914e1131f4043cb612be9bd782cdd14c9c-p1-c5"
+        ],
+        "pages": [
+          6,
+          8,
+          3,
+          1
+        ],
+        "evidence_ranks": {
+          "Contrastive pretraining": null,
+          "CQA": null
+        },
+        "hit": 0,
+        "recall": 0.0,
+        "reciprocal_rank": 0,
+        "complete": 0,
+        "latency_ms": 33.04300000309013
+      },
+      "wider": {
+        "chunk_ids": [
+          "ebe611453b438fe11d93daef416d73914e1131f4043cb612be9bd782cdd14c9c-p6-c63",
+          "ebe611453b438fe11d93daef416d73914e1131f4043cb612be9bd782cdd14c9c-p8-c90",
+          "ebe611453b438fe11d93daef416d73914e1131f4043cb612be9bd782cdd14c9c-p3-c36",
+          "ebe611453b438fe11d93daef416d73914e1131f4043cb612be9bd782cdd14c9c-p1-c5",
+          "ebe611453b438fe11d93daef416d73914e1131f4043cb612be9bd782cdd14c9c-p12-c139",
+          "ebe611453b438fe11d93daef416d73914e1131f4043cb612be9bd782cdd14c9c-p9-c96",
+          "ebe611453b438fe11d93daef416d73914e1131f4043cb612be9bd782cdd14c9c-p2-c20"
+        ],
+        "pages": [
+          6,
+          8,
+          3,
+          1,
+          12,
+          9,
+          2
+        ],
+        "evidence_ranks": {
+          "Contrastive pretraining": null,
+          "CQA": null
+        },
+        "hit": 0,
+        "recall": 0.0,
+        "reciprocal_rank": 0,
+        "complete": 0,
+        "latency_ms": 34.95130001101643
+      },
+      "targeted": {
+        "chunk_ids": [
+          "ebe611453b438fe11d93daef416d73914e1131f4043cb612be9bd782cdd14c9c-p6-c63",
+          "ebe611453b438fe11d93daef416d73914e1131f4043cb612be9bd782cdd14c9c-p8-c90",
+          "ebe611453b438fe11d93daef416d73914e1131f4043cb612be9bd782cdd14c9c-p3-c36",
+          "ebe611453b438fe11d93daef416d73914e1131f4043cb612be9bd782cdd14c9c-p1-c5"
+        ],
+        "pages": [
+          6,
+          8,
+          3,
+          1
+        ],
+        "evidence_ranks": {
+          "Contrastive pretraining": null,
+          "CQA": null
+        },
+        "hit": 0,
+        "recall": 0.0,
+        "reciprocal_rank": 0,
+        "complete": 0,
+        "latency_ms": 33.04300000309013,
+        "followup": ""
+      }
+    },
+    {
+      "id": "ES02",
+      "paper": "esi_ecg",
+      "group": "biomed",
+      "question": "Tập multimodal ECG–text dùng để pretrain ESI có quy mô khoảng bao nhiêu cặp?",
+      "expected": "Hơn 660,000 cặp ECG–text.",
+      "requirements": [
+        {
+          "label": "660000 pairs",
+          "anchors": [
+            {
+              "page": 1,
+              "terms": [
+                "660,000"
+              ]
+            }
+          ]
+        }
+      ],
+      "gold_pages": [
+        1
+      ],
+      "baseline": {
+        "chunk_ids": [
+          "ebe611453b438fe11d93daef416d73914e1131f4043cb612be9bd782cdd14c9c-p16-c180",
+          "ebe611453b438fe11d93daef416d73914e1131f4043cb612be9bd782cdd14c9c-p12-c139",
+          "ebe611453b438fe11d93daef416d73914e1131f4043cb612be9bd782cdd14c9c-p1-c5",
+          "ebe611453b438fe11d93daef416d73914e1131f4043cb612be9bd782cdd14c9c-p8-c85"
+        ],
+        "pages": [
+          16,
+          12,
+          1,
+          8
+        ],
+        "evidence_ranks": {
+          "660000 pairs": null
+        },
+        "hit": 0,
+        "recall": 0.0,
+        "reciprocal_rank": 0,
+        "complete": 0,
+        "latency_ms": 36.67610001866706
+      },
+      "wider": {
+        "chunk_ids": [
+          "ebe611453b438fe11d93daef416d73914e1131f4043cb612be9bd782cdd14c9c-p16-c180",
+          "ebe611453b438fe11d93daef416d73914e1131f4043cb612be9bd782cdd14c9c-p12-c139",
+          "ebe611453b438fe11d93daef416d73914e1131f4043cb612be9bd782cdd14c9c-p1-c5",
+          "ebe611453b438fe11d93daef416d73914e1131f4043cb612be9bd782cdd14c9c-p8-c85",
+          "ebe611453b438fe11d93daef416d73914e1131f4043cb612be9bd782cdd14c9c-p7-c75",
+          "ebe611453b438fe11d93daef416d73914e1131f4043cb612be9bd782cdd14c9c-p6-c63",
+          "ebe611453b438fe11d93daef416d73914e1131f4043cb612be9bd782cdd14c9c-p8-c86"
+        ],
+        "pages": [
+          16,
+          12,
+          1,
+          8,
+          7,
+          6,
+          8
+        ],
+        "evidence_ranks": {
+          "660000 pairs": null
+        },
+        "hit": 0,
+        "recall": 0.0,
+        "reciprocal_rank": 0,
+        "complete": 0,
+        "latency_ms": 34.88580000703223
+      },
+      "targeted": {
+        "chunk_ids": [
+          "ebe611453b438fe11d93daef416d73914e1131f4043cb612be9bd782cdd14c9c-p16-c180",
+          "ebe611453b438fe11d93daef416d73914e1131f4043cb612be9bd782cdd14c9c-p12-c139",
+          "ebe611453b438fe11d93daef416d73914e1131f4043cb612be9bd782cdd14c9c-p1-c5",
+          "ebe611453b438fe11d93daef416d73914e1131f4043cb612be9bd782cdd14c9c-p8-c85"
+        ],
+        "pages": [
+          16,
+          12,
+          1,
+          8
+        ],
+        "evidence_ranks": {
+          "660000 pairs": null
+        },
+        "hit": 0,
+        "recall": 0.0,
+        "reciprocal_rank": 0,
+        "complete": 0,
+        "latency_ms": 36.67610001866706,
+        "followup": ""
+      }
+    },
+    {
+      "id": "ES03",
+      "paper": "esi_ecg",
+      "group": "biomed",
+      "question": "ESI được đánh giá trên downstream task nào liên quan rối loạn nhịp?",
+      "expected": "Arrhythmia detection (và subject identification).",
+      "requirements": [
+        {
+          "label": "Arrhythmia detection",
+          "anchors": [
+            {
+              "page": 1,
+              "terms": [
+                "arrhythmia detection"
+              ]
+            }
+          ]
+        }
+      ],
+      "gold_pages": [
+        1
+      ],
+      "baseline": {
+        "chunk_ids": [
+          "ebe611453b438fe11d93daef416d73914e1131f4043cb612be9bd782cdd14c9c-p9-c100",
+          "ebe611453b438fe11d93daef416d73914e1131f4043cb612be9bd782cdd14c9c-p16-c185",
+          "ebe611453b438fe11d93daef416d73914e1131f4043cb612be9bd782cdd14c9c-p7-c80",
+          "ebe611453b438fe11d93daef416d73914e1131f4043cb612be9bd782cdd14c9c-p9-c98"
+        ],
+        "pages": [
+          9,
+          16,
+          7,
+          9
+        ],
+        "evidence_ranks": {
+          "Arrhythmia detection": null
+        },
+        "hit": 0,
+        "recall": 0.0,
+        "reciprocal_rank": 0,
+        "complete": 0,
+        "latency_ms": 34.71450001234189
+      },
+      "wider": {
+        "chunk_ids": [
+          "ebe611453b438fe11d93daef416d73914e1131f4043cb612be9bd782cdd14c9c-p9-c100",
+          "ebe611453b438fe11d93daef416d73914e1131f4043cb612be9bd782cdd14c9c-p16-c185",
+          "ebe611453b438fe11d93daef416d73914e1131f4043cb612be9bd782cdd14c9c-p7-c80",
+          "ebe611453b438fe11d93daef416d73914e1131f4043cb612be9bd782cdd14c9c-p9-c98",
+          "ebe611453b438fe11d93daef416d73914e1131f4043cb612be9bd782cdd14c9c-p1-c5",
+          "ebe611453b438fe11d93daef416d73914e1131f4043cb612be9bd782cdd14c9c-p12-c135",
+          "ebe611453b438fe11d93daef416d73914e1131f4043cb612be9bd782cdd14c9c-p10-c117"
+        ],
+        "pages": [
+          9,
+          16,
+          7,
+          9,
+          1,
+          12,
+          10
+        ],
+        "evidence_ranks": {
+          "Arrhythmia detection": 5
+        },
+        "hit": 1,
+        "recall": 1.0,
+        "reciprocal_rank": 0.2,
+        "complete": 1,
+        "latency_ms": 33.117499988293275
+      },
+      "targeted": {
+        "chunk_ids": [
+          "ebe611453b438fe11d93daef416d73914e1131f4043cb612be9bd782cdd14c9c-p9-c100",
+          "ebe611453b438fe11d93daef416d73914e1131f4043cb612be9bd782cdd14c9c-p16-c185",
+          "ebe611453b438fe11d93daef416d73914e1131f4043cb612be9bd782cdd14c9c-p7-c80",
+          "ebe611453b438fe11d93daef416d73914e1131f4043cb612be9bd782cdd14c9c-p9-c98"
+        ],
+        "pages": [
+          9,
+          16,
+          7,
+          9
+        ],
+        "evidence_ranks": {
+          "Arrhythmia detection": null
+        },
+        "hit": 0,
+        "recall": 0.0,
+        "reciprocal_rank": 0,
+        "complete": 0,
+        "latency_ms": 34.71450001234189,
+        "followup": ""
+      }
+    },
+    {
+      "id": "NA01",
+      "paper": "deepsc",
+      "group": "foundation",
+      "question": "DeepSC báo cáo bao nhiêu điểm BLEU-4 trên bộ WMT 2018?",
+      "expected": "Không có bằng chứng về BLEU-4 trên WMT 2018 trong bài.",
+      "requirements": [],
+      "gold_pages": [],
+      "baseline": {
+        "chunk_ids": [
+          "55e9532aa8d375164ae6bed6a688a30695b5e9ff5a46de768eaadf9cc69303d6-p11-c168",
+          "55e9532aa8d375164ae6bed6a688a30695b5e9ff5a46de768eaadf9cc69303d6-p9-c140",
+          "55e9532aa8d375164ae6bed6a688a30695b5e9ff5a46de768eaadf9cc69303d6-p9-c141",
+          "55e9532aa8d375164ae6bed6a688a30695b5e9ff5a46de768eaadf9cc69303d6-p11-c162"
+        ],
+        "pages": [
+          11,
+          9,
+          9,
+          11
+        ],
+        "evidence_ranks": {},
+        "hit": null,
+        "recall": null,
+        "reciprocal_rank": null,
+        "complete": null,
+        "latency_ms": 33.85769997839816
+      },
+      "wider": {
+        "chunk_ids": [
+          "55e9532aa8d375164ae6bed6a688a30695b5e9ff5a46de768eaadf9cc69303d6-p11-c168",
+          "55e9532aa8d375164ae6bed6a688a30695b5e9ff5a46de768eaadf9cc69303d6-p9-c140",
+          "55e9532aa8d375164ae6bed6a688a30695b5e9ff5a46de768eaadf9cc69303d6-p9-c141",
+          "55e9532aa8d375164ae6bed6a688a30695b5e9ff5a46de768eaadf9cc69303d6-p11-c162",
+          "55e9532aa8d375164ae6bed6a688a30695b5e9ff5a46de768eaadf9cc69303d6-p12-c170",
+          "55e9532aa8d375164ae6bed6a688a30695b5e9ff5a46de768eaadf9cc69303d6-p9-c142",
+          "55e9532aa8d375164ae6bed6a688a30695b5e9ff5a46de768eaadf9cc69303d6-p10-c150"
+        ],
+        "pages": [
+          11,
+          9,
+          9,
+          11,
+          12,
+          9,
+          10
+        ],
+        "evidence_ranks": {},
+        "hit": null,
+        "recall": null,
+        "reciprocal_rank": null,
+        "complete": null,
+        "latency_ms": 34.570899995742366
+      },
+      "targeted": {
+        "chunk_ids": [
+          "55e9532aa8d375164ae6bed6a688a30695b5e9ff5a46de768eaadf9cc69303d6-p11-c168",
+          "55e9532aa8d375164ae6bed6a688a30695b5e9ff5a46de768eaadf9cc69303d6-p9-c140",
+          "55e9532aa8d375164ae6bed6a688a30695b5e9ff5a46de768eaadf9cc69303d6-p9-c141",
+          "55e9532aa8d375164ae6bed6a688a30695b5e9ff5a46de768eaadf9cc69303d6-p11-c162"
+        ],
+        "pages": [
+          11,
+          9,
+          9,
+          11
+        ],
+        "evidence_ranks": {},
+        "hit": null,
+        "recall": null,
+        "reciprocal_rank": null,
+        "complete": null,
+        "latency_ms": 33.85769997839816,
+        "followup": ""
+      }
+    },
+    {
+      "id": "NA02",
+      "paper": "hywban",
+      "group": "biomed",
+      "question": "HyWBAN dùng chuẩn IEEE 802.15.6 với tần số sóng milimet nào để truyền ECG 12 chuyển đạo?",
+      "expected": "Bài không nêu cấu hình IEEE 802.15.6 mmWave cho ECG 12 chuyển đạo như vậy.",
+      "requirements": [],
+      "gold_pages": [],
+      "baseline": {
+        "chunk_ids": [
+          "423a522dbe783c042219b1135023a4237edd34e9033323ca88d4daa18bd203cc-p5-c36",
+          "423a522dbe783c042219b1135023a4237edd34e9033323ca88d4daa18bd203cc-p13-c86",
+          "423a522dbe783c042219b1135023a4237edd34e9033323ca88d4daa18bd203cc-p6-c40",
+          "423a522dbe783c042219b1135023a4237edd34e9033323ca88d4daa18bd203cc-p4-c24"
+        ],
+        "pages": [
+          5,
+          13,
+          6,
+          4
+        ],
+        "evidence_ranks": {},
+        "hit": null,
+        "recall": null,
+        "reciprocal_rank": null,
+        "complete": null,
+        "latency_ms": 36.47120000096038
+      },
+      "wider": {
+        "chunk_ids": [
+          "423a522dbe783c042219b1135023a4237edd34e9033323ca88d4daa18bd203cc-p5-c36",
+          "423a522dbe783c042219b1135023a4237edd34e9033323ca88d4daa18bd203cc-p13-c86",
+          "423a522dbe783c042219b1135023a4237edd34e9033323ca88d4daa18bd203cc-p6-c40",
+          "423a522dbe783c042219b1135023a4237edd34e9033323ca88d4daa18bd203cc-p4-c24",
+          "423a522dbe783c042219b1135023a4237edd34e9033323ca88d4daa18bd203cc-p5-c35",
+          "423a522dbe783c042219b1135023a4237edd34e9033323ca88d4daa18bd203cc-p6-c39",
+          "423a522dbe783c042219b1135023a4237edd34e9033323ca88d4daa18bd203cc-p5-c34"
+        ],
+        "pages": [
+          5,
+          13,
+          6,
+          4,
+          5,
+          6,
+          5
+        ],
+        "evidence_ranks": {},
+        "hit": null,
+        "recall": null,
+        "reciprocal_rank": null,
+        "complete": null,
+        "latency_ms": 39.811399998143315
+      },
+      "targeted": {
+        "chunk_ids": [
+          "423a522dbe783c042219b1135023a4237edd34e9033323ca88d4daa18bd203cc-p5-c36",
+          "423a522dbe783c042219b1135023a4237edd34e9033323ca88d4daa18bd203cc-p13-c86",
+          "423a522dbe783c042219b1135023a4237edd34e9033323ca88d4daa18bd203cc-p6-c40",
+          "423a522dbe783c042219b1135023a4237edd34e9033323ca88d4daa18bd203cc-p4-c24"
+        ],
+        "pages": [
+          5,
+          13,
+          6,
+          4
+        ],
+        "evidence_ranks": {},
+        "hit": null,
+        "recall": null,
+        "reciprocal_rank": null,
+        "complete": null,
+        "latency_ms": 36.47120000096038,
+        "followup": ""
+      }
+    },
+    {
+      "id": "NA03",
+      "paper": "esi_ecg",
+      "group": "biomed",
+      "question": "ESI công bố độ chính xác phân loại nhịp tim bao nhiêu phần trăm trên MIT-BIH với compression ratio 0.019?",
+      "expected": "Không có số liệu compression ratio 0.019 / accuracy 0.988 kiểu đó trong ESI (đó là bài khác).",
+      "requirements": [],
+      "gold_pages": [],
+      "baseline": {
+        "chunk_ids": [
+          "ebe611453b438fe11d93daef416d73914e1131f4043cb612be9bd782cdd14c9c-p5-c54",
+          "ebe611453b438fe11d93daef416d73914e1131f4043cb612be9bd782cdd14c9c-p15-c170",
+          "ebe611453b438fe11d93daef416d73914e1131f4043cb612be9bd782cdd14c9c-p8-c87",
+          "ebe611453b438fe11d93daef416d73914e1131f4043cb612be9bd782cdd14c9c-p16-c180"
+        ],
+        "pages": [
+          5,
+          15,
+          8,
+          16
+        ],
+        "evidence_ranks": {},
+        "hit": null,
+        "recall": null,
+        "reciprocal_rank": null,
+        "complete": null,
+        "latency_ms": 36.271699995268136
+      },
+      "wider": {
+        "chunk_ids": [
+          "ebe611453b438fe11d93daef416d73914e1131f4043cb612be9bd782cdd14c9c-p5-c54",
+          "ebe611453b438fe11d93daef416d73914e1131f4043cb612be9bd782cdd14c9c-p15-c170",
+          "ebe611453b438fe11d93daef416d73914e1131f4043cb612be9bd782cdd14c9c-p8-c87",
+          "ebe611453b438fe11d93daef416d73914e1131f4043cb612be9bd782cdd14c9c-p16-c180",
+          "ebe611453b438fe11d93daef416d73914e1131f4043cb612be9bd782cdd14c9c-p5-c50",
+          "ebe611453b438fe11d93daef416d73914e1131f4043cb612be9bd782cdd14c9c-p5-c53",
+          "ebe611453b438fe11d93daef416d73914e1131f4043cb612be9bd782cdd14c9c-p15-c171"
+        ],
+        "pages": [
+          5,
+          15,
+          8,
+          16,
+          5,
+          5,
+          15
+        ],
+        "evidence_ranks": {},
+        "hit": null,
+        "recall": null,
+        "reciprocal_rank": null,
+        "complete": null,
+        "latency_ms": 39.59770000074059
+      },
+      "targeted": {
+        "chunk_ids": [
+          "ebe611453b438fe11d93daef416d73914e1131f4043cb612be9bd782cdd14c9c-p5-c54",
+          "ebe611453b438fe11d93daef416d73914e1131f4043cb612be9bd782cdd14c9c-p15-c170",
+          "ebe611453b438fe11d93daef416d73914e1131f4043cb612be9bd782cdd14c9c-p8-c87",
+          "ebe611453b438fe11d93daef416d73914e1131f4043cb612be9bd782cdd14c9c-p16-c180"
+        ],
+        "pages": [
+          5,
+          15,
+          8,
+          16
+        ],
+        "evidence_ranks": {},
+        "hit": null,
+        "recall": null,
+        "reciprocal_rank": null,
+        "complete": null,
+        "latency_ms": 36.271699995268136,
+        "followup": ""
+      }
+    },
+    {
+      "id": "NA04",
+      "paper": "survey_2022",
+      "group": "foundation",
+      "question": "Survey 2022 đo semantic secrecy rate GDPR cho robot radar eHealth như thế nào?",
+      "expected": "Survey tổng quan không trình bày thí nghiệm GDPR secrecy rate cho robot radar eHealth.",
+      "requirements": [],
+      "gold_pages": [],
+      "baseline": {
+        "chunk_ids": [
+          "0714f11ab0c8b0f035ecafe3db7e8abdfd9d13e1a413a9125225bb9b78f619cd-p16-c165",
+          "0714f11ab0c8b0f035ecafe3db7e8abdfd9d13e1a413a9125225bb9b78f619cd-p24-c274",
+          "0714f11ab0c8b0f035ecafe3db7e8abdfd9d13e1a413a9125225bb9b78f619cd-p18-c186",
+          "0714f11ab0c8b0f035ecafe3db7e8abdfd9d13e1a413a9125225bb9b78f619cd-p24-c279"
+        ],
+        "pages": [
+          16,
+          24,
+          18,
+          24
+        ],
+        "evidence_ranks": {},
+        "hit": null,
+        "recall": null,
+        "reciprocal_rank": null,
+        "complete": null,
+        "latency_ms": 33.1958000024315
+      },
+      "wider": {
+        "chunk_ids": [
+          "0714f11ab0c8b0f035ecafe3db7e8abdfd9d13e1a413a9125225bb9b78f619cd-p16-c165",
+          "0714f11ab0c8b0f035ecafe3db7e8abdfd9d13e1a413a9125225bb9b78f619cd-p24-c274",
+          "0714f11ab0c8b0f035ecafe3db7e8abdfd9d13e1a413a9125225bb9b78f619cd-p18-c186",
+          "0714f11ab0c8b0f035ecafe3db7e8abdfd9d13e1a413a9125225bb9b78f619cd-p24-c279",
+          "0714f11ab0c8b0f035ecafe3db7e8abdfd9d13e1a413a9125225bb9b78f619cd-p6-c56",
+          "0714f11ab0c8b0f035ecafe3db7e8abdfd9d13e1a413a9125225bb9b78f619cd-p18-c183",
+          "0714f11ab0c8b0f035ecafe3db7e8abdfd9d13e1a413a9125225bb9b78f619cd-p20-c225"
+        ],
+        "pages": [
+          16,
+          24,
+          18,
+          24,
+          6,
+          18,
+          20
+        ],
+        "evidence_ranks": {},
+        "hit": null,
+        "recall": null,
+        "reciprocal_rank": null,
+        "complete": null,
+        "latency_ms": 32.033199997385964
+      },
+      "targeted": {
+        "chunk_ids": [
+          "0714f11ab0c8b0f035ecafe3db7e8abdfd9d13e1a413a9125225bb9b78f619cd-p16-c165",
+          "0714f11ab0c8b0f035ecafe3db7e8abdfd9d13e1a413a9125225bb9b78f619cd-p24-c274",
+          "0714f11ab0c8b0f035ecafe3db7e8abdfd9d13e1a413a9125225bb9b78f619cd-p18-c186",
+          "0714f11ab0c8b0f035ecafe3db7e8abdfd9d13e1a413a9125225bb9b78f619cd-p24-c279"
+        ],
+        "pages": [
+          16,
+          24,
+          18,
+          24
+        ],
+        "evidence_ranks": {},
+        "hit": null,
+        "recall": null,
+        "reciprocal_rank": null,
+        "complete": null,
+        "latency_ms": 33.1958000024315,
+        "followup": ""
+      }
+    }
+  ]
+}

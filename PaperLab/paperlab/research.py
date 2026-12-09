@@ -7,9 +7,11 @@ from urllib.parse import unquote, urlsplit
 
 import pymupdf
 
-from .config import DEMO_PAPERS
+from .config import DEMO_PAPERS, EVAL_PAPERS
 from .domain import PaperLabError, canonical
 from .store import PaperStore
+
+_PAPER_URLS = {**DEMO_PAPERS, **EVAL_PAPERS}
 
 
 @dataclass(frozen=True)
@@ -37,6 +39,53 @@ class ResearchNote:
 
 # Map content hashes so a PDF that merely shares a filename cannot inherit these details.
 _DEMO_REFERENCES = {
+    # Bộ SemCom / y sinh đeo (demo ứng dụng)
+    "55e9532aa8d375164ae6bed6a688a30695b5e9ff5a46de768eaadf9cc69303d6": (
+        "deepsc", ("Huiqiang Xie", "Zhijin Qin", "Geoffrey Ye Li", "Biing-Hwang Juang"),
+        2021, "IEEE Transactions on Signal Processing", "",
+    ),
+    "521dcf071d27a4a087ce9b1382f2489d05635693d422ec6008da095fcd1aecda": (
+        "ldeepsc", ("Huiqiang Xie", "Zhijin Qin"),
+        2020, "IEEE Journal on Selected Areas in Communications", "",
+    ),
+    "0714f11ab0c8b0f035ecafe3db7e8abdfd9d13e1a413a9125225bb9b78f619cd": (
+        "survey_2022", ("Sridhar Iyer", "Rajashri Khanai"),
+        2022, "arXiv preprint", "",
+    ),
+    "7bb0d813cd9a319fec4784b981e157d2fe3ac8e8680c69c9282b71bb9138d668": (
+        "survey_2025",
+        ("Loc X. Nguyen", "Avi Deb Raha", "Pyae Sone Aung", "Dusit Niyato", "Zhu Han", "Choong Seon Hong"),
+        2025, "IEEE Communications Surveys & Tutorials", "",
+    ),
+    "2378dca853abf862c459f41c3ed324eba83b7e5200fc339b484cae109c3d1f7b": (
+        "std_6g", (),
+        2025, "arXiv preprint", "",
+    ),
+    "e12fc3846b1f72c8574c18acb788ee58a7356be02f66e4377835be3994064f01": (
+        "edge_sec", ("Milin Zhang", "Mohammad Abdi", "Venkat R. Dasari"),
+        2024, "arXiv preprint", "",
+    ),
+    "423a522dbe783c042219b1135023a4237edd34e9033323ca88d4daa18bd203cc": (
+        "hywban",
+        ("Simone Soderi", "Mariella Sarestoniemi", "Syifaul Fuada",
+         "Matti Hamalainen", "Marcos Katz", "Jari Iinatti"),
+        2024, "Digital Health and Wireless Solutions", "10.1007/978-3-031-59091-7_24",
+    ),
+    "144029e2773159ac939308559784d6d787de8e691b8844fc9f24c34e6bd88ef0": (
+        "iscsc_ehealth",
+        ("Yinchao Yang", "Yahao Ding", "Zhaohui Yang", "Chongwen Huang",
+         "Zhaoyang Zhang", "Dusit Niyato", "Mohammad Shikh-Bahaei"),
+        2025, "arXiv preprint", "",
+    ),
+    "57bf43402e355907fa31639c176f0bb2d1160e30b363b9c54151c4c297179c81": (
+        "iscsc_secure", (),
+        2024, "arXiv preprint", "",
+    ),
+    "ebe611453b438fe11d93daef416d73914e1131f4043cb612be9bd782cdd14c9c": (
+        "esi_ecg", (),
+        2024, "arXiv preprint", "",
+    ),
+    # Bộ ACL cũ (evaluation)
     "41668e9c431f5695f7a390e45564d14c7d0f5364a5286f9a4d399e28f53b9748": (
         "cohan", ("Arman Cohan", "Franck Dernoncourt", "Doo Soon Kim", "Trung Bui",
                   "Seokhwan Kim", "Walter Chang", "Nazli Goharian"),
@@ -112,7 +161,7 @@ def _validate_metadata(metadata: CitationMetadata) -> CitationMetadata:
 def _pdf_metadata(article_id: str, title: str, store: PaperStore) -> CitationMetadata:
     if article_id in _DEMO_REFERENCES:
         demo, authors, year, venue, doi = _DEMO_REFERENCES[article_id]
-        return CitationMetadata(title, authors, year, venue, doi, DEMO_PAPERS[demo][2])
+        return CitationMetadata(title, authors, year, venue, doi, _PAPER_URLS[demo][2])
 
     try:
         with pymupdf.open(stream=store.pdf(article_id), filetype="pdf") as document:

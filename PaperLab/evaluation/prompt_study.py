@@ -78,7 +78,7 @@ def run_prompt_study(
     store: PaperStore, cases: list[dict], *, model: StructuredModel | None = None,
     model_name: str | None = None,
 ) -> dict:
-    articles = store.load_demo()
+    articles = store.load_eval()
     records = []
     for index, gold_case in enumerate(cases):
         article = articles[gold_case["paper"]]

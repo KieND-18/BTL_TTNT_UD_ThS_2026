@@ -6,7 +6,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from threading import RLock
 
-from .config import DEMO_PAPERS, EMBEDDING_MODEL, EMBEDDING_PATH, EMBEDDING_REVISION, ROOT
+from .config import DEMO_PAPERS, EMBEDDING_MODEL, EMBEDDING_PATH, EMBEDDING_REVISION, EVAL_PAPERS, ROOT
 from .domain import Article, Chunk, PaperLabError
 from .pdf import read_pdf
 
@@ -132,11 +132,29 @@ class PaperStore:
                 raise
         return article, True
 
-    def load_demo(self) -> dict[str, Article]:
+    def _load_bundle(self, papers: dict[str, tuple[str, str, str]]) -> dict[str, Article]:
         return {
-            key: self.ingest(filename, (ROOT / "demo" / filename).read_bytes(), title)[0]
-            for key, (filename, title, _) in DEMO_PAPERS.items()
+            key: self.ingest(Path(filename).name, (ROOT / "demo" / filename).read_bytes(), title)[0]
+            for key, (filename, title, _) in papers.items()
         }
+
+    def load_demo(self) -> dict[str, Article]:
+        """Nạp bộ SemCom (+ y sinh/đeo) dùng cho demo ứng dụng."""
+        return self._load_bundle(DEMO_PAPERS)
+
+    def load_eval(self) -> dict[str, Article]:
+        """Nạp bộ ACL cũ dùng cho evaluation/tests."""
+        return self._load_bundle(EVAL_PAPERS)
+
+    def clear_library(self) -> int:
+        """Xóa toàn bộ bài trong SQLite + Chroma. Trả về số bài đã gỡ."""
+        with self.lock:
+            articles = self.list_articles()
+            for article in articles:
+                with self._catalog() as db:
+                    db.execute("DELETE FROM articles WHERE id = ?", (article.id,))
+                self.index.delete(where={"article_id": article.id})
+            return len(articles)
 
     def pdf(self, article_id: str) -> bytes:
         with self._catalog() as db:

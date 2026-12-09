@@ -39,11 +39,16 @@ __all__ = [
 
 
 def main():
-    st.set_page_config(page_title="PaperLab · Đọc bài báo", page_icon="📚", layout="wide",
-                       initial_sidebar_state="collapsed")
+    st.set_page_config(
+        page_title="PaperLab · Đọc bài báo",
+        page_icon="📘",
+        layout="wide",
+        initial_sidebar_state="collapsed",
+    )
     st.html(ROOT / "paperlab" / "ui.css")
     st.session_state.setdefault("history", {})
     st.session_state.setdefault("studio_results", {})
+    st.session_state.setdefault("agentic", True)
     backend = current_backend()
     with st.container(key="app_header"):
         header(backend)

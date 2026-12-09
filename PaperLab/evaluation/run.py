@@ -131,7 +131,7 @@ def validate_anchors(store: PaperStore, case: dict, article_id: str):
 
 
 def run(store: PaperStore, cases: list[dict], mode: str, model=None) -> dict:
-    articles = store.load_demo()
+    articles = store.load_eval()
     modes = {
         "retrieval": ("baseline", "wider", "targeted"),
         "local": ("extractive",),

@@ -1,4 +1,4 @@
-"""Panel công cụ: đọc dẫn chứng và mở các công cụ đọc, nghiên cứu, đồ án."""
+"""Panel công cụ: đọc bài báo, nghiên cứu/đồ án, và xem dẫn chứng."""
 
 from __future__ import annotations
 
@@ -35,11 +35,21 @@ def citation_panel(research: ResearchStore, passage: CitedPassage, article: Arti
     section("Dẫn chứng", "Đối chiếu trích đoạn với trang PDF gốc")
     st.button("Về hỏi đáp", icon=":material/arrow_back:", type="tertiary", on_click=close_citation)
     chunk = passage.chunk
-    st.html(f'<div class="citation-source"><span>{escape(passage.label)} · Trang PDF {chunk.page}/{article.pages}</span>'
-            f'<h3>{escape(article.title)}</h3></div>')
+    st.html(
+        f'<div class="citation-source"><span>{escape(passage.label)} · '
+        f"Trang PDF {chunk.page}/{article.pages}</span>"
+        f"<h3>{escape(article.title)}</h3></div>"
+    )
     show_quotes(passage)
-    st.button(f"Mở trang PDF {chunk.page}", icon=":material/open_in_new:", type="primary", width="stretch",
-              key="citation_open_page", on_click=request_preview, args=(article.id, chunk.page))
+    st.button(
+        f"Mở trang PDF {chunk.page}",
+        icon=":material/open_in_new:",
+        type="primary",
+        width="stretch",
+        key="citation_open_page",
+        on_click=request_preview,
+        args=(article.id, chunk.page),
+    )
     save_evidence_form(research, passage, f"chat_{chunk.id}_{passage.label}")
     with st.expander("Đọc thêm ngữ cảnh"):
         st.html(f'<div class="source-context">{escape(chunk.text)}</div>')
@@ -59,30 +69,79 @@ def tools_panel(store, research, articles, selected, backend):
     if passage and passage.chunk.article_id in articles:
         citation_panel(research, passage, articles[passage.chunk.article_id])
         return
-    section("Công cụ", "Đọc nhanh và đối chiếu bằng chứng")
+
+    section("Công cụ", "Đọc bài báo · nghiên cứu và đồ án")
     no_paper = not selected
     no_pair = len(articles) < 2
     with st.container(key="studio_cards"):
-        group_label("Đọc bài báo", "Phiếu đọc, dịch, so sánh, ghi chú")
-        _render_tiles([
-            ToolTile("summary", "Phiếu đọc", ":material/notes:", "Định hướng → kỹ thuật → điều kiện áp dụng.",
-                     no_paper, lambda: summary_tool(store, articles, selected, backend), featured=True),
-            ToolTile("translate", "Dịch bài báo", ":material/translate:", "Dịch Anh → Việt theo mục, kèm trang PDF.",
-                     no_paper, lambda: translate_tool(store, articles, selected, backend), featured=True),
-            ToolTile("compare", "So sánh", ":material/compare_arrows:", "Đối chiếu hai bài theo cùng tiêu chí.",
-                     no_pair, lambda: compare_tool(store, articles, selected, backend)),
-            ToolTile("notebook", "Sổ nghiên cứu", ":material/bookmarks:", "Ghi chú cá nhân và trích đoạn đã lưu.",
-                     no_paper, lambda: notebook_tool(store, research, articles, selected)),
-        ])
-        group_label("Đồ án", "Prompt, ma trận bằng chứng, đánh giá")
-        _render_tiles([
-            ToolTile("prompt_study", "Phòng thử prompt", ":material/science:",
-                     "So sánh Zero-shot và Few-shot trên cùng dẫn chứng.",
-                     no_paper, lambda: prompt_tool(store, articles, selected, backend), featured=True),
-            ToolTile("matrix", "Ma trận bằng chứng", ":material/table_chart:", "Đối chiếu nhiều bài, tải bảng CSV.",
-                     no_pair, lambda: matrix_tool(store, research, articles, selected)),
-            ToolTile("evaluation", "Đánh giá", ":material/analytics:", "Kết quả truy xuất và trích đoạn.",
-                     False, evaluation_tool),
-        ])
+        group_label("Đọc bài báo", "Phiếu đọc · dịch · so sánh · sổ")
+        _render_tiles(
+            [
+                ToolTile(
+                    "summary",
+                    "Phiếu đọc",
+                    ":material/notes:",
+                    "Định hướng → kỹ thuật → điều kiện áp dụng.",
+                    no_paper,
+                    lambda: summary_tool(store, articles, selected, backend),
+                    featured=True,
+                ),
+                ToolTile(
+                    "translate",
+                    "Dịch bài báo",
+                    ":material/translate:",
+                    "Dịch Anh → Việt theo mục, kèm trang PDF.",
+                    no_paper,
+                    lambda: translate_tool(store, articles, selected, backend),
+                    featured=True,
+                ),
+                ToolTile(
+                    "compare",
+                    "So sánh 2 bài",
+                    ":material/compare_arrows:",
+                    "Đối chiếu hai bài theo cùng tiêu chí.",
+                    no_pair,
+                    lambda: compare_tool(store, articles, selected, backend),
+                ),
+                ToolTile(
+                    "notebook",
+                    "Sổ nghiên cứu",
+                    ":material/bookmarks:",
+                    "Ghi chú cá nhân và trích đoạn đã lưu.",
+                    no_paper,
+                    lambda: notebook_tool(store, research, articles, selected),
+                ),
+            ]
+        )
+        group_label("Nghiên cứu và đồ án", "Prompt · ma trận · đánh giá")
+        _render_tiles(
+            [
+                ToolTile(
+                    "prompt_study",
+                    "Phòng thử prompt",
+                    ":material/science:",
+                    "So sánh Zero-shot và Few-shot trên cùng dẫn chứng.",
+                    no_paper,
+                    lambda: prompt_tool(store, articles, selected, backend),
+                    featured=True,
+                ),
+                ToolTile(
+                    "matrix",
+                    "Ma trận bằng chứng",
+                    ":material/table_chart:",
+                    "Đối chiếu nhiều bài, tải bảng CSV.",
+                    no_pair,
+                    lambda: matrix_tool(store, research, articles, selected),
+                ),
+                ToolTile(
+                    "evaluation",
+                    "Đánh giá",
+                    ":material/analytics:",
+                    "Kết quả truy xuất và trích đoạn.",
+                    False,
+                    evaluation_tool,
+                ),
+            ]
+        )
     if selected:
-        st.caption("Chọn mã trang dưới câu trả lời để đọc dẫn chứng tại đây.")
+        st.caption("Chọn mã trang dưới câu trả lời để xem dẫn chứng tại đây.")

@@ -9,7 +9,7 @@ import pymupdf
 from google import genai
 from google.genai import types
 
-from paperlab.config import DEMO_PAPERS, ROOT
+from paperlab.config import EVAL_PAPERS, ROOT
 from paperlab.domain import CRITERIA, PaperLabError, canonical
 from paperlab.gemini import Gemini, GeminiError
 from paperlab.providers import make_connection
@@ -83,12 +83,12 @@ class RetrievalIntegration(unittest.TestCase):
         cls.directory = TemporaryDirectory(prefix="paperlab-test-")
         cls.addClassCleanup(cls.directory.cleanup)
         cls.store = PaperStore(Path(cls.directory.name))
-        cls.papers = cls.store.load_demo()
+        cls.papers = cls.store.load_eval()
 
     def test_index_reopens_and_deduplicates_pdf(self):
         reopened = PaperStore(Path(self.directory.name), self.store.embedder)
         paper = self.papers["cohan"]
-        payload = (ROOT / "demo" / DEMO_PAPERS["cohan"][0]).read_bytes()
+        payload = (ROOT / "demo" / EVAL_PAPERS["cohan"][0]).read_bytes()
         self.assertEqual(reopened.pdf(paper.id), payload)
         same, inserted = reopened.ingest("duplicate.pdf", payload)
         self.assertEqual(same, paper)

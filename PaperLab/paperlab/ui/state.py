@@ -18,7 +18,7 @@ from paperlab.store import PaperStore
 
 LOGGER = logging.getLogger("paperlab")
 MOBILE_PANES = {"sources": "Tài liệu", "chat": "Hỏi đáp", "tools": "Công cụ"}
-QUESTION_SCOPES = {"single": "Một bài", "corpus": "Nhiều bài"}
+QUESTION_SCOPES = {"single": "Hỏi một bài", "corpus": "Hỏi nhiều bài (2–6)"}
 PROMPT_TITLES = {"zero-shot": "Zero-shot", "few-shot": "Few-shot"}
 STOPPING_ERRORS = frozenset({"auth", "model", "quota", "billing"})
 

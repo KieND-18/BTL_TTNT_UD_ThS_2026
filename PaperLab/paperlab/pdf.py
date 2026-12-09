@@ -39,8 +39,17 @@ class TextTokenizer(Protocol):
 
 
 def _heading(line: str) -> str | None:
-    line = NUMBERED.sub("", canonical(line)).strip(" .:")
-    return next((key for key, pattern in HEADINGS.items() if re.fullmatch(pattern, line)), None)
+    cleaned = NUMBERED.sub("", canonical(line)).strip(" .:")
+    for key, pattern in HEADINGS.items():
+        if re.fullmatch(pattern, cleaned):
+            return key
+    # IEEE/arXiv often glues the banner to the body: "Abstract—This paper..."
+    prefix = re.split(r"[—–−:]", cleaned, maxsplit=1)[0].strip(" .-")
+    if prefix != cleaned:
+        for key, pattern in HEADINGS.items():
+            if re.fullmatch(pattern, prefix):
+                return key
+    return None
 
 
 def _join_lines(lines: list[str]) -> str:
@@ -70,7 +79,14 @@ def _page_groups(page: pymupdf.Page, current: str) -> tuple[list[tuple[str, str]
         numbered = len(lines) > 1 and bool(SECTION_NUMBER.fullmatch(lines[0]))
         heading = " ".join(lines[:2]) if numbered else lines[0]
         new_section = _heading(heading)
-        if new_section and (numbered or new_section in {"abstract", "references", "appendix"} or len(lines) == 1):
+        # Accept when the first line alone is a heading (common in IEEE: "I. INTRODUCTION" + body).
+        first_line_heading = (not numbered) and _heading(lines[0]) is not None
+        if new_section and (
+            numbered
+            or first_line_heading
+            or new_section in {"abstract", "references", "appendix"}
+            or len(lines) == 1
+        ):
             current = new_section
             groups.append((current, [heading]))
             lines = lines[2 if numbered else 1:]

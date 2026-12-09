@@ -1,0 +1,1866 @@
+{
+  "mode": "local",
+  "embedding_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "embedding_revision": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+  "baseline_k": 4,
+  "followup_k": 3,
+  "local_k": 7,
+  "case_count": 22,
+  "answerable_cases": 18,
+  "metrics": {
+    "extractive": {
+      "completed": 22,
+      "errors": 0,
+      "evidence_hit": 0.6111111111111112,
+      "evidence_recall": 0.5555555555555556,
+      "complete_evidence_rate": 0.5,
+      "mrr": 0.2810846560846561,
+      "median_ms": 70.41705001029186,
+      "followup_count": 0,
+      "no_answer_abstention": 1,
+      "answerable_response_rate": 0.7777777777777778,
+      "citation_anchor_recall": 0.16666666666666666
+    }
+  },
+  "cases": [
+    {
+      "id": "D01",
+      "paper": "deepsc",
+      "group": "foundation",
+      "question": "Hệ thống DeepSC được đề xuất để truyền loại dữ liệu nào và dùng kiến trúc nào?",
+      "expected": "Truyền văn bản (text transmission), dựa trên Transformer.",
+      "requirements": [
+        {
+          "label": "DeepSC text transmission",
+          "anchors": [
+            {
+              "page": 1,
+              "terms": [
+                "named deepsc, for text transmission"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Transformer",
+          "anchors": [
+            {
+              "page": 1,
+              "terms": [
+                "based on the transformer, the deepsc"
+              ]
+            }
+          ]
+        }
+      ],
+      "gold_pages": [
+        1
+      ],
+      "extractive": {
+        "chunk_ids": [
+          "55e9532aa8d375164ae6bed6a688a30695b5e9ff5a46de768eaadf9cc69303d6-p1-c2",
+          "55e9532aa8d375164ae6bed6a688a30695b5e9ff5a46de768eaadf9cc69303d6-p12-c173",
+          "55e9532aa8d375164ae6bed6a688a30695b5e9ff5a46de768eaadf9cc69303d6-p12-c174",
+          "55e9532aa8d375164ae6bed6a688a30695b5e9ff5a46de768eaadf9cc69303d6-p5-c88",
+          "55e9532aa8d375164ae6bed6a688a30695b5e9ff5a46de768eaadf9cc69303d6-p12-c170",
+          "55e9532aa8d375164ae6bed6a688a30695b5e9ff5a46de768eaadf9cc69303d6-p2-c24",
+          "55e9532aa8d375164ae6bed6a688a30695b5e9ff5a46de768eaadf9cc69303d6-p12-c172"
+        ],
+        "pages": [
+          1,
+          12,
+          12,
+          5,
+          12,
+          2,
+          12
+        ],
+        "evidence_ranks": {
+          "DeepSC text transmission": 1,
+          "Transformer": 1
+        },
+        "hit": 1,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "complete": 1,
+        "latency_ms": 80.42109999223612,
+        "followup": "",
+        "missing_facet": "",
+        "claims": [
+          {
+            "text": "Particularly, we propose a deep learning based semantic communication system, named DeepSC, for text transmission.",
+            "references": [
+              {
+                "source_id": "S1",
+                "quote": "Particularly, we propose a deep learning based semantic communication system, named DeepSC, for text transmission."
+              }
+            ]
+          },
+          {
+            "text": "The simulation results has demonstrated that the DeepSC outperforms various benchmarks, especially in the low SNR regime.",
+            "references": [
+              {
+                "source_id": "S2",
+                "quote": "The simulation results has demonstrated that the DeepSC outperforms various benchmarks, especially in the low SNR regime."
+              }
+            ]
+          },
+          {
+            "text": "SYSTEMS In this section, we propose a DNN for the considered semantic communication system, named as DeepSC, of which the Transformer is adopted for text understanding.",
+            "references": [
+              {
+                "source_id": "S4",
+                "quote": "SYSTEMS In this section, we propose a DNN for the considered semantic communication system, named as DeepSC, of which the Transformer is adopted for text understanding."
+              }
+            ]
+          }
+        ],
+        "missing": [],
+        "cited_pages": {
+          "S1": 1,
+          "S2": 12,
+          "S4": 5
+        },
+        "requirements_in_citations": [
+          "DeepSC text transmission"
+        ],
+        "citation_anchor_recall": 0.5,
+        "abstained": false,
+        "cited_source_count": 3
+      }
+    },
+    {
+      "id": "D02",
+      "paper": "deepsc",
+      "group": "foundation",
+      "question": "Ngoài BER, DeepSC dùng chỉ số nào liên quan độ tương đồng câu để đánh giá?",
+      "followup": "sentence similarity metric for semantic communication evaluation",
+      "expected": "Sentence similarity (và đề cập BLEU trong phần metrics).",
+      "requirements": [
+        {
+          "label": "Sentence similarity",
+          "anchors": [
+            {
+              "page": 1,
+              "terms": [
+                "sentence similarity"
+              ]
+            }
+          ]
+        }
+      ],
+      "gold_pages": [
+        1
+      ],
+      "extractive": {
+        "chunk_ids": [
+          "55e9532aa8d375164ae6bed6a688a30695b5e9ff5a46de768eaadf9cc69303d6-p8-c137",
+          "55e9532aa8d375164ae6bed6a688a30695b5e9ff5a46de768eaadf9cc69303d6-p5-c76",
+          "55e9532aa8d375164ae6bed6a688a30695b5e9ff5a46de768eaadf9cc69303d6-p2-c24",
+          "55e9532aa8d375164ae6bed6a688a30695b5e9ff5a46de768eaadf9cc69303d6-p12-c173",
+          "55e9532aa8d375164ae6bed6a688a30695b5e9ff5a46de768eaadf9cc69303d6-p2-c36",
+          "55e9532aa8d375164ae6bed6a688a30695b5e9ff5a46de768eaadf9cc69303d6-p1-c3",
+          "55e9532aa8d375164ae6bed6a688a30695b5e9ff5a46de768eaadf9cc69303d6-p8-c138"
+        ],
+        "pages": [
+          8,
+          5,
+          2,
+          12,
+          2,
+          1,
+          8
+        ],
+        "evidence_ranks": {
+          "Sentence similarity": 6
+        },
+        "hit": 1,
+        "recall": 1.0,
+        "reciprocal_rank": 0.16666666666666666,
+        "complete": 1,
+        "latency_ms": 70.37010000203736,
+        "followup": "",
+        "missing_facet": "",
+        "claims": [
+          {
+            "text": "For text transmission, BER cannot reflect performance well.",
+            "references": [
+              {
+                "source_id": "S2",
+                "quote": "For text transmission, BER cannot reflect performance well."
+              }
+            ]
+          },
+          {
+            "text": "Meanwhile, traditional metrics, such as BER, cannot reflect the performance for such systems well.",
+            "references": [
+              {
+                "source_id": "S5",
+                "quote": "Meanwhile, traditional metrics, such as BER, cannot reflect the performance for such systems well."
+              }
+            ]
+          },
+          {
+            "text": "In brief, we can conclude that the tendency in sentence similarity is more closer to human judgment and the DeepSC achieves the best performance in terms of both BLEU score and sentence similarity.",
+            "references": [
+              {
+                "source_id": "S1",
+                "quote": "In brief, we can conclude that the tendency in sentence similarity is more closer to human judgment and the DeepSC achieves the best performance in terms of both BLEU score and sentence similarity."
+              }
+            ]
+          }
+        ],
+        "missing": [],
+        "cited_pages": {
+          "S2": 5,
+          "S5": 2,
+          "S1": 8
+        },
+        "requirements_in_citations": [],
+        "citation_anchor_recall": 0.0,
+        "abstained": false,
+        "cited_source_count": 3
+      }
+    },
+    {
+      "id": "LSC01",
+      "paper": "ldeepsc",
+      "group": "foundation",
+      "question": "L-DeepSC nhắm tới thiết bị nào và giảm độ phức tạp bằng cách nào?",
+      "expected": "IoT devices; pruning redundancy và hạ độ phân giải trọng số.",
+      "requirements": [
+        {
+          "label": "L-DeepSC for IoT",
+          "anchors": [
+            {
+              "page": 1,
+              "terms": [
+                "named l-deepsc, for text transmission"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Pruning and weight resolution",
+          "anchors": [
+            {
+              "page": 1,
+              "terms": [
+                "pruning the model redundancy",
+                "weight resolution"
+              ]
+            }
+          ]
+        }
+      ],
+      "gold_pages": [
+        1
+      ],
+      "extractive": {
+        "chunk_ids": [
+          "521dcf071d27a4a087ce9b1382f2489d05635693d422ec6008da095fcd1aecda-p7-c118",
+          "521dcf071d27a4a087ce9b1382f2489d05635693d422ec6008da095fcd1aecda-p6-c91",
+          "521dcf071d27a4a087ce9b1382f2489d05635693d422ec6008da095fcd1aecda-p2-c34",
+          "521dcf071d27a4a087ce9b1382f2489d05635693d422ec6008da095fcd1aecda-p4-c66",
+          "521dcf071d27a4a087ce9b1382f2489d05635693d422ec6008da095fcd1aecda-p6-c92",
+          "521dcf071d27a4a087ce9b1382f2489d05635693d422ec6008da095fcd1aecda-p5-c68",
+          "521dcf071d27a4a087ce9b1382f2489d05635693d422ec6008da095fcd1aecda-p10-c153"
+        ],
+        "pages": [
+          7,
+          6,
+          2,
+          4,
+          6,
+          5,
+          10
+        ],
+        "evidence_ranks": {
+          "L-DeepSC for IoT": null,
+          "Pruning and weight resolution": null
+        },
+        "hit": 0,
+        "recall": 0.0,
+        "reciprocal_rank": 0,
+        "complete": 0,
+        "latency_ms": 63.299500005086884,
+        "followup": "",
+        "missing_facet": "",
+        "claims": [],
+        "missing": [
+          "Chưa tìm thấy đủ bằng chứng trong tài liệu đã chọn."
+        ],
+        "cited_pages": {},
+        "requirements_in_citations": [],
+        "citation_anchor_recall": 0.0,
+        "abstained": true,
+        "cited_source_count": 0
+      }
+    },
+    {
+      "id": "LSC02",
+      "paper": "ldeepsc",
+      "group": "foundation",
+      "question": "L-DeepSC được báo cáo hoạt động tốt ở vùng SNR nào so với phương pháp truyền thống?",
+      "expected": "Vùng SNR thấp (low SNR region).",
+      "requirements": [
+        {
+          "label": "Low SNR region",
+          "anchors": [
+            {
+              "page": 1,
+              "terms": [
+                "especially in the low signal-to-noise"
+              ]
+            }
+          ]
+        }
+      ],
+      "gold_pages": [
+        1
+      ],
+      "extractive": {
+        "chunk_ids": [
+          "521dcf071d27a4a087ce9b1382f2489d05635693d422ec6008da095fcd1aecda-p11-c176",
+          "521dcf071d27a4a087ce9b1382f2489d05635693d422ec6008da095fcd1aecda-p11-c175",
+          "521dcf071d27a4a087ce9b1382f2489d05635693d422ec6008da095fcd1aecda-p6-c90",
+          "521dcf071d27a4a087ce9b1382f2489d05635693d422ec6008da095fcd1aecda-p6-c91",
+          "521dcf071d27a4a087ce9b1382f2489d05635693d422ec6008da095fcd1aecda-p9-c144",
+          "521dcf071d27a4a087ce9b1382f2489d05635693d422ec6008da095fcd1aecda-p10-c159",
+          "521dcf071d27a4a087ce9b1382f2489d05635693d422ec6008da095fcd1aecda-p10-c160"
+        ],
+        "pages": [
+          11,
+          11,
+          6,
+          6,
+          9,
+          10,
+          10
+        ],
+        "evidence_ranks": {
+          "Low SNR region": null
+        },
+        "hit": 0,
+        "recall": 0.0,
+        "reciprocal_rank": 0,
+        "complete": 0,
+        "latency_ms": 76.70360000338405,
+        "followup": "",
+        "missing_facet": "",
+        "claims": [
+          {
+            "text": "Therefore, our proposed L-DeepSC is a promising candidate for intelligent IoT networks, especially in the low SNR regime.",
+            "references": [
+              {
+                "source_id": "S1",
+                "quote": "Therefore, our proposed L-DeepSC is a promising candidate for intelligent IoT networks, especially in the low SNR regime."
+              }
+            ]
+          },
+          {
+            "text": "The simulation results validated that the proposed L-DeepSC outperforms the traditional methods, especially in the low SNR regime, and has provided insights into the balance among compression ratio, sparsity ratio, and quantization level.",
+            "references": [
+              {
+                "source_id": "S2",
+                "quote": "The simulation results validated that the proposed L-DeepSC outperforms the traditional methods, especially in the low SNR regime, and has provided insights into the balance among compression ratio, sparsity ratio, and quantization level."
+              }
+            ]
+          },
+          {
+            "text": "9 illustrate the relationship between BLEU score and SNR with the 4-bits constellation over the Rician and the Rayleigh fading channels, respectively, where DeepSC is trained with perfect CSI and the L-DeepSC",
+            "references": [
+              {
+                "source_id": "S5",
+                "quote": "9 illustrate the relationship between BLEU score and SNR with the 4-bits constellation over the Rician and the Rayleigh fading channels, respectively, where DeepSC is trained with perfect CSI and the L-DeepSC"
+              }
+            ]
+          }
+        ],
+        "missing": [],
+        "cited_pages": {
+          "S1": 11,
+          "S2": 11,
+          "S5": 9
+        },
+        "requirements_in_citations": [],
+        "citation_anchor_recall": 0.0,
+        "abstained": false,
+        "cited_source_count": 3
+      }
+    },
+    {
+      "id": "S2201",
+      "paper": "survey_2022",
+      "group": "foundation",
+      "question": "Survey 2022 đặt semantic communications trong bối cảnh mạng không dây thế hệ nào?",
+      "expected": "6G / intelligent wireless networks.",
+      "requirements": [
+        {
+          "label": "Intelligent wireless networks",
+          "anchors": [
+            {
+              "page": 1,
+              "terms": [
+                "semantic communications for intelligent wireless networks"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "6G technology",
+          "anchors": [
+            {
+              "page": 1,
+              "terms": [
+                "6g technology"
+              ]
+            }
+          ]
+        }
+      ],
+      "gold_pages": [
+        1
+      ],
+      "extractive": {
+        "chunk_ids": [
+          "0714f11ab0c8b0f035ecafe3db7e8abdfd9d13e1a413a9125225bb9b78f619cd-p2-c9",
+          "0714f11ab0c8b0f035ecafe3db7e8abdfd9d13e1a413a9125225bb9b78f619cd-p2-c8",
+          "0714f11ab0c8b0f035ecafe3db7e8abdfd9d13e1a413a9125225bb9b78f619cd-p4-c39",
+          "0714f11ab0c8b0f035ecafe3db7e8abdfd9d13e1a413a9125225bb9b78f619cd-p6-c64",
+          "0714f11ab0c8b0f035ecafe3db7e8abdfd9d13e1a413a9125225bb9b78f619cd-p6-c66",
+          "0714f11ab0c8b0f035ecafe3db7e8abdfd9d13e1a413a9125225bb9b78f619cd-p9-c89",
+          "0714f11ab0c8b0f035ecafe3db7e8abdfd9d13e1a413a9125225bb9b78f619cd-p2-c10"
+        ],
+        "pages": [
+          2,
+          2,
+          4,
+          6,
+          6,
+          9,
+          2
+        ],
+        "evidence_ranks": {
+          "Intelligent wireless networks": null,
+          "6G technology": null
+        },
+        "hit": 0,
+        "recall": 0.0,
+        "reciprocal_rank": 0,
+        "complete": 0,
+        "latency_ms": 79.11219997913577,
+        "followup": "",
+        "missing_facet": "",
+        "claims": [
+          {
+            "text": "Our survey article is an attempt to significantly contribute towards initiating future research directions in the area of semantic communications for the next-generation intelligent 6G wireless networks.",
+            "references": [
+              {
+                "source_id": "S1",
+                "quote": "Our survey article is an attempt to significantly contribute towards initiating future research directions in the area of semantic communications for the next-generation intelligent 6G wireless networks."
+              }
+            ]
+          },
+          {
+            "text": "In this respect, the current article presents a detailed survey on the recent technological trends in regard to semantic communications for intelligent wireless networks.",
+            "references": [
+              {
+                "source_id": "S2",
+                "quote": "In this respect, the current article presents a detailed survey on the recent technological trends in regard to semantic communications for intelligent wireless networks."
+              }
+            ]
+          },
+          {
+            "text": "Taxonomy of the Semantic Communications for Intelligent Wireless Networks survey.",
+            "references": [
+              {
+                "source_id": "S3",
+                "quote": "Taxonomy of the Semantic Communications for Intelligent Wireless Networks survey."
+              }
+            ]
+          }
+        ],
+        "missing": [],
+        "cited_pages": {
+          "S1": 2,
+          "S2": 2,
+          "S3": 4
+        },
+        "requirements_in_citations": [],
+        "citation_anchor_recall": 0.0,
+        "abstained": false,
+        "cited_source_count": 3
+      }
+    },
+    {
+      "id": "S2501",
+      "paper": "survey_2025",
+      "group": "foundation",
+      "question": "Survey 2025 tổ chức SemCom theo ba hướng chính nào?",
+      "expected": "Theory of Mind, Generative AI, và Deep Joint Source-Channel Coding.",
+      "requirements": [
+        {
+          "label": "Three directions in title",
+          "anchors": [
+            {
+              "page": 1,
+              "terms": [
+                "theory of mind",
+                "generative ai",
+                "deep joint source-channel coding"
+              ]
+            }
+          ]
+        }
+      ],
+      "gold_pages": [
+        1
+      ],
+      "extractive": {
+        "chunk_ids": [
+          "7bb0d813cd9a319fec4784b981e157d2fe3ac8e8680c69c9282b71bb9138d668-p3-c42",
+          "7bb0d813cd9a319fec4784b981e157d2fe3ac8e8680c69c9282b71bb9138d668-p2-c29",
+          "7bb0d813cd9a319fec4784b981e157d2fe3ac8e8680c69c9282b71bb9138d668-p12-c184",
+          "7bb0d813cd9a319fec4784b981e157d2fe3ac8e8680c69c9282b71bb9138d668-p12-c183",
+          "7bb0d813cd9a319fec4784b981e157d2fe3ac8e8680c69c9282b71bb9138d668-p3-c43",
+          "7bb0d813cd9a319fec4784b981e157d2fe3ac8e8680c69c9282b71bb9138d668-p2-c25",
+          "7bb0d813cd9a319fec4784b981e157d2fe3ac8e8680c69c9282b71bb9138d668-p15-c220"
+        ],
+        "pages": [
+          3,
+          2,
+          12,
+          12,
+          3,
+          2,
+          15
+        ],
+        "evidence_ranks": {
+          "Three directions in title": null
+        },
+        "hit": 0,
+        "recall": 0.0,
+        "reciprocal_rank": 0,
+        "complete": 0,
+        "latency_ms": 103.29890000866726,
+        "followup": "",
+        "missing_facet": "",
+        "claims": [],
+        "missing": [
+          "Chưa tìm thấy đủ bằng chứng trong tài liệu đã chọn."
+        ],
+        "cited_pages": {},
+        "requirements_in_citations": [],
+        "citation_anchor_recall": 0.0,
+        "abstained": true,
+        "cited_source_count": 0
+      }
+    },
+    {
+      "id": "S2502",
+      "paper": "survey_2025",
+      "group": "foundation",
+      "question": "Theo survey 2025, trở ngại lớn nhất trước triển khai thực tế là gì?",
+      "expected": "Thiếu chuẩn hóa (lack of standardization) giữa các hướng nghiên cứu.",
+      "requirements": [
+        {
+          "label": "Lack of standardization",
+          "anchors": [
+            {
+              "page": 1,
+              "terms": [
+                "lack of standardization across various research"
+              ]
+            }
+          ]
+        }
+      ],
+      "gold_pages": [
+        1
+      ],
+      "extractive": {
+        "chunk_ids": [
+          "7bb0d813cd9a319fec4784b981e157d2fe3ac8e8680c69c9282b71bb9138d668-p2-c29",
+          "7bb0d813cd9a319fec4784b981e157d2fe3ac8e8680c69c9282b71bb9138d668-p2-c25",
+          "7bb0d813cd9a319fec4784b981e157d2fe3ac8e8680c69c9282b71bb9138d668-p1-c2",
+          "7bb0d813cd9a319fec4784b981e157d2fe3ac8e8680c69c9282b71bb9138d668-p1-c16",
+          "7bb0d813cd9a319fec4784b981e157d2fe3ac8e8680c69c9282b71bb9138d668-p3-c37",
+          "7bb0d813cd9a319fec4784b981e157d2fe3ac8e8680c69c9282b71bb9138d668-p3-c35",
+          "7bb0d813cd9a319fec4784b981e157d2fe3ac8e8680c69c9282b71bb9138d668-p30-c498"
+        ],
+        "pages": [
+          2,
+          2,
+          1,
+          1,
+          3,
+          3,
+          30
+        ],
+        "evidence_ranks": {
+          "Lack of standardization": 3
+        },
+        "hit": 1,
+        "recall": 1.0,
+        "reciprocal_rank": 0.3333333333333333,
+        "complete": 1,
+        "latency_ms": 109.30189999635331,
+        "followup": "",
+        "missing_facet": "",
+        "claims": [],
+        "missing": [
+          "Chưa tìm thấy đủ bằng chứng trong tài liệu đã chọn."
+        ],
+        "cited_pages": {},
+        "requirements_in_citations": [],
+        "citation_anchor_recall": 0.0,
+        "abstained": true,
+        "cited_source_count": 0
+      }
+    },
+    {
+      "id": "G601",
+      "paper": "std_6g",
+      "group": "foundation",
+      "question": "Những tổ chức chuẩn hóa nào được bài báo nêu khi thảo luận SemCom cho 6G?",
+      "expected": "IEEE, ITU và 3GPP.",
+      "requirements": [
+        {
+          "label": "IEEE and ITU",
+          "anchors": [
+            {
+              "page": 1,
+              "terms": [
+                "institute of electrical and electronics engineers (ieee)"
+              ]
+            },
+            {
+              "page": 1,
+              "terms": [
+                "international telecommunication union (itu)"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "3GPP",
+          "anchors": [
+            {
+              "page": 1,
+              "terms": [
+                "3rd generation partnership project (3gpp)"
+              ]
+            }
+          ]
+        }
+      ],
+      "gold_pages": [
+        1
+      ],
+      "extractive": {
+        "chunk_ids": [
+          "2378dca853abf862c459f41c3ed324eba83b7e5200fc339b484cae109c3d1f7b-p2-c31",
+          "2378dca853abf862c459f41c3ed324eba83b7e5200fc339b484cae109c3d1f7b-p3-c40",
+          "2378dca853abf862c459f41c3ed324eba83b7e5200fc339b484cae109c3d1f7b-p5-c81",
+          "2378dca853abf862c459f41c3ed324eba83b7e5200fc339b484cae109c3d1f7b-p10-c166",
+          "2378dca853abf862c459f41c3ed324eba83b7e5200fc339b484cae109c3d1f7b-p10-c167",
+          "2378dca853abf862c459f41c3ed324eba83b7e5200fc339b484cae109c3d1f7b-p2-c32",
+          "2378dca853abf862c459f41c3ed324eba83b7e5200fc339b484cae109c3d1f7b-p10-c158"
+        ],
+        "pages": [
+          2,
+          3,
+          5,
+          10,
+          10,
+          2,
+          10
+        ],
+        "evidence_ranks": {
+          "IEEE and ITU": null,
+          "3GPP": null
+        },
+        "hit": 0,
+        "recall": 0.0,
+        "reciprocal_rank": 0,
+        "complete": 0,
+        "latency_ms": 54.840900003910065,
+        "followup": "",
+        "missing_facet": "",
+        "claims": [],
+        "missing": [
+          "Chưa tìm thấy đủ bằng chứng trong tài liệu đã chọn."
+        ],
+        "cited_pages": {},
+        "requirements_in_citations": [],
+        "citation_anchor_recall": 0.0,
+        "abstained": true,
+        "cited_source_count": 0
+      }
+    },
+    {
+      "id": "G602",
+      "paper": "std_6g",
+      "group": "foundation",
+      "question": "Bài roadmap 6G đề cập công nghệ đa truy cập SemCom nào viết tắt MDMA?",
+      "followup": "model division multiple access MDMA semantic communication",
+      "expected": "Model division multiple access (MDMA).",
+      "requirements": [
+        {
+          "label": "MDMA",
+          "anchors": [
+            {
+              "page": 1,
+              "terms": [
+                "model division ma (mdma)"
+              ]
+            }
+          ]
+        }
+      ],
+      "gold_pages": [
+        1
+      ],
+      "extractive": {
+        "chunk_ids": [
+          "2378dca853abf862c459f41c3ed324eba83b7e5200fc339b484cae109c3d1f7b-p7-c112",
+          "2378dca853abf862c459f41c3ed324eba83b7e5200fc339b484cae109c3d1f7b-p1-c4",
+          "2378dca853abf862c459f41c3ed324eba83b7e5200fc339b484cae109c3d1f7b-p10-c166",
+          "2378dca853abf862c459f41c3ed324eba83b7e5200fc339b484cae109c3d1f7b-p1-c3",
+          "2378dca853abf862c459f41c3ed324eba83b7e5200fc339b484cae109c3d1f7b-p3-c51",
+          "2378dca853abf862c459f41c3ed324eba83b7e5200fc339b484cae109c3d1f7b-p3-c40",
+          "2378dca853abf862c459f41c3ed324eba83b7e5200fc339b484cae109c3d1f7b-p5-c81"
+        ],
+        "pages": [
+          7,
+          1,
+          10,
+          1,
+          3,
+          3,
+          5
+        ],
+        "evidence_ranks": {
+          "MDMA": 2
+        },
+        "hit": 1,
+        "recall": 1.0,
+        "reciprocal_rank": 0.5,
+        "complete": 1,
+        "latency_ms": 66.32080001872964,
+        "followup": "",
+        "missing_facet": "",
+        "claims": [
+          {
+            "text": "The MDMA approach extends SemCom to multi-user scenarios by introducing a novel semantic domain beyond traditional resource dimensions such as time, frequency, and space.",
+            "references": [
+              {
+                "source_id": "S1",
+                "quote": "The MDMA approach extends SemCom to multi-user scenarios by introducing a novel semantic domain beyond traditional resource dimensions such as time, frequency, and space."
+              }
+            ]
+          },
+          {
+            "text": "In MDMA, each transceiver pair employs a dedicated SemCom encoder-decoder model.",
+            "references": [
+              {
+                "source_id": "S1",
+                "quote": "In MDMA, each transceiver pair employs a dedicated SemCom encoder-decoder model."
+              }
+            ]
+          },
+          {
+            "text": "SemCom-based multiple access (MA) technologies such as model division MA (MDMA), and semantic knowledge base (KB), that support the practical implementation of SemCom in standardcompliant systems.",
+            "references": [
+              {
+                "source_id": "S2",
+                "quote": "SemCom-based multiple access (MA) technologies such as model division MA (MDMA), and semantic knowledge base (KB), that support the practical implementation of SemCom in standardcompliant systems."
+              }
+            ]
+          }
+        ],
+        "missing": [],
+        "cited_pages": {
+          "S1": 7,
+          "S2": 1
+        },
+        "requirements_in_citations": [
+          "MDMA"
+        ],
+        "citation_anchor_recall": 1.0,
+        "abstained": false,
+        "cited_source_count": 2
+      }
+    },
+    {
+      "id": "E01",
+      "paper": "edge_sec",
+      "group": "foundation",
+      "question": "Survey edge nêu hai hướng SEC và SemCom nhằm mục tiêu gì trong 6G?",
+      "expected": "Trí tuệ tại biên thời gian thực (real-time edge-enabled intelligence).",
+      "requirements": [
+        {
+          "label": "SEC and SemComs",
+          "anchors": [
+            {
+              "page": 1,
+              "terms": [
+                "semantic edge computing (sec)",
+                "semantic communications (semcoms)"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Real-time edge intelligence",
+          "anchors": [
+            {
+              "page": 1,
+              "terms": [
+                "real-time edge-enabled intelligence",
+                "sixth-generation"
+              ]
+            }
+          ]
+        }
+      ],
+      "gold_pages": [
+        1
+      ],
+      "extractive": {
+        "chunk_ids": [
+          "e12fc3846b1f72c8574c18acb788ee58a7356be02f66e4377835be3994064f01-p4-c27",
+          "e12fc3846b1f72c8574c18acb788ee58a7356be02f66e4377835be3994064f01-p4-c24",
+          "e12fc3846b1f72c8574c18acb788ee58a7356be02f66e4377835be3994064f01-p5-c28",
+          "e12fc3846b1f72c8574c18acb788ee58a7356be02f66e4377835be3994064f01-p4-c26",
+          "e12fc3846b1f72c8574c18acb788ee58a7356be02f66e4377835be3994064f01-p5-c31",
+          "e12fc3846b1f72c8574c18acb788ee58a7356be02f66e4377835be3994064f01-p5-c30",
+          "e12fc3846b1f72c8574c18acb788ee58a7356be02f66e4377835be3994064f01-p3-c16"
+        ],
+        "pages": [
+          4,
+          4,
+          5,
+          4,
+          5,
+          5,
+          3
+        ],
+        "evidence_ranks": {
+          "SEC and SemComs": null,
+          "Real-time edge intelligence": null
+        },
+        "hit": 0,
+        "recall": 0.0,
+        "reciprocal_rank": 0,
+        "complete": 0,
+        "latency_ms": 84.91229999344796,
+        "followup": "",
+        "missing_facet": "",
+        "claims": [
+          {
+            "text": "As such, we introduce the term “Semantic Edge Computing (SEC)” to encompass these concepts, acknowledging their shared foundation of transmitting latent representations (i.e., “semantics”) extracted by DNNs for task execution.",
+            "references": [
+              {
+                "source_id": "S2",
+                "quote": "As such, we introduce the term “Semantic Edge Computing (SEC)” to encompass these concepts, acknowledging their shared foundation of transmitting latent representations (i.e., “semantics”) extracted by DNNs for task execution."
+              }
+            ]
+          },
+          {
+            "text": "However, existing surveys overlook related research in SEC, which could potentially enhance SemCom through the integration of sophisticated feature extraction techniques and system optimization strategies.",
+            "references": [
+              {
+                "source_id": "S4",
+                "quote": "However, existing surveys overlook related research in SEC, which could potentially enhance SemCom through the integration of sophisticated feature extraction techniques and system optimization strategies."
+              }
+            ]
+          },
+          {
+            "text": "Section 2 introduces the background and an overview to discuss the relation between SEC and SemCom.",
+            "references": [
+              {
+                "source_id": "S1",
+                "quote": "Section 2 introduces the background and an overview to discuss the relation between SEC and SemCom."
+              }
+            ]
+          }
+        ],
+        "missing": [],
+        "cited_pages": {
+          "S2": 4,
+          "S4": 4,
+          "S1": 4
+        },
+        "requirements_in_citations": [],
+        "citation_anchor_recall": 0.0,
+        "abstained": false,
+        "cited_source_count": 3
+      }
+    },
+    {
+      "id": "H01",
+      "paper": "hywban",
+      "group": "biomed",
+      "question": "HyWBAN kết hợp semantic communications với kỹ thuật nào để tăng bảo mật?",
+      "expected": "Jamming techniques / jamming receiver.",
+      "requirements": [
+        {
+          "label": "HyWBAN",
+          "anchors": [
+            {
+              "page": 1,
+              "terms": [
+                "hybrid wireless body area networks (hywban)"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Jamming",
+          "anchors": [
+            {
+              "page": 1,
+              "terms": [
+                "semantic communications and jamming"
+              ]
+            }
+          ]
+        }
+      ],
+      "gold_pages": [
+        1
+      ],
+      "extractive": {
+        "chunk_ids": [
+          "423a522dbe783c042219b1135023a4237edd34e9033323ca88d4daa18bd203cc-p9-c60",
+          "423a522dbe783c042219b1135023a4237edd34e9033323ca88d4daa18bd203cc-p9-c62",
+          "423a522dbe783c042219b1135023a4237edd34e9033323ca88d4daa18bd203cc-p17-c121",
+          "423a522dbe783c042219b1135023a4237edd34e9033323ca88d4daa18bd203cc-p1-c2",
+          "423a522dbe783c042219b1135023a4237edd34e9033323ca88d4daa18bd203cc-p17-c123",
+          "423a522dbe783c042219b1135023a4237edd34e9033323ca88d4daa18bd203cc-p6-c41",
+          "423a522dbe783c042219b1135023a4237edd34e9033323ca88d4daa18bd203cc-p6-c42"
+        ],
+        "pages": [
+          9,
+          9,
+          17,
+          1,
+          17,
+          6,
+          6
+        ],
+        "evidence_ranks": {
+          "HyWBAN": null,
+          "Jamming": 4
+        },
+        "hit": 1,
+        "recall": 0.5,
+        "reciprocal_rank": 0.25,
+        "complete": 0,
+        "latency_ms": 51.00619999575429,
+        "followup": "",
+        "missing_facet": "",
+        "claims": [
+          {
+            "text": "To fortify the security framework of HyWBANs against these vulnerabilities, we introduce a semantic communication method that significantly enhances the security of transmitted data.",
+            "references": [
+              {
+                "source_id": "S1",
+                "quote": "To fortify the security framework of HyWBANs against these vulnerabilities, we introduce a semantic communication method that significantly enhances the security of transmitted data."
+              }
+            ]
+          },
+          {
+            "text": "4 Enhancing the Security of HyWBAN through Semantic Communications",
+            "references": [
+              {
+                "source_id": "S1",
+                "quote": "4 Enhancing the Security of HyWBAN through Semantic Communications"
+              }
+            ]
+          },
+          {
+            "text": "By integrating semantic communications with jamming receivers, we demonstrate a robust method to protect sensitive health data and biomedical devices within the HyWBAN framework.",
+            "references": [
+              {
+                "source_id": "S3",
+                "quote": "By integrating semantic communications with jamming receivers, we demonstrate a robust method to protect sensitive health data and biomedical devices within the HyWBAN framework."
+              }
+            ]
+          }
+        ],
+        "missing": [],
+        "cited_pages": {
+          "S1": 9,
+          "S3": 17
+        },
+        "requirements_in_citations": [],
+        "citation_anchor_recall": 0.0,
+        "abstained": false,
+        "cited_source_count": 2
+      }
+    },
+    {
+      "id": "H02",
+      "paper": "hywban",
+      "group": "biomed",
+      "question": "So với phương pháp mật mã truyền thống nào thì mô hình đề xuất giảm tiêu thụ năng lượng?",
+      "expected": "Elliptic Curve Diffie-Hellman (ECDH).",
+      "requirements": [
+        {
+          "label": "ECDH comparison",
+          "anchors": [
+            {
+              "page": 1,
+              "terms": [
+                "elliptic curve diffie-hellman"
+              ]
+            }
+          ]
+        }
+      ],
+      "gold_pages": [
+        1
+      ],
+      "extractive": {
+        "chunk_ids": [
+          "423a522dbe783c042219b1135023a4237edd34e9033323ca88d4daa18bd203cc-p15-c107",
+          "423a522dbe783c042219b1135023a4237edd34e9033323ca88d4daa18bd203cc-p17-c122",
+          "423a522dbe783c042219b1135023a4237edd34e9033323ca88d4daa18bd203cc-p17-c119",
+          "423a522dbe783c042219b1135023a4237edd34e9033323ca88d4daa18bd203cc-p14-c98",
+          "423a522dbe783c042219b1135023a4237edd34e9033323ca88d4daa18bd203cc-p16-c116",
+          "423a522dbe783c042219b1135023a4237edd34e9033323ca88d4daa18bd203cc-p4-c23",
+          "423a522dbe783c042219b1135023a4237edd34e9033323ca88d4daa18bd203cc-p1-c5"
+        ],
+        "pages": [
+          15,
+          17,
+          17,
+          14,
+          16,
+          4,
+          1
+        ],
+        "evidence_ranks": {
+          "ECDH comparison": 7
+        },
+        "hit": 1,
+        "recall": 1.0,
+        "reciprocal_rank": 0.14285714285714285,
+        "complete": 1,
+        "latency_ms": 63.4241999941878,
+        "followup": "",
+        "missing_facet": "",
+        "claims": [
+          {
+            "text": "We have conducted a series of experiments to determine the optimal architecture for our model.",
+            "references": [
+              {
+                "source_id": "S1",
+                "quote": "We have conducted a series of experiments to determine the optimal architecture for our model."
+              }
+            ]
+          },
+          {
+            "text": "Notably, our approach outperforms traditional cryptographic methods in energy efficiency, making it a viable solution for the energy-sensitive environment of HyWBANs.",
+            "references": [
+              {
+                "source_id": "S2",
+                "quote": "Notably, our approach outperforms traditional cryptographic methods in energy efficiency, making it a viable solution for the energy-sensitive environment of HyWBANs."
+              }
+            ]
+          },
+          {
+            "text": "Our approach addresses the primary security concerns and sets the baseline for future secure biomedical communication systems advancements.",
+            "references": [
+              {
+                "source_id": "S7",
+                "quote": "Our approach addresses the primary security concerns and sets the baseline for future secure biomedical communication systems advancements."
+              }
+            ]
+          }
+        ],
+        "missing": [],
+        "cited_pages": {
+          "S1": 15,
+          "S2": 17,
+          "S7": 1
+        },
+        "requirements_in_citations": [],
+        "citation_anchor_recall": 0.0,
+        "abstained": false,
+        "cited_source_count": 3
+      }
+    },
+    {
+      "id": "IE01",
+      "paper": "iscsc_ehealth",
+      "group": "biomed",
+      "question": "Khung ISCSC theo dõi những dấu hiệu sinh tồn nào và dùng cảm biến gì trên robot?",
+      "expected": "Respiration và heartbeat; robot dùng radar.",
+      "requirements": [
+        {
+          "label": "Vital signs",
+          "anchors": [
+            {
+              "page": 1,
+              "terms": [
+                "respiration and heartbeat"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "ISCSC radar robot",
+          "anchors": [
+            {
+              "page": 1,
+              "terms": [
+                "iscsc",
+                "radar"
+              ]
+            }
+          ]
+        }
+      ],
+      "gold_pages": [
+        1
+      ],
+      "extractive": {
+        "chunk_ids": [
+          "144029e2773159ac939308559784d6d787de8e691b8844fc9f24c34e6bd88ef0-p4-c52",
+          "144029e2773159ac939308559784d6d787de8e691b8844fc9f24c34e6bd88ef0-p1-c2",
+          "144029e2773159ac939308559784d6d787de8e691b8844fc9f24c34e6bd88ef0-p3-c48",
+          "144029e2773159ac939308559784d6d787de8e691b8844fc9f24c34e6bd88ef0-p3-c43",
+          "144029e2773159ac939308559784d6d787de8e691b8844fc9f24c34e6bd88ef0-p3-c46",
+          "144029e2773159ac939308559784d6d787de8e691b8844fc9f24c34e6bd88ef0-p5-c70",
+          "144029e2773159ac939308559784d6d787de8e691b8844fc9f24c34e6bd88ef0-p13-c208"
+        ],
+        "pages": [
+          4,
+          1,
+          3,
+          3,
+          3,
+          5,
+          13
+        ],
+        "evidence_ranks": {
+          "Vital signs": null,
+          "ISCSC radar robot": 2
+        },
+        "hit": 1,
+        "recall": 0.5,
+        "reciprocal_rank": 0.5,
+        "complete": 0,
+        "latency_ms": 70.24700002511963,
+        "followup": "",
+        "missing_facet": "",
+        "claims": [
+          {
+            "text": "Figure 2: An ISCSC-enabled eHealth system, where a service robot engages in semantic communication with multiple medical devices and performs sensing of multiple patients to determine their locations and vital signs.",
+            "references": [
+              {
+                "source_id": "S1",
+                "quote": "Figure 2: An ISCSC-enabled eHealth system, where a service robot engages in semantic communication with multiple medical devices and performs sensing of multiple patients to determine their locations and vital signs."
+              }
+            ]
+          },
+          {
+            "text": "In the considered ISCSC system, the robot simultaneously transmits both communication and sensing signals, with beamformers assisting in accurately directing the signals toward the desired direction (i.e., the chest of a patient).",
+            "references": [
+              {
+                "source_id": "S3",
+                "quote": "In the considered ISCSC system, the robot simultaneously transmits both communication and sensing signals, with beamformers assisting in accurately directing the signals toward the desired direction (i.e., the chest of a patient)."
+              }
+            ]
+          },
+          {
+            "text": "2, we consider the design of the ISCSC system within a hospital environment, comprising a service robot, multiple patients, and various medical devices.",
+            "references": [
+              {
+                "source_id": "S4",
+                "quote": "2, we consider the design of the ISCSC system within a hospital environment, comprising a service robot, multiple patients, and various medical devices."
+              }
+            ]
+          }
+        ],
+        "missing": [],
+        "cited_pages": {
+          "S1": 4,
+          "S3": 3,
+          "S4": 3
+        },
+        "requirements_in_citations": [],
+        "citation_anchor_recall": 0.0,
+        "abstained": false,
+        "cited_source_count": 3
+      }
+    },
+    {
+      "id": "IE02",
+      "paper": "iscsc_ehealth",
+      "group": "biomed",
+      "question": "Robot theo dõi chuyển động bệnh nhân bằng bộ lọc nào để điều khiển beam?",
+      "followup": "IMM filter patient motion beam steering",
+      "expected": "Interacting multiple model (IMM) filter.",
+      "requirements": [
+        {
+          "label": "IMM filter",
+          "anchors": [
+            {
+              "page": 1,
+              "terms": [
+                "interacting multiple model (imm) filter"
+              ]
+            }
+          ]
+        }
+      ],
+      "gold_pages": [
+        1
+      ],
+      "extractive": {
+        "chunk_ids": [
+          "144029e2773159ac939308559784d6d787de8e691b8844fc9f24c34e6bd88ef0-p3-c50",
+          "144029e2773159ac939308559784d6d787de8e691b8844fc9f24c34e6bd88ef0-p1-c4",
+          "144029e2773159ac939308559784d6d787de8e691b8844fc9f24c34e6bd88ef0-p5-c70",
+          "144029e2773159ac939308559784d6d787de8e691b8844fc9f24c34e6bd88ef0-p14-c233",
+          "144029e2773159ac939308559784d6d787de8e691b8844fc9f24c34e6bd88ef0-p14-c213",
+          "144029e2773159ac939308559784d6d787de8e691b8844fc9f24c34e6bd88ef0-p3-c34",
+          "144029e2773159ac939308559784d6d787de8e691b8844fc9f24c34e6bd88ef0-p13-c212"
+        ],
+        "pages": [
+          3,
+          1,
+          5,
+          14,
+          14,
+          3,
+          13
+        ],
+        "evidence_ranks": {
+          "IMM filter": 2
+        },
+        "hit": 1,
+        "recall": 1.0,
+        "reciprocal_rank": 0.5,
+        "complete": 1,
+        "latency_ms": 74.33600001968443,
+        "followup": "",
+        "missing_facet": "",
+        "claims": [
+          {
+            "text": "As patients are in motion, the robot dynamically predicts their positions in each time slot and steers the beams accordingly to maintain precise tracking and optimal signal reception.",
+            "references": [
+              {
+                "source_id": "S1",
+                "quote": "As patients are in motion, the robot dynamically predicts their positions in each time slot and steers the beams accordingly to maintain precise tracking and optimal signal reception."
+              }
+            ]
+          },
+          {
+            "text": "Leveraging the estimated patient locations, the robot employs an interacting multiple model (IMM) filter to actively track patient motion, thereby enabling robust beam steering for continuous and reliable monitoring.",
+            "references": [
+              {
+                "source_id": "S2",
+                "quote": "Leveraging the estimated patient locations, the robot employs an interacting multiple model (IMM) filter to actively track patient motion, thereby enabling robust beam steering for continuous and reliable monitoring."
+              }
+            ]
+          }
+        ],
+        "missing": [],
+        "cited_pages": {
+          "S1": 3,
+          "S2": 1
+        },
+        "requirements_in_citations": [
+          "IMM filter"
+        ],
+        "citation_anchor_recall": 1.0,
+        "abstained": false,
+        "cited_source_count": 2
+      }
+    },
+    {
+      "id": "IS01",
+      "paper": "iscsc_secure",
+      "group": "biomed",
+      "question": "Bài E-Healthcare ISCSC tối ưu theo các tiêu chí nào liên quan GDPR và sensing?",
+      "expected": "Data rates, sensing accuracy và GDPR compliance.",
+      "requirements": [
+        {
+          "label": "GDPR and sensing",
+          "anchors": [
+            {
+              "page": 1,
+              "terms": [
+                "general data protection regulation (gdpr)",
+                "sensing accuracy"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Semantic secrecy rate",
+          "anchors": [
+            {
+              "page": 1,
+              "terms": [
+                "semantic secrecy rate"
+              ]
+            }
+          ]
+        }
+      ],
+      "gold_pages": [
+        1
+      ],
+      "extractive": {
+        "chunk_ids": [
+          "57bf43402e355907fa31639c176f0bb2d1160e30b363b9c54151c4c297179c81-p1-c4",
+          "57bf43402e355907fa31639c176f0bb2d1160e30b363b9c54151c4c297179c81-p2-c20",
+          "57bf43402e355907fa31639c176f0bb2d1160e30b363b9c54151c4c297179c81-p6-c84",
+          "57bf43402e355907fa31639c176f0bb2d1160e30b363b9c54151c4c297179c81-p2-c22",
+          "57bf43402e355907fa31639c176f0bb2d1160e30b363b9c54151c4c297179c81-p1-c5",
+          "57bf43402e355907fa31639c176f0bb2d1160e30b363b9c54151c4c297179c81-p2-c18",
+          "57bf43402e355907fa31639c176f0bb2d1160e30b363b9c54151c4c297179c81-p6-c83"
+        ],
+        "pages": [
+          1,
+          2,
+          6,
+          2,
+          1,
+          2,
+          6
+        ],
+        "evidence_ranks": {
+          "GDPR and sensing": 1,
+          "Semantic secrecy rate": 5
+        },
+        "hit": 1,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "complete": 1,
+        "latency_ms": 51.21350000263192,
+        "followup": "",
+        "missing_facet": "",
+        "claims": [
+          {
+            "text": "Abstract—This paper introduces an integrated sensing, computing, and semantic communication (ISCSC) framework tailored for smart healthcare systems.",
+            "references": [
+              {
+                "source_id": "S1",
+                "quote": "Abstract—This paper introduces an integrated sensing, computing, and semantic communication (ISCSC) framework tailored for smart healthcare systems."
+              }
+            ]
+          },
+          {
+            "text": "The framework is evaluated in the context of smart healthcare, optimising the transmit beamforming matrix and semantic extraction ratio for improved data rates, sensing accuracy, and general data protection regulation (GDPR) compliance, while considering IoRT device computing",
+            "references": [
+              {
+                "source_id": "S1",
+                "quote": "The framework is evaluated in the context of smart healthcare, optimising the transmit beamforming matrix and semantic extraction ratio for improved data rates, sensing accuracy, and general data protection regulation (GDPR) compliance, while considering IoRT device computing"
+              }
+            ]
+          },
+          {
+            "text": "1) We introduce the ISCSC framework, which is tailored for IoRT devices, streamlining the extraction, computation, and transmission of semantic information while capitalising on the inherent sensing functionalities of ISAC systems.",
+            "references": [
+              {
+                "source_id": "S2",
+                "quote": "1) We introduce the ISCSC framework, which is tailored for IoRT devices, streamlining the extraction, computation, and transmission of semantic information while capitalising on the inherent sensing functionalities of ISAC systems."
+              }
+            ]
+          }
+        ],
+        "missing": [],
+        "cited_pages": {
+          "S1": 1,
+          "S2": 2
+        },
+        "requirements_in_citations": [
+          "GDPR and sensing"
+        ],
+        "citation_anchor_recall": 0.5,
+        "abstained": false,
+        "cited_source_count": 2
+      }
+    },
+    {
+      "id": "ES01",
+      "paper": "esi_ecg",
+      "group": "biomed",
+      "question": "ESI học biểu diễn ECG bằng khung multimodal nào và pipeline LLM tên gì?",
+      "expected": "Contrastive pretraining; Cardio Query Assistant (CQA).",
+      "requirements": [
+        {
+          "label": "Contrastive pretraining",
+          "anchors": [
+            {
+              "page": 1,
+              "terms": [
+                "multimodal contrastive pretraining"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "CQA",
+          "anchors": [
+            {
+              "page": 1,
+              "terms": [
+                "cardio query assistant (cqa)"
+              ]
+            }
+          ]
+        }
+      ],
+      "gold_pages": [
+        1
+      ],
+      "extractive": {
+        "chunk_ids": [
+          "ebe611453b438fe11d93daef416d73914e1131f4043cb612be9bd782cdd14c9c-p6-c63",
+          "ebe611453b438fe11d93daef416d73914e1131f4043cb612be9bd782cdd14c9c-p1-c3",
+          "ebe611453b438fe11d93daef416d73914e1131f4043cb612be9bd782cdd14c9c-p1-c4",
+          "ebe611453b438fe11d93daef416d73914e1131f4043cb612be9bd782cdd14c9c-p2-c20",
+          "ebe611453b438fe11d93daef416d73914e1131f4043cb612be9bd782cdd14c9c-p12-c139",
+          "ebe611453b438fe11d93daef416d73914e1131f4043cb612be9bd782cdd14c9c-p9-c96",
+          "ebe611453b438fe11d93daef416d73914e1131f4043cb612be9bd782cdd14c9c-p1-c5"
+        ],
+        "pages": [
+          6,
+          1,
+          1,
+          2,
+          12,
+          9,
+          1
+        ],
+        "evidence_ranks": {
+          "Contrastive pretraining": 2,
+          "CQA": 2
+        },
+        "hit": 1,
+        "recall": 1.0,
+        "reciprocal_rank": 0.5,
+        "complete": 1,
+        "latency_ms": 62.09419999504462,
+        "followup": "",
+        "missing_facet": "",
+        "claims": [
+          {
+            "text": "3.2 Multimodal Contrastive Captioning with ECG Semantics Integrator (ESI) Framework",
+            "references": [
+              {
+                "source_id": "S1",
+                "quote": "3.2 Multimodal Contrastive Captioning with ECG Semantics Integrator (ESI) Framework"
+              }
+            ]
+          },
+          {
+            "text": "This approach enables us to compile a large-scale multimodal dataset with over 660,000 ECG-text pairs for pretraining ESI, which then learns robust and generalizable representations of 12-lead ECG.",
+            "references": [
+              {
+                "source_id": "S3",
+                "quote": "This approach enables us to compile a large-scale multimodal dataset with over 660,000 ECG-text pairs for pretraining ESI, which then learns robust and generalizable representations of 12-lead ECG."
+              }
+            ]
+          },
+          {
+            "text": "Compared to the baselines, ESI is a multimodal contrastive pretraining framework that leverages both ECG signals and corresponding textual descriptions to learn enhanced ECG representations.",
+            "references": [
+              {
+                "source_id": "S6",
+                "quote": "Compared to the baselines, ESI is a multimodal contrastive pretraining framework that leverages both ECG signals and corresponding textual descriptions to learn enhanced ECG representations."
+              }
+            ]
+          }
+        ],
+        "missing": [],
+        "cited_pages": {
+          "S1": 6,
+          "S3": 1,
+          "S6": 9
+        },
+        "requirements_in_citations": [],
+        "citation_anchor_recall": 0.0,
+        "abstained": false,
+        "cited_source_count": 3
+      }
+    },
+    {
+      "id": "ES02",
+      "paper": "esi_ecg",
+      "group": "biomed",
+      "question": "Tập multimodal ECG–text dùng để pretrain ESI có quy mô khoảng bao nhiêu cặp?",
+      "expected": "Hơn 660,000 cặp ECG–text.",
+      "requirements": [
+        {
+          "label": "660000 pairs",
+          "anchors": [
+            {
+              "page": 1,
+              "terms": [
+                "660,000"
+              ]
+            }
+          ]
+        }
+      ],
+      "gold_pages": [
+        1
+      ],
+      "extractive": {
+        "chunk_ids": [
+          "ebe611453b438fe11d93daef416d73914e1131f4043cb612be9bd782cdd14c9c-p12-c139",
+          "ebe611453b438fe11d93daef416d73914e1131f4043cb612be9bd782cdd14c9c-p16-c180",
+          "ebe611453b438fe11d93daef416d73914e1131f4043cb612be9bd782cdd14c9c-p6-c63",
+          "ebe611453b438fe11d93daef416d73914e1131f4043cb612be9bd782cdd14c9c-p2-c20",
+          "ebe611453b438fe11d93daef416d73914e1131f4043cb612be9bd782cdd14c9c-p16-c179",
+          "ebe611453b438fe11d93daef416d73914e1131f4043cb612be9bd782cdd14c9c-p8-c85",
+          "ebe611453b438fe11d93daef416d73914e1131f4043cb612be9bd782cdd14c9c-p1-c5"
+        ],
+        "pages": [
+          12,
+          16,
+          6,
+          2,
+          16,
+          8,
+          1
+        ],
+        "evidence_ranks": {
+          "660000 pairs": null
+        },
+        "hit": 0,
+        "recall": 0.0,
+        "reciprocal_rank": 0,
+        "complete": 0,
+        "latency_ms": 70.46400001854636,
+        "followup": "",
+        "missing_facet": "",
+        "claims": [
+          {
+            "text": "3.2 Multimodal Contrastive Captioning with ECG Semantics Integrator (ESI) Framework",
+            "references": [
+              {
+                "source_id": "S3",
+                "quote": "3.2 Multimodal Contrastive Captioning with ECG Semantics Integrator (ESI) Framework"
+              }
+            ]
+          },
+          {
+            "text": "ESI aligns ECG signals with their corresponding text annotations, which aims to pretrain the encoders for an enhanced semantic understanding of ECG content.",
+            "references": [
+              {
+                "source_id": "S4",
+                "quote": "ESI aligns ECG signals with their corresponding text annotations, which aims to pretrain the encoders for an enhanced semantic understanding of ECG content."
+              }
+            ]
+          },
+          {
+            "text": "5.5 Ablation Study: Impact of ECG-text Misalignment",
+            "references": [
+              {
+                "source_id": "S5",
+                "quote": "5.5 Ablation Study: Impact of ECG-text Misalignment"
+              }
+            ]
+          }
+        ],
+        "missing": [],
+        "cited_pages": {
+          "S3": 6,
+          "S4": 2,
+          "S5": 16
+        },
+        "requirements_in_citations": [],
+        "citation_anchor_recall": 0.0,
+        "abstained": false,
+        "cited_source_count": 3
+      }
+    },
+    {
+      "id": "ES03",
+      "paper": "esi_ecg",
+      "group": "biomed",
+      "question": "ESI được đánh giá trên downstream task nào liên quan rối loạn nhịp?",
+      "expected": "Arrhythmia detection (và subject identification).",
+      "requirements": [
+        {
+          "label": "Arrhythmia detection",
+          "anchors": [
+            {
+              "page": 1,
+              "terms": [
+                "arrhythmia detection"
+              ]
+            }
+          ]
+        }
+      ],
+      "gold_pages": [
+        1
+      ],
+      "extractive": {
+        "chunk_ids": [
+          "ebe611453b438fe11d93daef416d73914e1131f4043cb612be9bd782cdd14c9c-p9-c100",
+          "ebe611453b438fe11d93daef416d73914e1131f4043cb612be9bd782cdd14c9c-p16-c185",
+          "ebe611453b438fe11d93daef416d73914e1131f4043cb612be9bd782cdd14c9c-p12-c142",
+          "ebe611453b438fe11d93daef416d73914e1131f4043cb612be9bd782cdd14c9c-p9-c98",
+          "ebe611453b438fe11d93daef416d73914e1131f4043cb612be9bd782cdd14c9c-p10-c117",
+          "ebe611453b438fe11d93daef416d73914e1131f4043cb612be9bd782cdd14c9c-p1-c5",
+          "ebe611453b438fe11d93daef416d73914e1131f4043cb612be9bd782cdd14c9c-p7-c80"
+        ],
+        "pages": [
+          9,
+          16,
+          12,
+          9,
+          10,
+          1,
+          7
+        ],
+        "evidence_ranks": {
+          "Arrhythmia detection": 6
+        },
+        "hit": 1,
+        "recall": 1.0,
+        "reciprocal_rank": 0.16666666666666666,
+        "complete": 1,
+        "latency_ms": 71.05599998612888,
+        "followup": "",
+        "missing_facet": "",
+        "claims": [
+          {
+            "text": "We evaluate the pretrained models’ performance on both arrhythmia diagnosis and ECG-based user identification tasks using the PTB-XL dataset with the ESI-tiny variant featuring a ConvNeXt-tiny signal encoder.",
+            "references": [
+              {
+                "source_id": "S3",
+                "quote": "We evaluate the pretrained models’ performance on both arrhythmia diagnosis and ECG-based user identification tasks using the PTB-XL dataset with the ESI-tiny variant featuring a ConvNeXt-tiny signal encoder."
+              }
+            ]
+          },
+          {
+            "text": "ESI method outperforms the supervised and self-supervised baselines for different downstream tasks.",
+            "references": [
+              {
+                "source_id": "S1",
+                "quote": "ESI method outperforms the supervised and self-supervised baselines for different downstream tasks."
+              }
+            ]
+          },
+          {
+            "text": "4.2 ECG Semantics Integrator (ESI) For Downstream Tasks",
+            "references": [
+              {
+                "source_id": "S4",
+                "quote": "4.2 ECG Semantics Integrator (ESI) For Downstream Tasks"
+              }
+            ]
+          }
+        ],
+        "missing": [],
+        "cited_pages": {
+          "S3": 12,
+          "S1": 9,
+          "S4": 9
+        },
+        "requirements_in_citations": [],
+        "citation_anchor_recall": 0.0,
+        "abstained": false,
+        "cited_source_count": 3
+      }
+    },
+    {
+      "id": "NA01",
+      "paper": "deepsc",
+      "group": "foundation",
+      "question": "DeepSC báo cáo bao nhiêu điểm BLEU-4 trên bộ WMT 2018?",
+      "expected": "Không có bằng chứng về BLEU-4 trên WMT 2018 trong bài.",
+      "requirements": [],
+      "gold_pages": [],
+      "extractive": {
+        "chunk_ids": [
+          "55e9532aa8d375164ae6bed6a688a30695b5e9ff5a46de768eaadf9cc69303d6-p10-c150",
+          "55e9532aa8d375164ae6bed6a688a30695b5e9ff5a46de768eaadf9cc69303d6-p9-c140",
+          "55e9532aa8d375164ae6bed6a688a30695b5e9ff5a46de768eaadf9cc69303d6-p9-c141",
+          "55e9532aa8d375164ae6bed6a688a30695b5e9ff5a46de768eaadf9cc69303d6-p11-c162",
+          "55e9532aa8d375164ae6bed6a688a30695b5e9ff5a46de768eaadf9cc69303d6-p11-c160",
+          "55e9532aa8d375164ae6bed6a688a30695b5e9ff5a46de768eaadf9cc69303d6-p9-c142",
+          "55e9532aa8d375164ae6bed6a688a30695b5e9ff5a46de768eaadf9cc69303d6-p5-c80"
+        ],
+        "pages": [
+          10,
+          9,
+          9,
+          11,
+          11,
+          9,
+          5
+        ],
+        "evidence_ranks": {},
+        "hit": null,
+        "recall": null,
+        "reciprocal_rank": null,
+        "complete": null,
+        "latency_ms": 64.43749999743886,
+        "followup": "",
+        "missing_facet": "",
+        "claims": [],
+        "missing": [
+          "Chưa tìm thấy đủ bằng chứng trong tài liệu đã chọn."
+        ],
+        "cited_pages": {},
+        "requirements_in_citations": [],
+        "citation_anchor_recall": null,
+        "abstained": true,
+        "cited_source_count": 0
+      }
+    },
+    {
+      "id": "NA02",
+      "paper": "hywban",
+      "group": "biomed",
+      "question": "HyWBAN dùng chuẩn IEEE 802.15.6 với tần số sóng milimet nào để truyền ECG 12 chuyển đạo?",
+      "expected": "Bài không nêu cấu hình IEEE 802.15.6 mmWave cho ECG 12 chuyển đạo như vậy.",
+      "requirements": [],
+      "gold_pages": [],
+      "extractive": {
+        "chunk_ids": [
+          "423a522dbe783c042219b1135023a4237edd34e9033323ca88d4daa18bd203cc-p5-c35",
+          "423a522dbe783c042219b1135023a4237edd34e9033323ca88d4daa18bd203cc-p5-c34",
+          "423a522dbe783c042219b1135023a4237edd34e9033323ca88d4daa18bd203cc-p5-c36",
+          "423a522dbe783c042219b1135023a4237edd34e9033323ca88d4daa18bd203cc-p3-c14",
+          "423a522dbe783c042219b1135023a4237edd34e9033323ca88d4daa18bd203cc-p13-c86",
+          "423a522dbe783c042219b1135023a4237edd34e9033323ca88d4daa18bd203cc-p3-c18",
+          "423a522dbe783c042219b1135023a4237edd34e9033323ca88d4daa18bd203cc-p6-c40"
+        ],
+        "pages": [
+          5,
+          5,
+          5,
+          3,
+          13,
+          3,
+          6
+        ],
+        "evidence_ranks": {},
+        "hit": null,
+        "recall": null,
+        "reciprocal_rank": null,
+        "complete": null,
+        "latency_ms": 57.7183999994304,
+        "followup": "",
+        "missing_facet": "",
+        "claims": [],
+        "missing": [
+          "Chưa tìm thấy đủ bằng chứng trong tài liệu đã chọn."
+        ],
+        "cited_pages": {},
+        "requirements_in_citations": [],
+        "citation_anchor_recall": null,
+        "abstained": true,
+        "cited_source_count": 0
+      }
+    },
+    {
+      "id": "NA03",
+      "paper": "esi_ecg",
+      "group": "biomed",
+      "question": "ESI công bố độ chính xác phân loại nhịp tim bao nhiêu phần trăm trên MIT-BIH với compression ratio 0.019?",
+      "expected": "Không có số liệu compression ratio 0.019 / accuracy 0.988 kiểu đó trong ESI (đó là bài khác).",
+      "requirements": [],
+      "gold_pages": [],
+      "extractive": {
+        "chunk_ids": [
+          "ebe611453b438fe11d93daef416d73914e1131f4043cb612be9bd782cdd14c9c-p8-c87",
+          "ebe611453b438fe11d93daef416d73914e1131f4043cb612be9bd782cdd14c9c-p16-c180",
+          "ebe611453b438fe11d93daef416d73914e1131f4043cb612be9bd782cdd14c9c-p11-c124",
+          "ebe611453b438fe11d93daef416d73914e1131f4043cb612be9bd782cdd14c9c-p16-c179",
+          "ebe611453b438fe11d93daef416d73914e1131f4043cb612be9bd782cdd14c9c-p12-c133",
+          "ebe611453b438fe11d93daef416d73914e1131f4043cb612be9bd782cdd14c9c-p13-c148",
+          "ebe611453b438fe11d93daef416d73914e1131f4043cb612be9bd782cdd14c9c-p11-c123"
+        ],
+        "pages": [
+          8,
+          16,
+          11,
+          16,
+          12,
+          13,
+          11
+        ],
+        "evidence_ranks": {},
+        "hit": null,
+        "recall": null,
+        "reciprocal_rank": null,
+        "complete": null,
+        "latency_ms": 77.12240002001636,
+        "followup": "",
+        "missing_facet": "",
+        "claims": [],
+        "missing": [
+          "Chưa tìm thấy đủ bằng chứng trong tài liệu đã chọn."
+        ],
+        "cited_pages": {},
+        "requirements_in_citations": [],
+        "citation_anchor_recall": null,
+        "abstained": true,
+        "cited_source_count": 0
+      }
+    },
+    {
+      "id": "NA04",
+      "paper": "survey_2022",
+      "group": "foundation",
+      "question": "Survey 2022 đo semantic secrecy rate GDPR cho robot radar eHealth như thế nào?",
+      "expected": "Survey tổng quan không trình bày thí nghiệm GDPR secrecy rate cho robot radar eHealth.",
+      "requirements": [],
+      "gold_pages": [],
+      "extractive": {
+        "chunk_ids": [
+          "0714f11ab0c8b0f035ecafe3db7e8abdfd9d13e1a413a9125225bb9b78f619cd-p18-c186",
+          "0714f11ab0c8b0f035ecafe3db7e8abdfd9d13e1a413a9125225bb9b78f619cd-p3-c34",
+          "0714f11ab0c8b0f035ecafe3db7e8abdfd9d13e1a413a9125225bb9b78f619cd-p16-c165",
+          "0714f11ab0c8b0f035ecafe3db7e8abdfd9d13e1a413a9125225bb9b78f619cd-p9-c92",
+          "0714f11ab0c8b0f035ecafe3db7e8abdfd9d13e1a413a9125225bb9b78f619cd-p24-c274",
+          "0714f11ab0c8b0f035ecafe3db7e8abdfd9d13e1a413a9125225bb9b78f619cd-p6-c63",
+          "0714f11ab0c8b0f035ecafe3db7e8abdfd9d13e1a413a9125225bb9b78f619cd-p9-c91"
+        ],
+        "pages": [
+          18,
+          3,
+          16,
+          9,
+          24,
+          6,
+          9
+        ],
+        "evidence_ranks": {},
+        "hit": null,
+        "recall": null,
+        "reciprocal_rank": null,
+        "complete": null,
+        "latency_ms": 76.83960002032109,
+        "followup": "",
+        "missing_facet": "",
+        "claims": [],
+        "missing": [
+          "Chưa tìm thấy đủ bằng chứng trong tài liệu đã chọn."
+        ],
+        "cited_pages": {},
+        "requirements_in_citations": [],
+        "citation_anchor_recall": null,
+        "abstained": true,
+        "cited_source_count": 0
+      }
+    }
+  ]
+}

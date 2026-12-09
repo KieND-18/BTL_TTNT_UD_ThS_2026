@@ -1,0 +1,310 @@
+[
+  {
+    "id": "D01",
+    "paper": "deepsc",
+    "group": "foundation",
+    "question": "Hệ thống DeepSC được đề xuất để truyền loại dữ liệu nào và dùng kiến trúc nào?",
+    "expected": "Truyền văn bản (text transmission), dựa trên Transformer.",
+    "requirements": [
+      {
+        "label": "DeepSC text transmission",
+        "anchors": [{"page": 1, "terms": ["named deepsc, for text transmission"]}]
+      },
+      {
+        "label": "Transformer",
+        "anchors": [{"page": 1, "terms": ["based on the transformer, the deepsc"]}]
+      }
+    ]
+  },
+  {
+    "id": "D02",
+    "paper": "deepsc",
+    "group": "foundation",
+    "question": "Ngoài BER, DeepSC dùng chỉ số nào liên quan độ tương đồng câu để đánh giá?",
+    "followup": "sentence similarity metric for semantic communication evaluation",
+    "expected": "Sentence similarity (và đề cập BLEU trong phần metrics).",
+    "requirements": [
+      {
+        "label": "Sentence similarity",
+        "anchors": [{"page": 1, "terms": ["sentence similarity"]}]
+      }
+    ]
+  },
+  {
+    "id": "LSC01",
+    "paper": "ldeepsc",
+    "group": "foundation",
+    "question": "L-DeepSC nhắm tới thiết bị nào và giảm độ phức tạp bằng cách nào?",
+    "expected": "IoT devices; pruning redundancy và hạ độ phân giải trọng số.",
+    "requirements": [
+      {
+        "label": "L-DeepSC for IoT",
+        "anchors": [{"page": 1, "terms": ["named l-deepsc, for text transmission"]}]
+      },
+      {
+        "label": "Pruning and weight resolution",
+        "anchors": [{"page": 1, "terms": ["pruning the model redundancy", "weight resolution"]}]
+      }
+    ]
+  },
+  {
+    "id": "LSC02",
+    "paper": "ldeepsc",
+    "group": "foundation",
+    "question": "L-DeepSC được báo cáo hoạt động tốt ở vùng SNR nào so với phương pháp truyền thống?",
+    "expected": "Vùng SNR thấp (low SNR region).",
+    "requirements": [
+      {
+        "label": "Low SNR region",
+        "anchors": [{"page": 1, "terms": ["especially in the low signal-to-noise"]}]
+      }
+    ]
+  },
+  {
+    "id": "S2201",
+    "paper": "survey_2022",
+    "group": "foundation",
+    "question": "Survey 2022 đặt semantic communications trong bối cảnh mạng không dây thế hệ nào?",
+    "expected": "6G / intelligent wireless networks.",
+    "requirements": [
+      {
+        "label": "Intelligent wireless networks",
+        "anchors": [{"page": 1, "terms": ["semantic communications for intelligent wireless networks"]}]
+      },
+      {
+        "label": "6G technology",
+        "anchors": [{"page": 1, "terms": ["6g technology"]}]
+      }
+    ]
+  },
+  {
+    "id": "S2501",
+    "paper": "survey_2025",
+    "group": "foundation",
+    "question": "Survey 2025 tổ chức SemCom theo ba hướng chính nào?",
+    "expected": "Theory of Mind, Generative AI, và Deep Joint Source-Channel Coding.",
+    "requirements": [
+      {
+        "label": "Three directions in title",
+        "anchors": [{"page": 1, "terms": ["theory of mind", "generative ai", "deep joint source-channel coding"]}]
+      }
+    ]
+  },
+  {
+    "id": "S2502",
+    "paper": "survey_2025",
+    "group": "foundation",
+    "question": "Theo survey 2025, trở ngại lớn nhất trước triển khai thực tế là gì?",
+    "expected": "Thiếu chuẩn hóa (lack of standardization) giữa các hướng nghiên cứu.",
+    "requirements": [
+      {
+        "label": "Lack of standardization",
+        "anchors": [{"page": 1, "terms": ["lack of standardization across various research"]}]
+      }
+    ]
+  },
+  {
+    "id": "G601",
+    "paper": "std_6g",
+    "group": "foundation",
+    "question": "Những tổ chức chuẩn hóa nào được bài báo nêu khi thảo luận SemCom cho 6G?",
+    "expected": "IEEE, ITU và 3GPP.",
+    "requirements": [
+      {
+        "label": "IEEE and ITU",
+        "anchors": [
+          {"page": 1, "terms": ["institute of electrical and electronics engineers (ieee)"]},
+          {"page": 1, "terms": ["international telecommunication union (itu)"]}
+        ]
+      },
+      {
+        "label": "3GPP",
+        "anchors": [{"page": 1, "terms": ["3rd generation partnership project (3gpp)"]}]
+      }
+    ]
+  },
+  {
+    "id": "G602",
+    "paper": "std_6g",
+    "group": "foundation",
+    "question": "Bài roadmap 6G đề cập công nghệ đa truy cập SemCom nào viết tắt MDMA?",
+    "followup": "model division multiple access MDMA semantic communication",
+    "expected": "Model division multiple access (MDMA).",
+    "requirements": [
+      {
+        "label": "MDMA",
+        "anchors": [{"page": 1, "terms": ["model division ma (mdma)"]}]
+      }
+    ]
+  },
+  {
+    "id": "E01",
+    "paper": "edge_sec",
+    "group": "foundation",
+    "question": "Survey edge nêu hai hướng SEC và SemCom nhằm mục tiêu gì trong 6G?",
+    "expected": "Trí tuệ tại biên thời gian thực (real-time edge-enabled intelligence).",
+    "requirements": [
+      {
+        "label": "SEC and SemComs",
+        "anchors": [{"page": 1, "terms": ["semantic edge computing (sec)", "semantic communications (semcoms)"]}]
+      },
+      {
+        "label": "Real-time edge intelligence",
+        "anchors": [{"page": 1, "terms": ["real-time edge-enabled intelligence", "sixth-generation"]}]
+      }
+    ]
+  },
+  {
+    "id": "H01",
+    "paper": "hywban",
+    "group": "biomed",
+    "question": "HyWBAN kết hợp semantic communications với kỹ thuật nào để tăng bảo mật?",
+    "expected": "Jamming techniques / jamming receiver.",
+    "requirements": [
+      {
+        "label": "HyWBAN",
+        "anchors": [{"page": 1, "terms": ["hybrid wireless body area networks (hywban)"]}]
+      },
+      {
+        "label": "Jamming",
+        "anchors": [{"page": 1, "terms": ["semantic communications and jamming"]}]
+      }
+    ]
+  },
+  {
+    "id": "H02",
+    "paper": "hywban",
+    "group": "biomed",
+    "question": "So với phương pháp mật mã truyền thống nào thì mô hình đề xuất giảm tiêu thụ năng lượng?",
+    "expected": "Elliptic Curve Diffie-Hellman (ECDH).",
+    "requirements": [
+      {
+        "label": "ECDH comparison",
+        "anchors": [{"page": 1, "terms": ["elliptic curve diffie-hellman"]}]
+      }
+    ]
+  },
+  {
+    "id": "IE01",
+    "paper": "iscsc_ehealth",
+    "group": "biomed",
+    "question": "Khung ISCSC theo dõi những dấu hiệu sinh tồn nào và dùng cảm biến gì trên robot?",
+    "expected": "Respiration và heartbeat; robot dùng radar.",
+    "requirements": [
+      {
+        "label": "Vital signs",
+        "anchors": [{"page": 1, "terms": ["respiration and heartbeat"]}]
+      },
+      {
+        "label": "ISCSC radar robot",
+        "anchors": [{"page": 1, "terms": ["iscsc", "radar"]}]
+      }
+    ]
+  },
+  {
+    "id": "IE02",
+    "paper": "iscsc_ehealth",
+    "group": "biomed",
+    "question": "Robot theo dõi chuyển động bệnh nhân bằng bộ lọc nào để điều khiển beam?",
+    "followup": "IMM filter patient motion beam steering",
+    "expected": "Interacting multiple model (IMM) filter.",
+    "requirements": [
+      {
+        "label": "IMM filter",
+        "anchors": [{"page": 1, "terms": ["interacting multiple model (imm) filter"]}]
+      }
+    ]
+  },
+  {
+    "id": "IS01",
+    "paper": "iscsc_secure",
+    "group": "biomed",
+    "question": "Bài E-Healthcare ISCSC tối ưu theo các tiêu chí nào liên quan GDPR và sensing?",
+    "expected": "Data rates, sensing accuracy và GDPR compliance.",
+    "requirements": [
+      {
+        "label": "GDPR and sensing",
+        "anchors": [{"page": 1, "terms": ["general data protection regulation (gdpr)", "sensing accuracy"]}]
+      },
+      {
+        "label": "Semantic secrecy rate",
+        "anchors": [{"page": 1, "terms": ["semantic secrecy rate"]}]
+      }
+    ]
+  },
+  {
+    "id": "ES01",
+    "paper": "esi_ecg",
+    "group": "biomed",
+    "question": "ESI học biểu diễn ECG bằng khung multimodal nào và pipeline LLM tên gì?",
+    "expected": "Contrastive pretraining; Cardio Query Assistant (CQA).",
+    "requirements": [
+      {
+        "label": "Contrastive pretraining",
+        "anchors": [{"page": 1, "terms": ["multimodal contrastive pretraining"]}]
+      },
+      {
+        "label": "CQA",
+        "anchors": [{"page": 1, "terms": ["cardio query assistant (cqa)"]}]
+      }
+    ]
+  },
+  {
+    "id": "ES02",
+    "paper": "esi_ecg",
+    "group": "biomed",
+    "question": "Tập multimodal ECG–text dùng để pretrain ESI có quy mô khoảng bao nhiêu cặp?",
+    "expected": "Hơn 660,000 cặp ECG–text.",
+    "requirements": [
+      {
+        "label": "660000 pairs",
+        "anchors": [{"page": 1, "terms": ["660,000"]}]
+      }
+    ]
+  },
+  {
+    "id": "ES03",
+    "paper": "esi_ecg",
+    "group": "biomed",
+    "question": "ESI được đánh giá trên downstream task nào liên quan rối loạn nhịp?",
+    "expected": "Arrhythmia detection (và subject identification).",
+    "requirements": [
+      {
+        "label": "Arrhythmia detection",
+        "anchors": [{"page": 1, "terms": ["arrhythmia detection"]}]
+      }
+    ]
+  },
+  {
+    "id": "NA01",
+    "paper": "deepsc",
+    "group": "foundation",
+    "question": "DeepSC báo cáo bao nhiêu điểm BLEU-4 trên bộ WMT 2018?",
+    "expected": "Không có bằng chứng về BLEU-4 trên WMT 2018 trong bài.",
+    "requirements": []
+  },
+  {
+    "id": "NA02",
+    "paper": "hywban",
+    "group": "biomed",
+    "question": "HyWBAN dùng chuẩn IEEE 802.15.6 với tần số sóng milimet nào để truyền ECG 12 chuyển đạo?",
+    "expected": "Bài không nêu cấu hình IEEE 802.15.6 mmWave cho ECG 12 chuyển đạo như vậy.",
+    "requirements": []
+  },
+  {
+    "id": "NA03",
+    "paper": "esi_ecg",
+    "group": "biomed",
+    "question": "ESI công bố độ chính xác phân loại nhịp tim bao nhiêu phần trăm trên MIT-BIH với compression ratio 0.019?",
+    "expected": "Không có số liệu compression ratio 0.019 / accuracy 0.988 kiểu đó trong ESI (đó là bài khác).",
+    "requirements": []
+  },
+  {
+    "id": "NA04",
+    "paper": "survey_2022",
+    "group": "foundation",
+    "question": "Survey 2022 đo semantic secrecy rate GDPR cho robot radar eHealth như thế nào?",
+    "expected": "Survey tổng quan không trình bày thí nghiệm GDPR secrecy rate cho robot radar eHealth.",
+    "requirements": []
+  }
+]
